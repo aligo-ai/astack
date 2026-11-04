@@ -1,8 +1,6 @@
 ---
 name: interrogate
 description: Adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate", "adversarial review", "blast radius", "what could this break", "thermos", "tear this apart", or for changes to auth, data, money, or concurrency.
-argument-hint: "[scope]"
-disable-model-invocation: true
 ---
 
 # Interrogate

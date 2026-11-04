@@ -1,8 +1,6 @@
 ---
 name: wayfinder
 description: Chart work too big for one session as a map of decision tickets in a spec, then resolve them one at a time until the way is clear. Use for "wayfinder", or when `work` finds several independent decisions.
-argument-hint: "<loose idea, or the path of a spec with a map>"
-disable-model-invocation: true
 ---
 
 # Wayfinder

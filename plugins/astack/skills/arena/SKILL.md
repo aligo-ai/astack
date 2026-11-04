@@ -1,8 +1,6 @@
 ---
 name: arena
 description: Race several candidates at the same task, pick a base, and graft the strongest parts of the rest into it. Use for "arena", "design it twice", or when one attempt at a non-trivial artifact would lock in the wrong shape.
-argument-hint: "<artifact to produce>"
-disable-model-invocation: true
 ---
 
 # Arena
