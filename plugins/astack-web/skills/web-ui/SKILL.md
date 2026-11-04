@@ -12,10 +12,10 @@ This is general craft guidance. It sits below the nearest `AGENTS.md` or `CLAUDE
 | Work touches | Read |
 |---|---|
 | Markup, forms, focus, images, i18n, or front-end performance | `references/interface-checklist.md` |
-| Animation, transitions, gestures, loading feedback, or removing motion | `references/motion.md` |
+| Animation, transitions, gestures, or removing motion | `references/motion.md` |
 | Layout, spacing, type, color, a new screen, or visual polish | `references/visual-design.md` |
 | Dialogs, menus, tabs, comboboxes, or custom controls | `references/component-patterns.md` |
-| Labels, errors, empty states, or success feedback | `references/content-ux.md` |
+| Labels, errors, empty states, loading, or success feedback | `references/content-ux.md` |
 | Tables, bulk actions, KPIs, or dashboards | `references/data-ui.md` |
 | Lists, cards, rows, or anything rendering user data | `references/worst-case-data.md` |
 
@@ -35,7 +35,7 @@ Logic-only changes need none of them. Apply concrete values from the reference, 
 3. **States are the spec.** Interactive elements cover default, hover, focus-visible, active, disabled, loading, error, and success. Data views cover empty, one, many, loading, error, and worst-case content (long names, unbreakable emails, huge counts). A missing state is a defect.
 4. **Semantics first.** Use `<button>` for actions, links for navigation, and `<label>` for inputs. Reach for ARIA after semantics run out.
 5. **Motion is opt-in.** Animate only for feedback, continuity, explaining state, or preventing a jarring change. The more often something fires, the less it should animate. Keyboard-driven actions stay instant. "This shouldn't animate" is a valid answer.
-6. **Perceived speed counts.** Use strong decelerating curves (quint or expo, not the `ease-out` keyword) or springs, durations under 300ms, skeletons over spinners, and optimistic updates for low-stakes actions.
+6. **Perceived speed counts.** Use strong decelerating curves (quart, quint, or expo, not the `ease-out` keyword) or springs, durations under 300ms (drawers and sheets up to 500ms), skeletons over spinners, and optimistic updates for low-stakes actions.
 7. **Accessibility is not negotiable.** Keep keyboard paths, visible focus, WCAG AA contrast, 44 by 44px touch targets, and `prefers-reduced-motion`.
 8. **Do not guess at the design system.** If a token or convention is ambiguous, ask rather than invent a parallel one.
 

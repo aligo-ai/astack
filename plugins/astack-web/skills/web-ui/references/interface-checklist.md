@@ -28,10 +28,10 @@ Rule-level checklist for user-facing markup. Report violations as `file:line`.
 - Placeholders are examples ending with `…`, never a substitute for labels.
 - Validate on blur (not per keystroke); errors inline next to fields with `aria-describedby` + `aria-invalid`; focus first error on submit.
 - A disabled submit must explain why (helper text), not just sit gray.
-- Submit stays enabled until request starts, then shows spinner; label the action specifically ("Save API Key", not "Continue").
+- Submit stays enabled until the request starts, then shows its pending state at once (see Loading and success in `content-ux.md`); label the action specifically ("Save API Key", not "Continue").
 - Checkbox/radio label + control share one hit target, no dead zones.
 - Warn before navigation with unsaved changes (router guard / `beforeunload`).
-- Destructive actions: undo window beats confirmation dialog; confirmation (`AlertDialog`, not plain `Dialog`) only for truly irreversible or batch operations. Never immediate silent destruction.
+- Destructive actions: prefer an undo toast that stays 5–10s over a confirmation dialog. Use `AlertDialog` (not plain `Dialog`) only for irreversible or batch operations. Never destroy silently.
 
 ## Content handling
 

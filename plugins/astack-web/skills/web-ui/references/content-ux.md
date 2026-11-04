@@ -39,7 +39,17 @@ An empty state is a UI state to design, never a blank region.
 
 ## Loading and success
 
+Each row adds to the one before it. The skeleton stays when the text appears.
+
+| Time since the work started | Show |
+|---|---|
+| 0–300ms | Nothing yet. A spinner that flashes reads as a glitch. |
+| 300ms | A skeleton or spinner. Once shown, keep it at least 500ms so it doesn't flicker. |
+| 1s | Text saying what is happening ("Uploading 3 files…"). |
+| 10s | Progress as a percentage or steps. If progress can't be measured, update the text with the current step. |
+
+- A submit button shows its pending state (spinner or "Saving…" label) right away, with no 300ms wait. The table applies to the rest of the screen.
 - Skeletons mirror the coming content's structure; spinners only for sub-content or unknown-shape waits.
-- Text feedback for operations >1s; keep the user's context, don't blank the screen.
+- Keep the user's context while loading; don't blank the screen.
 - Success confirmation matches the action's weight: inline state change or toast for routine saves; a full screen only for rare, significant completions.
 - Optimistic UI for low-stakes reversible actions; explicit pending state for payments/destructive/irreversible ones.

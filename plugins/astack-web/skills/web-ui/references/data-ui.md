@@ -9,7 +9,7 @@ Patterns for data-dense product surfaces: tables, lists with bulk actions, KPI/d
 - Semantic `<table>` with `<th scope="col">`/`<th scope="row">`; `role="grid"` only when cells are truly interactive with full keyboard support.
 - Sticky header on any table that scrolls; sticky first column when rows lose identity while scrolling horizontally.
 - Column count earns its place: show the columns that answer the table's primary question; move the rest behind a detail view, expandable row, or column-visibility control. 40 columns styled perfectly is still a failed table.
-- Row height/density matches the task: scanning many rows → compact; reading few rich rows → relaxed. If audiences differ, offer a density toggle, not a compromise that serves neither.
+- Row height matches the task: 32px (compact) for scanning many rows, 40px by default, 48px (relaxed) for reading a few rich rows. Under `(pointer: coarse)` rows use 48px, because 32px and 40px rows fall below the 44px touch target. If audiences differ, offer a density toggle, not a compromise that serves neither.
 
 ### Cells
 

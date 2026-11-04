@@ -51,7 +51,7 @@ The CSS keywords `ease-out` and `ease-in-out` are roughly quad strength: too sof
 
 ```css
 /* decelerate */
---ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* small moves: press, hover lift, tooltip */
+--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* short translations under 24px: hover lift, small slides */
 --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* quint strength, default for UI enter/exit */
 --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* large moves: drawers, panels, hero entrances */
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like sheet */
@@ -60,7 +60,8 @@ The CSS keywords `ease-out` and `ease-in-out` are roughly quad strength: too sof
 --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1); /* long-distance moves, explanatory motion */
 ```
 
-- Strength scales with distance. A 2px lift can't show the difference between quart and expo; a 400px drawer can.
+- Strength scales with translation distance. Under 24px (hover lift, small slides), use `--ease-out-quart`. From 24px to 200px, use `--ease-out`. Over 200px (drawers, panels, hero entrances), use `--ease-out-expo`.
+- Press feedback and scale-and-fade entrances (popovers, menus, modals) travel no path and use `--ease-out`.
 - Expo covers ~98% of its distance in the first 60% of its duration, so it reads shorter than its number. Judge by eye at the long end of the duration band, not by the value.
 - Define each role once as a token (`--ease-out` for UI enter/exit, and so on). Mixing quart in one dropdown and expo in its sibling is drift.
 - Take new curves from easing.dev or easings.co instead of hand-tuning a bezier.
@@ -71,10 +72,10 @@ A fixed curve restarts from zero velocity when interrupted. Use a spring instead
 
 ```js
 { type: "spring", duration: 0.4, bounce: 0 }   // default: critically damped, no overshoot
-{ type: "spring", duration: 0.4, bounce: 0.2 } // after a flick or drag release, or on a playful surface
+{ type: "spring", duration: 0.4, bounce: 0.2 } // after a flick or drag release, or where bounce is allowed (below)
 ```
 
-- Default to `bounce: 0`. Add bounce (0.1–0.3) only when the gesture carried momentum or the surface is playful. Overshoot on a menu that faded in feels wrong; on a card you flicked it feels right.
+- Default to `bounce: 0`. Add bounce (0.1–0.3) only when the gesture carried momentum, the repo's motion tokens already use bounce, or the user asked for it. Overshoot on a menu that faded in feels wrong; on a card you flicked it feels right.
 - CSS `linear()` approximates a spring shape, overshoot included, with no JS. Generate its points with a tool rather than writing them. It keeps a fixed duration and drops velocity on interrupt, so it suits predetermined motion (an entrance, a press release), not gestures.
 
 ## Duration
@@ -84,10 +85,11 @@ A fixed curve restarts from zero velocity when interrupted. Use a spring instead
 | Button press feedback    | 100–160ms     |
 | Tooltips, small popovers | 125–200ms     |
 | Dropdowns, selects       | 150–250ms     |
-| Modals, drawers          | 200–500ms     |
+| Modals                   | 200–250ms     |
+| Drawers, sheets          | 300–500ms     |
 | Marketing / explanatory  | Can be longer |
 
-UI animations stay under 300ms.
+UI animations stay under 300ms. The one exception is a drawer or sheet that slides in from a screen edge, which can take up to 500ms. Use `--ease-drawer` for a sheet that follows a drag and `--ease-out-expo` otherwise.
 
 Exits run about 20–40% shorter than their entrance (modal 250ms in, 150–200ms out; dropdown 200ms in, 150ms out). An entrance carries information the user has to take in: what appeared and where it came from. By the exit the user has already decided and moved on, so every frame it lingers sits in front of their next action. Three exceptions:
 
@@ -97,7 +99,7 @@ Exits run about 20–40% shorter than their entrance (modal 250ms in, 150–200m
 
 Asymmetric timing also applies within one interaction: slow where the user is deciding (hold-to-confirm 2s `linear`, since progress shouldn't ease), fast where the system responds (release 200ms `var(--ease-out)`). A faster spinner makes the same load feel shorter.
 
-Match the component's personality: a dashboard stays crisp; a toast can run slightly slower with `ease` (400ms) to feel elegant. Personality never overrides the frequency table.
+Toasts use `var(--ease-out)` and stay under 300ms, like other UI. Slower or bouncier motion needs an existing repo token or an explicit request. It never overrides the frequency table.
 
 ## Physicality
 
@@ -105,8 +107,8 @@ Match the component's personality: a dashboard stays crisp; a toast can run slig
 - Pressables get `transform: scale(0.97)` on `:active` with `transition: transform 160ms var(--ease-out)` (subtle: 0.95–0.98). `scale()` scales the label and icons too, which is what reads as a press.
 - Popovers, menus, and tooltips scale from their trigger: the primitive's origin variable (`var(--transform-origin)` in Base UI, `var(--radix-popover-content-transform-origin)` in Radix). **Modals exempt**: keep centered origin, and fade the backdrop with them.
 - Exit along the path you entered. A toast that slides in from the bottom leaves through the bottom.
-- Tooltips: delay the first, open adjacent ones instantly with no animation (`transition-duration: 0ms`).
-- Stagger group entrances 30–80ms apart, for groups seen occasionally. Stagger is decorative; never block interaction on it.
+- Tooltips: keep the primitive's delays (Radix `Tooltip.Provider` defaults to `delayDuration` 700ms and `skipDelayDuration` 300ms). If a tooltip opens within the skip window after another closes, show it instantly with no animation (`transition-duration: 0ms`).
+- Stagger group entrances 30–80ms apart, for groups seen occasionally. Cap the last item's delay at 300ms. Items past the cap enter with the last staggered item (at 50ms apart, items 7 and up enter with item 6). Stagger is decorative; never block interaction on it.
 
 ## Interruptibility
 
@@ -133,17 +135,17 @@ Swap down a tier: size changes → `scale()`; position → `translate()`; `displ
 - Hand-rolled animation never goes through state: no `setState` per frame in rAF, pointer, scroll, or drag handlers. Write `ref.current.style.transform` or a motion value.
 - JS on `requestAnimationFrame` competes with the main thread. Motion that plays during navigation, fetching, or hydration (a route-change tab indicator) belongs in CSS or WAAPI.
 - Motion (Framer Motion) hands `opacity`, `transform`, `clip-path`, and `filter` to WAAPI. The `x`/`y`/`scale`/`rotate` shorthands are hardware-accelerated from `motion` 14.2; before that, use the full `transform` string. Layout animations (`layout`, `layoutId`), `onUpdate`, `transformTemplate`, inertia, and motion-value-driven values run on the main thread in every version.
-- Mask a crossfade that won't settle with `filter: blur(2px)` during the transition. 2–5px is enough; keep animated blur under 20px, one-shot, never on large surfaces or `backdrop-filter` areas.
+- Mask a crossfade that won't settle with `filter: blur(2px)` during the transition. 2–5px is enough; keep animated blur under 20px, one-shot, never on a surface covering half the viewport area or more, and never on `backdrop-filter` areas.
 - `will-change: transform` only after you see a 1px shift at start/end or measure dropped frames, on the animating element only. Never on `*` or large containers.
 - One animation system per surface; add no animation library beyond the one the project uses.
 - Pause looping animations off-screen (`IntersectionObserver`). Infinite loops (pulse, shimmer, glow) on persistent elements run once or not at all.
-- Don't show a spinner or shimmer for work that resolves under ~300ms; the flash reads as a glitch.
+- For when a spinner or skeleton appears and how long it stays, see Loading and success in `content-ux.md`.
 
 ### Scroll-linked motion
 
 - Never drive animation from `scroll` events / `scrollY` polling. Use CSS scroll/view timelines (`animation-timeline: view()`) where supported, `IntersectionObserver` for reveals and pausing.
 - Reveals are for marketing surfaces, fire once (`{ once: true, margin: "-100px" }`), and a page gets one hero entrance, not a fade-up on every section. `clip-path: inset(0 0 100% 0)` → `inset(0 0 0 0)` is a cheap reveal.
-- Scroll-linked motion must not trigger continuous layout or paint on large surfaces.
+- Scroll-linked motion must not trigger continuous layout or paint on surfaces covering half the viewport area or more.
 
 ### Layout-like effects
 
