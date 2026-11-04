@@ -1,0 +1,15 @@
+{
+  "name": "astack",
+  "version": "0.1.0",
+  "description": "One entry point that scales process to the task, with alignment, deep engineering, and shipping skills around it.",
+  "author": {
+    "name": "Aligo"
+  },
+  "license": "MIT",
+  "agents": [
+    "./agents/correctness.md",
+    "./agents/tests.md",
+    "./agents/simplicity.md",
+    "./agents/risk.md"
+  ]
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup"
+  short_description: "Write the model sheet, Codex agents, and repo settings"
+policy:
+  allow_implicit_invocation: false

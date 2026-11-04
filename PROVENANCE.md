@@ -1,0 +1,48 @@
+# 출처
+
+astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료를 참고했습니다. 커밋은 2026-11-02에 읽은 버전이며, 나중에 비교할 때 기준으로 씁니다. 업스트림을 자동으로 추적하지는 않습니다.
+
+| 자료 | 커밋 |
+|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `4ae2317` |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack) ([cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)의 미러) | `25abb38` |
+| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `1085050` |
+| [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack) | `eb1fb6b` |
+| aligo-ai/celevu-monorepo의 `.agents/skills` | `cc75ec43` |
+
+| astack | 가져온 아이디어 |
+|---|---|
+| `work` | pstack `poteto-mode`의 라우팅, 첫 메시지 재진술, 플레이북. tstack `full-send`의 증명 규칙. |
+| `work` 플레이북 `bug` | Matt `diagnosing-bugs`의 피드백 루프, 최소화, 태그 로그. pstack `bug-fix`. |
+| `work` 플레이북 `feature` | pstack `feature`의 데이터 형태 우선. Matt `to-tickets`의 수직 슬라이스. |
+| `work` 플레이북 `refactor` | pstack `refactoring`. |
+| `work` 플레이북 `investigate` | pstack `investigation`. Matt `research`의 1차 자료 원칙. |
+| `work` 플레이북 `perf` | pstack `perf-issue`, `benchmark-checklist`. |
+| `work` 플레이북 `parallel` | Matt `implement-spec`의 프론티어와 머저. |
+| `grill` | Matt `grilling`을 거의 그대로. |
+| `pr` | tstack `file-pr`. Matt `pr`의 템플릿과 요약 뷰(Dex Horthy의 `show-me`를 출처로 밝힘). |
+| `references/dispatch.md` | t3-pstack의 위임 규칙. tstack의 도구 존재 기반 폴백. |
+| `references/specs.md` | celevu 워크플로를 파일 하나로 축소. |
+| `wayfinder` | Matt `wayfinder`의 지도 작성. |
+| `prototype` | Matt `prototype`. celevu 프로토타입 스킬의 일회용 원칙. |
+| `arena` | pstack `arena`, `architect`의 모델별 경쟁과 교차 심사. |
+| `review` | Matt `code-review`의 표준 축과 목표 축 분리. celevu 리뷰 절차의 병렬 리뷰어. |
+| `interrogate` | pstack `interrogate`. pstack의 blast radius, thermo 리뷰. |
+| `council` | t3-pstack의 council 예산과 원장. |
+| `babysit` | tstack `babysit-pr`. `scripts/pr-wait`는 원본을 그대로 복사. |
+| `full-send` | tstack `full-send`. 다섯 항목 머지 게이트 포함. |
+| `takeover` | tstack `takeover`, `modernize`. |
+| `how` | pstack `how`, `why`, `code-archaeology`, 인식론 규칙. |
+| `retro` | Matt `retro`. pstack `reflect`, `correct`. |
+| `setup` | t3-pstack `setup-pstack`. celevu 설정 관례. |
+| `principles` | pstack `principle-*` 스킬을 색인 하나와 잎 문서 18개로 통합. |
+| `tdd` | Matt `tdd`. pstack `principle-test-behavior-not-implementation`. |
+| `domain-modeling` | Matt `domain-modeling`. celevu solution-notes 규칙. |
+| `writing` | pstack `unslop`. tstack `leaving-pr-comments`. |
+| `agents/` 리뷰어 4개 | celevu 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. |
+| `web-ui` | celevu UI/UX 가이드라인. Emil Kowalski의 모션 원칙, Refactoring UI, Web Interface Guidelines. |
+| `web-review` | celevu 프런트엔드 엔지니어링 리뷰와 UX 리뷰. |
+| `effect-backend` | celevu 백엔드 구현 체크리스트와 엔지니어링 리뷰. |
+| 마켓플레이스 구조 | t3-pstack. |
+
+서드파티 고지는 [NOTICE.md](NOTICE.md)에 있습니다.

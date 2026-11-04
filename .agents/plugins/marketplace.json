@@ -1,0 +1,38 @@
+{
+  "name": "astack",
+  "interface": {
+    "displayName": "astack"
+  },
+  "plugins": [
+    {
+      "name": "astack",
+      "source": {
+        "source": "local",
+        "path": "./plugins/astack"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL",
+        "products": [
+          "CODEX"
+        ]
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "astack-web",
+      "source": {
+        "source": "local",
+        "path": "./plugins/astack-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL",
+        "products": [
+          "CODEX"
+        ]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

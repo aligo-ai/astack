@@ -1,0 +1,12 @@
+# 고지
+
+astack 일부는 아래 프로젝트의 글을 고쳐 썼습니다. 모두 MIT 라이선스입니다. 어느 부분인지는 [PROVENANCE.md](PROVENANCE.md)에 있습니다.
+
+- [mattpocock/skills](https://github.com/mattpocock/skills), Copyright (c) 2026 Matt Pocock
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack), Copyright (c) 2026 Lauren Tan
+- [t3dotgg/tstack](https://github.com/t3dotgg/tstack), Copyright (c) 2026 Theo Browne
+- [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack), T3 수정분 Copyright (c) 2026 Christian Bager Bach Houmann
+
+`plugins/astack/skills/babysit/scripts/pr-wait`는 tstack의 파일을 수정 없이 복사했습니다. MIT 전문은 같은 폴더의 `pr-wait.LICENSE`에 있습니다.
+
+[LICENSE](LICENSE)의 MIT 라이선스 본문이 각 프로젝트에 해당 저작권 문구와 함께 적용됩니다.

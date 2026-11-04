@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interrogate"
+  short_description: "Break a change; only findings proven by a run survive"
+policy:
+  allow_implicit_invocation: false

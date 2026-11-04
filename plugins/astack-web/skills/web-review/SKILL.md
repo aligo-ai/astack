@@ -1,0 +1,67 @@
+---
+name: web-review
+description: Review a front-end change for engineering and user experience, including a real browser check and a visual critique. Use when asked for UX or front-end review, or when a review routes a UI change here.
+---
+
+# Web review
+
+Review the change as a user meets it and as the next engineer will read it. Read-only unless the user asked for fixes. Repo rules and nearby patterns win over this skill.
+
+Read `docs/solutions/` topics for the area, and the `../web-ui/SKILL.md` references that match the change. Cite violations as `file:line`.
+
+## 1. Engineering
+
+Trace the changed route or component from its entry point to the API boundary.
+
+- **Ownership.** Route, component, hook, or shared utility. No one-off abstraction unless something reuses it now.
+- **State and data.** Single source of truth, invalidation, loading and error propagation, and auth, env, and i18n boundaries.
+- **API use.** Typed clients and schemas, error shapes handled, and no backend rules duplicated in the client.
+- **Performance.** Network waterfalls, unbounded lists, expensive render work, unstable effects, bundle-heavy imports, and accidental client-only work. Name the path and the trigger behind each claim.
+- **Tests.** They prove behavior through the public UI or API, not internal call counts.
+
+## 2. Experience
+
+- **Flow and states.** Default, loading, empty, error, success, disabled, and overflow.
+- **Accessibility.** Labels, keyboard path, focus, contrast, and semantic controls.
+- **Responsive behavior.** Layout and density at each breakpoint.
+- **Copy.** Clear and consistent, with buttons that name the outcome.
+- **Consistency.** Matches neighboring screens and existing components.
+
+## 3. Browser check
+
+User-facing screen changes need a real look. Run the app, walk the changed flow, and capture the primary state and the key alternates.
+
+- In T3, use `preview_*` for web and `device_*` for mobile.
+- Elsewhere, run a throwaway Playwright script once, headless, outside the repo's tests. Delete it afterward.
+
+## 4. Visual critique
+
+Read the screenshots against the polish pass in `../web-ui/references/visual-design.md`. Squint-test the hierarchy, and check spacing rhythm, alignment, state coverage, and drift from neighboring screens. A flow that works with visible drift is a finding. Do not invent defects, since a clean first pass is a valid result.
+
+If the browser check cannot run, give the exact reason: non-visual change, missing credentials, unreachable server, or no browser tool. Skip the critique for the same reason.
+
+## Report
+
+```markdown
+## Web review
+
+**Scope:** <files and flows>
+
+### Blockers
+- `file:line` Issue. User or caller impact. Smallest fix.
+
+### Should fix
+
+### Nits
+
+**Accessibility:**
+**Responsive:**
+**States:**
+**Performance:**
+**Visual critique:** clean | findings | skipped (reason)
+**Browser check:** result | skipped (reason) | not applicable
+```
+
+`blocker` means the intended case is wrong or an accessibility barrier exists. `should` means a real problem users will hit within the goal. Everything else is `nit`.
+
+A user-facing change is not reviewed until it has a browser result or an explicit skip reason.

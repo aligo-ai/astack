@@ -1,0 +1,21 @@
+{
+  "name": "astack",
+  "owner": {
+    "name": "Aligo"
+  },
+  "description": "Agent skills for engineering at Aligo.",
+  "plugins": [
+    {
+      "name": "astack",
+      "source": "./plugins/astack",
+      "description": "One entry point that scales process to the task, with alignment, deep engineering, and shipping skills around it.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "astack-web",
+      "source": "./plugins/astack-web",
+      "description": "Opt-in web stack guidance for astack: UI craft, frontend and UX review, and Effect backends.",
+      "version": "0.1.0"
+    }
+  ]
+}

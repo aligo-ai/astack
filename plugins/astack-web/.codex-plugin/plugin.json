@@ -1,0 +1,16 @@
+{
+  "name": "astack-web",
+  "version": "0.1.0",
+  "description": "Opt-in web stack guidance for astack: UI craft, frontend and UX review, and Effect backends.",
+  "author": {
+    "name": "Aligo"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "astack-web",
+    "shortDescription": "UI craft, frontend review, and Effect backend guidance",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

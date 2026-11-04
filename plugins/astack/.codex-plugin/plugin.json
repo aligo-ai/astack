@@ -1,0 +1,16 @@
+{
+  "name": "astack",
+  "version": "0.1.0",
+  "description": "One entry point that scales process to the task, with alignment, deep engineering, and shipping skills around it.",
+  "author": {
+    "name": "Aligo"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "astack",
+    "shortDescription": "Scale process to the task, from goal to ready PR",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

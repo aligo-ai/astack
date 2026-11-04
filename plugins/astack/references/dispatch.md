@@ -1,0 +1,73 @@
+# Dispatch
+
+How any astack skill starts a subagent.
+
+## Roles
+
+Skills name roles, never models. List roles take several entries, one child per entry.
+
+| Role | Used by | T3 `role` |
+|---|---|---|
+| `feature, refactoring` | `work` feature and refactor children, `parallel` units | `implementation` |
+| `bug-fix` | `work` bug children, `parallel` units that fix a bug | `implementation` |
+| `perf-issue` | `work` perf children | `implementation` |
+| `judgment and prose` | Design, prose, and `review`'s reviewers | `design` or `review` |
+| `hardest tasks` | A child on the hardest call in a run, such as a premise two fixes failed on | `design` or `implementation` |
+| `how explorer` | `how` angles, and read-only lookups for `grill` and `wayfinder` | `research` |
+| `how explainer` | `how` explainer | `research` |
+| `why investigators` | `how` why-mode investigators | `research` |
+| `why synthesizer` | `how` why-mode synthesizer | `research` |
+| `retro tooling` | `retro` tooling lens | `research` |
+| `retro judgment` | `retro` judgment and divergent lenses | `research` |
+| `arena runners` (list) | `arena` candidates | `implementation` |
+| `arena cross-judge pool` (list) | `arena` judge, one entry chosen | `review` |
+| `interrogate reviewers` (list) | `interrogate` adversaries | `review` |
+| `council members` (list) | `council` members | `review` |
+| `external` | `council` single reviewer from another provider | `review` |
+
+## Sheet
+
+Each harness has its own sheet in `${XDG_CONFIG_HOME:-~/.config}/astack/`, because each can run different models. Read only the one for where you are:
+
+| Where | Sheet | Entry | How to run it |
+|---|---|---|---|
+| T3 (`orchestrator_capabilities` answers) | `models.t3.md` | `claudeAgent/claude-opus-5-5 effort=high` | Split it into `providerInstanceId`, `model`, and `options` |
+| Claude Code | `models.claude.md` | `opus effort=high` | `model` is the alias (`opus`, `sonnet`, `haiku`, `fable`), `effort` its option |
+| Codex | `models.codex.md` | `gpt-6.1-sol reasoningEffort=high` | The model ID, with its reasoning effort when the tool takes it |
+
+A sheet holds one `role: entry` line per role, and a list role separates entries with commas. Entries take the form in the table. `setup` writes the sheet. `inherit-parent` and `auto` mean the parent's model. With no sheet or no line, run on the parent's model. An entry this harness cannot run also runs on the parent's model, so a list role keeps its length. With no `external` line, use the first `council members` entry from another family.
+
+## Route
+
+T3 tools can load late, and on Claude Code they sit behind ToolSearch. Try `orchestrator_capabilities` once before you call T3 absent.
+
+- **T3.** Call `delegate_task` with `mode: "async"`, the T3 `role` from the table, a `target` split from the sheet entry into `providerInstanceId`, `model`, and `options`, and a stable `clientRequestId`. A child that writes gets `isolation: "worktree"`, which starts from the parent commit, so copy in any uncommitted changes it needs. Its completion wakes this thread, so end your turn instead of polling. Stop a child with `task_cancel`. A new review round is a new `delegate_task`, never a message to an old child.
+- **Elsewhere.** Use the harness's own subagent tool.
+
+## Brief
+
+A child knows only its brief. Give it the goal, the scope, a checkable success criterion, and absolute paths. Start each one with a fresh context. Tell a read-only child to inspect and change nothing. A child never watches a PR, and it starts no subagents unless its brief says to.
+
+## Named agents
+
+`../agents/` holds the reviewers `correctness`, `tests`, `simplicity`, and `risk`.
+
+| Harness | How to start one |
+|---|---|
+| Claude Code | Subagent type `astack:<name>` |
+| Codex | Agent `<name>`, installed by `setup` into `~/.codex/agents/` |
+| T3 | `delegate_task` with a brief that opens "Read `<absolute path to ../agents/<name>.md>` in full and act as it says" |
+
+If a named agent is not available, start a general subagent with the same opening line.
+
+## Read-only fan-outs
+
+Claude Code's tool limits leave Bash open, and Codex and T3 rely on instructions alone, so check the result. Save `git status --porcelain` and `git stash list` before the fan-out and compare them after. If either changed, report it, restore nothing silently, and treat that child's findings as unverified.
+
+## Results
+
+You own a child's work. Read its diff yourself, and treat its report as a claim to verify.
+
+A list role needs at least two model families to count as independent. When it runs on one family, use fresh subagents and say "single-provider" in the report.
+
+A timeout, an error, or an empty reply is not approval.

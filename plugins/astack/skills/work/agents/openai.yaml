@@ -1,0 +1,5 @@
+interface:
+  display_name: "Work"
+  short_description: "Take a goal to a proven change and a ready PR"
+policy:
+  allow_implicit_invocation: false
