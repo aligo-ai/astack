@@ -1,0 +1,5 @@
+interface:
+  display_name: "Rephrase Last Message"
+  short_description: "Say the last answer again in plain words, with the missing context"
+policy:
+  allow_implicit_invocation: false

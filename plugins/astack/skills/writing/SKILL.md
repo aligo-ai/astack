@@ -38,7 +38,7 @@ Scan for the patterns below, then rewrite. Keep the meaning and the intended ton
 - Write whole sentences. Do not drop articles or use arrows and symbols that make the reader decode.
 - Cut hedging and chatbot phrases: "I hope this helps", "Great question", "It is important to note".
 
-Korean text follows the same rules. Write natural Korean, and do not translate English sentence shapes.
+Korean text follows the same rules. Also read and follow `../korean-writing/SKILL.md`.
 
 ## GitHub comments
 

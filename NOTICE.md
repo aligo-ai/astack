@@ -6,6 +6,10 @@ astack 일부는 아래 프로젝트의 글을 고쳐 썼습니다. 모두 MIT �
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack), Copyright (c) 2026 Lauren Tan
 - [t3dotgg/tstack](https://github.com/t3dotgg/tstack), Copyright (c) 2026 Theo Browne
 - [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack), T3 수정분 Copyright (c) 2026 Christian Bager Bach Houmann
+- [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean), Copyright (c) 2026 snflkd
+- [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai), Copyright (c) 2026 epoko77-ai
+- [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill), Copyright (c) 2026 (LICENSE에 저작권자 이름이 없습니다)
+- [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills), Copyright (c) 2026 Dale Seo
 
 `plugins/astack/skills/babysit/scripts/pr-wait`는 tstack의 파일을 수정 없이 복사했습니다. MIT 전문은 같은 폴더의 `pr-wait.LICENSE`에 있습니다.
 
