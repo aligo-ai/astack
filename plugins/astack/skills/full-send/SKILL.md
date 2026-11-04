@@ -1,6 +1,8 @@
 ---
 name: full-send
 description: Finish a goal unattended through to a merged PR. Use only when the user explicitly says "full send".
+argument-hint: "<goal, issue ref, or spec>"
+disable-model-invocation: true
 ---
 
 # Full send

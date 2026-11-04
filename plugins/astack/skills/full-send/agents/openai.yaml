@@ -1,0 +1,5 @@
+interface:
+  display_name: "Full Send"
+  short_description: "Finish a goal unattended through to a merged PR"
+policy:
+  allow_implicit_invocation: false

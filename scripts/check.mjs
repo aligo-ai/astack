@@ -15,6 +15,8 @@ const ROSTER = {
   ],
   "astack-web": ["web-ui", "web-review", "effect-backend"],
 };
+// Entry points only the user starts. Every other skill can be started by the user or the model.
+const USER_INVOKED = new Set(["work", "full-send", "how", "retro", "setup"]);
 const MODEL_INVOKED_LIMIT = 300;
 const SIZE_LIMITS = { work: 6000, default: 8000 };
 const BANNED = [/—/, /celevu/i, /\bCV2-/, /customfield_/];
@@ -73,6 +75,9 @@ function checkSkill(plugin, skillDir) {
   if (!meta.description) fail(file, "no description");
 
   const userInvoked = meta["disable-model-invocation"] === "true";
+  if (userInvoked !== USER_INVOKED.has(name)) {
+    fail(file, USER_INVOKED.has(name) ? "entry point needs disable-model-invocation: true" : "only entry points may set disable-model-invocation");
+  }
   if (!userInvoked && meta.description?.length > MODEL_INVOKED_LIMIT) {
     fail(file, `description is ${meta.description.length} chars, limit ${MODEL_INVOKED_LIMIT}`);
   }
