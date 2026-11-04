@@ -19,29 +19,63 @@ Answering "this shouldn't animate" with zero lines of code is a valid result.
 
 Take the first that fits:
 
-| Need                                                      | Tool                                 |
-| --------------------------------------------------------- | ------------------------------------ |
-| Hover, press, color, a class or attribute toggle          | CSS transition                       |
-| Entry on mount, no JS state                               | `@starting-style`                    |
-| Predetermined motion that plays while the page is busy    | CSS animation (off the main thread)  |
-| JS control without a library                              | WAAPI (`element.animate()`)          |
+| Need                                                        | Tool                                  |
+| ----------------------------------------------------------- | ------------------------------------- |
+| Hover, press, color, a class or attribute toggle            | CSS transition                        |
+| Entry on mount, no JS state                                 | `@starting-style`                     |
+| Predetermined motion that plays while the page is busy      | CSS animation (off the main thread)   |
+| JS control without a library                                | WAAPI (`element.animate()`)           |
 | Springs, layout animations, exit animations, gesture values | The project's motion library (Motion) |
 
 If the task needs a component (toast, drawer, command menu, dropdown), use the project's primitive or an established library rather than hand-rolling one.
 
 ## Easing
 
-- Entering or exiting: `ease-out` (starts fast, feels responsive). Default when unsure.
-- Moving/morphing on screen: `ease-in-out`.
-- Hover/color change: `ease`. Constant motion (marquee, progress fill): `linear`.
-- **Never `ease-in` on UI.** It delays the exact moment the user watches; `ease-out` at 200ms feels faster than `ease-in` at 200ms.
-- Built-in easings are weak; prefer strong custom curves. Take new ones from easing.dev or easings.co instead of hand-rolling.
+Choose the shape from what the element does, then the strength from how far it travels, then whether a fixed curve is enough at all.
+
+### Shape
+
+| Motion                                             | Shape                                      |
+| -------------------------------------------------- | ------------------------------------------ |
+| Entering, exiting, responding to input (default)   | Decelerate (ease-out family)               |
+| Moving or morphing between two on-screen positions | Accelerate-decelerate (ease-in-out family) |
+| Color or opacity-only change, no visible path      | `ease` or a gentle decelerate              |
+| Marquee, progress, hold-to-confirm fill            | `linear` (progress shouldn't ease)         |
+| Interruptible, gesture-driven, or physical         | Spring (see below), not a curve            |
+
+**Never `ease-in` on UI.** It delays the exact moment the user watches; a decelerating curve at 200ms feels faster than an accelerating one at 200ms.
+
+### Strength
+
+The CSS keywords `ease-out` and `ease-in-out` are roughly quad strength: too soft to read as intentional, and the look of generic UI. Use stronger families. Quart and quint decelerate harder; expo is the strongest, nearly all movement up front and a long, almost invisible tail.
 
 ```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like drawer */
+/* decelerate */
+--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* small moves: press, hover lift, tooltip */
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* quint strength, default for UI enter/exit */
+--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* large moves: drawers, panels, hero entrances */
+--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like sheet */
+/* accelerate-decelerate */
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* quart strength, on-screen movement */
+--ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1); /* long-distance moves, explanatory motion */
 ```
+
+- Strength scales with distance. A 2px lift can't show the difference between quart and expo; a 400px drawer can.
+- Expo covers ~98% of its distance in the first 60% of its duration, so it reads shorter than its number. Judge by eye at the long end of the duration band, not by the value.
+- Define each role once as a token (`--ease-out` for UI enter/exit, and so on). Mixing quart in one dropdown and expo in its sibling is drift.
+- Take new curves from easing.dev or easings.co instead of hand-tuning a bezier.
+
+### Springs
+
+A fixed curve restarts from zero velocity when interrupted. Use a spring instead when the motion can be reversed mid-flight (a toggled panel, an expanding card), when a gesture hands over velocity (drag release, flick), or when the element should feel physical (layout morphs, shared elements).
+
+```js
+{ type: "spring", duration: 0.4, bounce: 0 }   // default: critically damped, no overshoot
+{ type: "spring", duration: 0.4, bounce: 0.2 } // after a flick or drag release, or on a playful surface
+```
+
+- Default to `bounce: 0`. Add bounce (0.1–0.3) only when the gesture carried momentum or the surface is playful. Overshoot on a menu that faded in feels wrong; on a card you flicked it feels right.
+- CSS `linear()` approximates a spring shape, overshoot included, with no JS. Generate its points with a tool rather than writing them. It keeps a fixed duration and drops velocity on interrupt, so it suits predetermined motion (an entrance, a press release), not gestures.
 
 ## Duration
 
@@ -53,7 +87,15 @@ If the task needs a component (toast, drawer, command menu, dropdown), use the p
 | Modals, drawers          | 200–500ms     |
 | Marketing / explanatory  | Can be longer |
 
-UI animations stay under 300ms. Exits faster than entrances. Asymmetric timing: slow where the user is deciding (hold-to-confirm 2s `linear`, since progress shouldn't ease), fast where the system responds (release 200ms ease-out). A faster spinner makes the same load feel shorter.
+UI animations stay under 300ms.
+
+Exits run about 20–40% shorter than their entrance (modal 250ms in, 150–200ms out; dropdown 200ms in, 150ms out). An entrance carries information the user has to take in: what appeared and where it came from. By the exit the user has already decided and moved on, so every frame it lingers sits in front of their next action. Three exceptions:
+
+- An exit that explains where something went (minimize to a dock, item flying into a cart) is spatial continuity; give it the entrance's duration.
+- A gesture dismissal follows the release velocity (spring), not a duration.
+- An exit the user must notice (a deleted row collapsing) needs enough time to be seen.
+
+Asymmetric timing also applies within one interaction: slow where the user is deciding (hold-to-confirm 2s `linear`, since progress shouldn't ease), fast where the system responds (release 200ms `var(--ease-out)`). A faster spinner makes the same load feel shorter.
 
 Match the component's personality: a dashboard stays crisp; a toast can run slightly slower with `ease` (400ms) to feel elegant. Personality never overrides the frequency table.
 
@@ -70,19 +112,18 @@ Match the component's personality: a dashboard stays crisp; a toast can run slig
 
 - CSS **transitions** retarget mid-animation; **keyframes** restart from zero. Use transitions for anything triggered rapidly (toasts, toggles).
 - Use `@starting-style` for entry animation without JS; fall back to the `data-mounted` + effect pattern where support lacks.
-- Springs keep velocity when interrupted, ideal for gestures a user may reverse. Motion: `{ type: "spring", duration: 0.5, bounce: 0.2 }`.
-- Default spring has no overshoot (`bounce: 0`). Add bounce (0.1–0.3) only when the gesture carried momentum (a flick, a drag release) or the surface is playful. Overshoot on a menu that faded in feels wrong.
+- Springs keep velocity when interrupted, so gesture-driven and reversible motion uses one (config under Easing).
 - On interrupt, animate from the current on-screen value, never from the logical target, or the element jumps. Never lock out input during a transition.
 
 ## Performance
 
 The frame budget is 16.7ms at 60Hz and 8ms at 120Hz. Design against 8ms, and judge on a mid-range phone, not a fast laptop.
 
-| Tier            | Properties                                                                   |
-| --------------- | ---------------------------------------------------------------------------- |
-| Composite only  | `transform`, `opacity`; in current Chrome/Firefox also `filter`, `clip-path`, `background-color` |
-| Paint           | `box-shadow`, `border-radius`, `color`                                       |
-| Layout          | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width`        |
+| Tier           | Properties                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| Composite only | `transform`, `opacity`; in current Chrome/Firefox also `filter`, `clip-path`, `background-color` |
+| Paint          | `box-shadow`, `border-radius`, `color`                                                           |
+| Layout         | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width`                            |
 
 Swap down a tier: size changes → `scale()`; position → `translate()`; `display`/`visibility` swaps → `opacity`; animated `box-shadow` → `filter: drop-shadow()`. Accordions are the tolerated layout exception: keep them short (~200ms) and animate to a measured height, not `auto`.
 
