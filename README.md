@@ -28,6 +28,30 @@ codex plugin add astack@astack
 codex plugin add astack-web@astack
 ```
 
+## 업데이트 방법
+
+마켓플레이스를 먼저 최신 상태로 갱신한 다음 플러그인을 업데이트합니다.
+
+### Claude Code
+
+```sh
+claude plugin marketplace update astack
+claude plugin update astack@astack
+claude plugin update astack-web@astack
+```
+
+업데이트한 내용은 Claude Code를 다시 시작해야 적용됩니다.
+
+### Codex
+
+```sh
+codex plugin marketplace upgrade astack
+codex plugin add astack@astack
+codex plugin add astack-web@astack
+```
+
+`codex plugin marketplace upgrade`는 마켓플레이스 사본만 갱신하므로, `codex plugin add`를 다시 실행해 갱신된 사본으로 플러그인을 재설치합니다.
+
 ## 사용법
 
 ### 최초 세팅
