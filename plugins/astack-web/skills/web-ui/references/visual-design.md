@@ -20,7 +20,8 @@ Layout, typography, color, and polish guidance for product UI. A product surface
 
 - One well-tuned family carries a product UI; fixed `rem` scale (no fluid type in app UI), ratio 1.125–1.2, ~5 sizes total. Fewer sizes with more contrast: 14/15/16px neighbors are muddy hierarchy.
 - Body ≥16px / 1rem; `rem` not `px` (respects user settings); never disable zoom.
-- Measure 45–75ch (`max-width: 65ch`); line-height tighter for headings (1.1–1.2), looser for body (1.5–1.7).
+- Measure 45–75ch (`max-width: 65ch`); line-height tighter for headings (1.1–1.2), looser for body (1.5–1.7), looser still for scripts with tall marks (Vietnamese, Thai) and Korean.
+- Tracking is size-specific, never one value everywhere: large headings `-0.01em` to `-0.02em`, body near `0`, small text slightly positive.
 - Light-on-dark text compensates on three axes: +0.05–0.1 line-height, +0.01–0.02em letter-spacing, optionally one weight step up.
 - ALL-CAPS labels need `letter-spacing: 0.05em`–`0.12em`.
 - ≤3–4 weights, each with a defined role; load only used weights; `font-display: swap` + metric-matched fallback against layout shift.
@@ -37,6 +38,13 @@ Layout, typography, color, and polish guidance for product UI. A product surface
 - Never gray text on colored backgrounds; use a darker shade of that color or transparency.
 - Dark mode is not inverted light mode: depth via lighter surfaces (3-step scale) instead of shadows; slightly desaturated accents; slightly reduced body weight.
 - Heavy alpha usage signals an incomplete palette; define explicit overlay colors (exception: focus rings).
+
+## Depth and translucency
+
+- Translucent chrome (sticky headers, toolbars, sheets) is `backdrop-filter: blur()` over a semi-transparent token background with content scrolling under it. Never stack a translucent surface on another; legibility collapses. Honor `prefers-reduced-transparency` with a solid fallback.
+- Text over translucency gets higher contrast and can go one weight up; no flat gray.
+- Where floating chrome overlaps scrolling content, a short fade mask reads better than a hard 1px divider. A gradient fade needs extra stops along an ease curve, or its edge shows.
+- A blocking task dims the background with a scrim; a parallel, non-blocking panel separates by elevation without one.
 
 ## Anti-slop defaults
 

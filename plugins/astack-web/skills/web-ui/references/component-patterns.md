@@ -1,6 +1,6 @@
 # Component interaction patterns
 
-Per-widget keyboard, focus, and ARIA contracts. Accessible primitives (e.g. shadcn/Radix) usually deliver these, so the job is (a) use the right primitive instead of hand-rolling, and (b) verify composition didn't break the contract. When building anything custom, match the spec below.
+Per-widget keyboard, focus, and ARIA contracts. Accessible primitives (e.g. Base UI, Radix, shadcn) usually deliver these, so the job is (a) use the right primitive instead of hand-rolling, and (b) verify composition didn't break the contract. When building anything custom, match the spec below.
 
 ## Universal contract
 

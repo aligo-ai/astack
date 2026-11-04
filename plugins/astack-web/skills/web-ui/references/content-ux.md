@@ -9,6 +9,7 @@ Rules for interface copy: labels, errors, empty states, loading feedback. Route 
 - Same nouns and verbs as the rest of the product. A "Workspace" here can't be a "Project" three screens away.
 - Numerals for counts ("8 deployments"); consistent capitalization scheme across all labels; periods on sentences, not on labels.
 - No blame, no jargon, no internal error codes as the primary message.
+- Navigation labels name what's inside ("Invoices", "Library"), not umbrellas ("Home", "Hub"). Every screen answers where am I, where can I go, and how do I get out.
 
 ## Buttons and actions
 

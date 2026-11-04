@@ -10,6 +10,7 @@ astack 일부는 아래 프로젝트의 글을 고쳐 썼습니다. 모두 MIT �
 - [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai), Copyright (c) 2026 epoko77-ai
 - [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill), Copyright (c) 2026 (LICENSE에 저작권자 이름이 없습니다)
 - [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills), Copyright (c) 2026 Dale Seo
+- [emilkowalski/skills](https://github.com/emilkowalski/skills), Copyright (c) 2026 Emil Kowalski
 
 `plugins/astack/skills/babysit/scripts/pr-wait`는 tstack의 파일을 수정 없이 복사했습니다. MIT 전문은 같은 폴더의 `pr-wait.LICENSE`에 있습니다.
 

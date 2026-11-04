@@ -16,16 +16,17 @@ Trace the changed route or component from its entry point to the API boundary.
 - **Ownership.** Route, component, hook, or shared utility. No one-off abstraction unless something reuses it now.
 - **State and data.** Single source of truth, invalidation, loading and error propagation, and auth, env, and i18n boundaries.
 - **API use.** Typed clients and schemas, error shapes handled, and no backend rules duplicated in the client.
-- **Performance.** Network waterfalls, unbounded lists, expensive render work, unstable effects, bundle-heavy imports, and accidental client-only work. Name the path and the trigger behind each claim.
+- **Performance.** Network waterfalls, unbounded lists, expensive render work, unstable effects, bundle-heavy imports, and accidental client-only work. Name the path and the trigger behind each claim, and say whether it is verified from code or needs a device recording.
 - **Tests.** They prove behavior through the public UI or API, not internal call counts.
 
 ## 2. Experience
 
-- **Flow and states.** Default, loading, empty, error, success, disabled, and overflow.
+- **Flow and states.** Default, loading, empty, one item, error, success, disabled, and overflow.
 - **Accessibility.** Labels, keyboard path, focus, contrast, and semantic controls.
 - **Responsive behavior.** Layout and density at each breakpoint.
 - **Copy.** Clear and consistent, with buttons that name the outcome.
 - **Consistency.** Matches neighboring screens and existing components.
+- **Motion.** Measure each animation against `../web-ui/references/motion.md` and cite exact values. Prefer fixes in this order: delete, reduce, fix easing, fix origin, make interruptible, move to composite properties, then polish. Animation on a keyboard or 100+/day action, `scale(0)`, `ease-in` on UI, or a layout-property animation with an easy transform fix is a blocker.
 
 ## 3. Browser check
 
@@ -33,6 +34,8 @@ User-facing screen changes need a real look. Run the app, walk the changed flow,
 
 - In T3, use `preview_*` for web and `device_*` for mobile.
 - Elsewhere, run a throwaway Playwright script once, headless, outside the repo's tests. Delete it afterward.
+
+For lists, cards, rows, and forms that render user data, also run the worst-case pass in `../web-ui/references/worst-case-data.md`: swap in the worst-case fixture at the data boundary, then capture it at the real container width, 320px, and 200% zoom. Touch, gesture, safe-area, and keyboard behavior don't reproduce in emulation; mark them unverified unless checked on a device.
 
 ## 4. Visual critique
 
@@ -57,6 +60,8 @@ If the browser check cannot run, give the exact reason: non-visual change, missi
 **Accessibility:**
 **Responsive:**
 **States:**
+**Worst-case data:** held | findings | not applicable
+**Motion:**
 **Performance:**
 **Visual critique:** clean | findings | skipped (reason)
 **Browser check:** result | skipped (reason) | not applicable

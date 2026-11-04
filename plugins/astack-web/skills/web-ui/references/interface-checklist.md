@@ -35,9 +35,10 @@ Rule-level checklist for user-facing markup. Report violations as `file:line`.
 
 ## Content handling
 
-- Text containers handle long content: `truncate`, `line-clamp-*`, or `break-words`; flex children need `min-w-0` for truncation to work.
+- Text containers handle long content: `truncate`, `line-clamp-*`, or `overflow-wrap: anywhere` for emails and URLs; flex children need `min-w-0` for truncation to work; avatars, icons, badges, and trailing actions get `shrink-0`.
 - Handle empty strings/arrays. Design the empty state, don't render broken UI.
-- Anticipate short, average, and very long user-generated content.
+- Anticipate short, average, and very long user-generated content. Lists, cards, and rows get a worst-case data pass (`references/worst-case-data.md`).
+- Counts pluralize via `Intl.PluralRules` ("1 member"); relative times switch to an absolute date after about a week.
 - Typography details: `…` not `...`; curly quotes in rendered copy; `tabular-nums` for number columns; `text-wrap: balance`/`pretty` on headings; non-breaking spaces in `10&nbsp;MB`, `⌘&nbsp;K`, brand names; loading labels end with `…`.
 
 ## Performance
@@ -54,27 +55,33 @@ Rule-level checklist for user-facing markup. Report violations as `file:line`.
 
 ## Touch and mobile
 
-- `touch-action: manipulation`; intentional `-webkit-tap-highlight-color`.
-- `overscroll-behavior: contain` in modals/drawers/sheets.
+- `touch-action: manipulation` on tappables; press feedback on `:active` / `pointerdown`, not only on `click`.
+- `-webkit-tap-highlight-color: transparent` once on `html`, and then every tappable needs its own `:active` state.
+- Inputs at 16px minimum, or iOS zooms on focus and never zooms back. Fix that instead of disabling zoom. Set `inputmode`, `enterkeyhint`, and `autocapitalize="none"` on codes and usernames.
+- `100dvh` for app shells and bottom-pinned UI; `100svh` for heroes (no shift as the URL bar collapses); never `100vh`.
+- `overscroll-behavior: none` on `html, body` in app-like UIs (keep pull-to-refresh on documents); `contain` on inner scrollers, modals, drawers, sheets. Never a `touchmove` + `preventDefault()` listener.
+- `env(safe-area-inset-*)` on fixed headers, tab bars, toasts, and sheets needs `viewport-fit=cover` in the viewport meta, or every inset is `0`.
+- `user-select: none` on controls (buttons, tabs, chips, drag handles) so long-press doesn't select labels; never on `body` or content.
 - 44×44px minimum touch targets (expand hit area with padding or pseudo-element when the visual is smaller).
 - `autoFocus` sparingly, desktop-only, single primary input.
-- Full-bleed layouts respect `env(safe-area-inset-*)`.
-- Gate hover effects behind `@media (hover: hover) and (pointer: fine)`.
+- Gate hover effects behind `@media (hover: hover) and (pointer: fine)`; touch leaves `:hover` stuck after a tap. Branch on capability queries, never user-agent sniffing.
+- Device emulation reproduces none of the above. Verify on a real phone, or say which items are unverified.
 
 ## Theming and i18n
 
-- Dark theme: `color-scheme: dark` on `<html>`; `<meta name="theme-color">` matches background; explicit colors on native `<select>`.
+- Dark theme: `color-scheme: dark` on `<html>`; one `<meta name="theme-color">` per `prefers-color-scheme`, matching the top-of-page background; explicit colors on native `<select>`.
 - Dates/numbers/currency via `Intl.*` (copy via the project's i18n library), never hardcoded formats.
 - Brand names, code tokens, identifiers wrapped with `translate="no"`.
 
 ## Stack conventions (examples: Tailwind, shadcn)
 
-- `h-dvh`, never `h-screen` (mobile browser chrome).
+- `h-dvh` (app shell) or `min-h-svh` (hero), never `h-screen` (mobile browser chrome).
 - Fixed `z-index` scale from the project; no arbitrary `z-[…]` values.
 - `size-*` for square elements instead of `w-*` + `h-*`.
 - `cn` (`clsx` + `tailwind-merge`) for conditional class logic.
 - Loading states use structural skeletons matching content shape, not generic spinners.
-- Accessible primitives (e.g. Radix) for anything with keyboard/focus behavior; never rebuild keyboard/focus handling by hand; never mix primitive systems in one interaction surface.
+- Accessible primitives (e.g. Base UI, Radix) for anything with keyboard/focus behavior; never rebuild keyboard/focus handling by hand; never mix primitive systems in one interaction surface.
+- Toasts, command menus, OTP inputs, animated numbers, drag and drop, and long-list virtualization come from the project's existing library or an established one, not hand-rolled.
 - No `useEffect` for anything expressible as render logic.
 
 ## Hydration safety
