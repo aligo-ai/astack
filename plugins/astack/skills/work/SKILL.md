@@ -60,6 +60,8 @@ Proof is what you observed on the real artifact in this session: a test you watc
 
 "It compiles" and a subagent's report are proxies. Inconclusive is not a pass. If you cannot prove a change, say so in the report and name what would prove it.
 
+A green suite proves nothing when the diff weakened what it checks. Hold every child's diff, fix rounds included, to **Tests** in the dispatch file.
+
 Done when every behavior in the diff has proof, or a named gap.
 
 ## 5. Review

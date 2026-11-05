@@ -48,7 +48,13 @@ T3 tools can load late, and on Claude Code they sit behind ToolSearch. Try `orch
 
 ## Brief
 
-A child knows only its brief. Give it the goal, the scope, a checkable success criterion, and absolute paths. Start each one with a fresh context. Tell a read-only child to inspect and change nothing. A child never watches a PR, and it starts no subagents unless its brief says to.
+A child knows only its brief. Give it the goal, the scope, a checkable success criterion, and absolute paths. Start each one with a fresh context. Tell a read-only child to inspect and change nothing. A child never watches a PR, and it starts no subagents unless its brief says to. A child that writes code also gets the rule in **Tests**.
+
+## Tests
+
+A child that writes code never weakens an existing check to get green. Weakening means removing or loosening an assertion, changing an expected value, skipping or deleting a case, updating a snapshot, or editing a fixture, helper, or test or CI config so less is checked. Moving a test, renaming, fixing imports, adding cases, deleting checks of code the change deletes, and replacing a check with a stricter one are not weakening. Every brief for a child that writes code, including fix rounds, `parallel` units, and mergers, says: when passing an existing check would mean weakening it, stop and report it instead of changing it. When the goal itself changes a behavior, such as a removed API or a changed output, the brief names the checks the child may change.
+
+When you read a child's diff, read every weakening hunk. Keep it only when the goal changes that behavior. Otherwise send it back. When a child stops on a check, decide whether the goal changes that behavior. If it does, brief a fresh child that names the checks it may change. If it does not, the code is wrong. Ask the user only when the goal does not settle it.
 
 ## Named agents
 

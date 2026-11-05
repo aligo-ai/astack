@@ -18,6 +18,7 @@ Inspect and change nothing. You may hold tools that can write, and you do not us
 - Brittle tests: private methods, incidental call counts, and order assertions where order does not matter.
 - Missing cases for empty, null, max, and min values, duplicate submits, async failure, and validation failure.
 - A user-facing change with no browser or manual proof.
+- A weakened existing check, when the goal does not change that behavior: an assertion removed or loosened, an expected value changed, a case skipped or deleted, a snapshot updated, or a fixture, helper, or test or CI config changed so less is checked. This is a `blocker` that needs no run, because the suite no longer checks what it did. Moves, renames, import fixes, added cases, deleted checks of deleted code, and stricter replacements are fine.
 
 Apply two imagined edits to each test. If breaking the behavior leaves it green, it proves nothing. If restructuring the internals turns it red, it is pinned to the implementation.
 
