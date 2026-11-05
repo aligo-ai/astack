@@ -76,7 +76,7 @@ Take the first row that fits. What the change touches picks the row, whatever th
 
 Also run each skill that `review` names under Routing, when it is installed. A change to a user-facing screen also runs `web-review` when astack-web is installed, whatever Routing says.
 
-Verify each finding against the source before you act on it. Hand real findings to a fresh child on the same role and dismiss the rest with a reason. Stop after 3 fix rounds, or 5 when the change is risky. Reaching the cap is not approval, so report what stays open. Re-prove after every fix round.
+Verify each finding against the source before you act on it. Hand real findings, including "not reproduced" ones, to a fresh child on the same role and dismiss the rest with a reason. When Routing says stop for user scope, ask before any fix. Stop after 3 fix rounds, or 5 when the change is risky. Reaching the cap is not approval, so report what stays open. Re-prove after every fix round.
 
 ## 6. Ship
 
@@ -90,4 +90,4 @@ Pause for force-pushes to shared branches, deploys, data deletion, and customer 
 
 ## Report
 
-Open with the goal. Then what changed, each child with its role and model, the proof, each decision you made for the user, and what stays open. Give the PR link when there is one.
+Open with the goal. Then what changed, each child with its role and model, the proof, the first review round's tally when review ran, each decision you made for the user, and what stays open. Give the PR link when there is one.
