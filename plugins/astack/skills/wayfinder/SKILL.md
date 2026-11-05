@@ -37,7 +37,7 @@ Refer to tickets by name. The **frontier** is every open ticket with no open blo
 
 - **grilling** (with the user). The default. Run `../grill/SKILL.md` and `domain-modeling`.
 - **prototype** (with the user). Use when "how should it look" or "how should it behave" is the question. Run `prototype` and record the verdict.
-- **research** (alone). Send a `how explorer` subagent per `../../references/dispatch.md` to read docs, third-party APIs, or other repos. It answers against primary sources, with citations.
+- **research** (alone). Run `../research/SKILL.md` on the question, for docs, third-party APIs, or other repos. Keep it to the single-fact path or one researcher, unless the question names several entities. A question about this repo's own code goes to a `how explorer` per `../../references/dispatch.md` instead. The ticket's line under `## Decisions` links the report's path, or the cited source when the answer was a single fact, so the evidence survives.
 - **task** (alone when you can, otherwise a checklist for the user). Work that must happen before a decision can be made: signing up for a service to judge its API, or provisioning access. It unblocks a decision and delivers nothing else. Record the facts later tickets need.
 
 The user answers grilling and prototype tickets themselves. A ticket that you answer for them has not been resolved.
@@ -52,7 +52,7 @@ Keep the map deliberately incomplete. The test is whether you can state the ques
 2. Grill again, breadth-first, across the whole space. Surface the open decisions and the first steps you can take now. If no fog appears and the journey fits one session, drop the map, write the spec without it, say so, and return to `work`.
 3. Write the spec with its map: Goal, Destination, Notes, and the fog.
 4. Add every ticket you can specify now, then a second pass for blockers.
-5. Send research tickets to subagents in parallel, and record their answers.
+5. Run the research tickets, and record their answers.
 
 Stop there. Charting is one session's work.
 

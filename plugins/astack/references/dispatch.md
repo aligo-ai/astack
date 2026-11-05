@@ -13,10 +13,12 @@ Skills name roles, never models. List roles take several entries, one child per 
 | `perf-issue` | `work` perf children | `implementation` |
 | `judgment and prose` | Design, prose, and `review`'s reviewers | `design` or `review` |
 | `hardest tasks` | A child on the hardest call in a run, such as a premise two fixes failed on | `design` or `implementation` |
-| `how explorer` | `how` angles, and read-only lookups for `grill` and `wayfinder` | `research` |
+| `how explorer` | `how` angles, and code lookups for `grill` and `wayfinder` | `research` |
 | `how explainer` | `how` explainer | `research` |
-| `why investigators` | `how` why-mode investigators | `research` |
-| `why synthesizer` | `how` why-mode synthesizer | `research` |
+| `why investigators` | `why` investigators | `research` |
+| `why synthesizer` | `why` synthesizer | `research` |
+| `researchers` | `research` subtopics, and `why` public-web lookups | `research` |
+| `research synthesizer` | `research` report | `research` |
 | `retro tooling` | `retro` tooling lens | `research` |
 | `retro judgment` | `retro` judgment and divergent lenses | `research` |
 | `arena runners` (list) | `arena` candidates | `implementation` |
@@ -50,7 +52,7 @@ A child knows only its brief. Give it the goal, the scope, a checkable success c
 
 ## Named agents
 
-`../agents/` holds the reviewers `correctness`, `tests`, `simplicity`, and `risk`.
+`../agents/` holds the reviewers `correctness`, `tests`, `simplicity`, and `risk`. It also holds `researcher`, the read-only web researcher.
 
 | Harness | How to start one |
 |---|---|

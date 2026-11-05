@@ -37,7 +37,9 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `babysit` | tstack `babysit-pr`. `scripts/pr-wait`는 원본을 그대로 복사. |
 | `full-send` | tstack `full-send`. 다섯 항목 머지 게이트 포함. |
 | `takeover` | tstack `takeover`, `modernize`. |
-| `how` | pstack `how`, `why`, `code-archaeology`, 인식론 규칙. |
+| `how` | pstack `how`. |
+| `why` | pstack `why`, `code-archaeology`, 인식론 규칙. |
+| `research` | Matt `research`의 1차 자료 원칙. Anthropic `deep-research` 스킬의 하위 주제 분할, 노트 형식, 호출 예산(2026-11-04에 읽음). |
 | `retro` | Matt `retro`. pstack `reflect`, `correct`. |
 | `setup` | t3-pstack `setup-pstack`. celevu 설정 관례. |
 | `principles` | pstack `principle-*` 스킬을 색인 하나와 잎 문서 18개로 통합. |
@@ -46,7 +48,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `writing` | pstack `unslop`. tstack `leaving-pr-comments`. |
 | `korean-writing` | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어·목록·숫자 일관성, `grammar-checker`의 잦은 맞춤법 오류. |
 | `rephrase-last-message` | pstack `bro`(2026-11-04에 `ecec42a`에서 읽음). Matt `wait-what`의 맥락 보충, Simplified Technical English, 용어집 사용. |
-| `agents/` 리뷰어 4개 | celevu 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. |
+| `agents/` 리뷰어 4개, `researcher` | celevu 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
 | `web-ui` | celevu UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. |
 | `web-review` | celevu 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검. |
 | `effect-backend` | celevu 백엔드 구현 체크리스트와 엔지니어링 리뷰. |

@@ -10,6 +10,7 @@
     "./agents/correctness.md",
     "./agents/tests.md",
     "./agents/simplicity.md",
-    "./agents/risk.md"
+    "./agents/risk.md",
+    "./agents/researcher.md"
   ]
 }

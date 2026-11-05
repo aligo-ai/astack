@@ -25,7 +25,7 @@ Write only the sheet for where you are running, per the table in `../../referenc
 4. **Propose.** Start from the current choices, else from three tiers:
    - **strongest** for `bug-fix`, `perf-issue`, and `hardest tasks`.
    - **panel**, two or more families, for the list roles.
-   - **default** for the rest, with a cheaper model for `how explorer`, `why investigators`, and `retro tooling`.
+   - **default** for the rest, with a cheaper model for `how explorer`, `why investigators`, and `retro tooling`. `researchers` stay on the default, because judging web sources needs it.
 
    A model's family is the first segment of the last `/` part of its ID, such as `claude` or `gpt`. A Claude Code alias is `claude`. `external` comes from a family other than the one you usually run.
 5. **Confirm.** Show every role with its entry and ask whether to accept or change specific roles. Offer the detected targets plus `inherit-parent`. In a list role, one child runs per entry, so the list length sets the count.
@@ -44,6 +44,8 @@ how explorer: claudeAgent/claude-haiku-5-5
 how explainer: claudeAgent/claude-opus-5-5 effort=high
 why investigators: claudeAgent/claude-haiku-5-5
 why synthesizer: claudeAgent/claude-opus-5-5 effort=high
+researchers: claudeAgent/claude-sonnet-5-5 effort=high
+research synthesizer: claudeAgent/claude-opus-5-5 effort=high
 retro tooling: claudeAgent/claude-haiku-5-5
 retro judgment: claudeAgent/claude-opus-5-5 effort=high
 arena runners: claudeAgent/claude-opus-5-5 effort=high, codex/<model> reasoningEffort=high

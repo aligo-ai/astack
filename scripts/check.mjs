@@ -10,13 +10,13 @@ const WRITE_AGENTS = process.argv.includes("--write-agents");
 const ROSTER = {
   astack: [
     "work", "grill", "wayfinder", "prototype", "arena", "review", "interrogate", "council", "pr",
-    "babysit", "full-send", "takeover", "how", "retro", "setup", "rephrase-last-message",
-    "principles", "tdd", "domain-modeling", "writing", "korean-writing",
+    "babysit", "full-send", "takeover", "how", "why", "research", "retro", "setup",
+    "rephrase-last-message", "principles", "tdd", "domain-modeling", "writing", "korean-writing",
   ],
   "astack-web": ["web-ui", "web-review", "effect-backend"],
 };
 // Entry points only the user starts. Every other skill can be started by the user or the model.
-const USER_INVOKED = new Set(["work", "full-send", "how", "retro", "setup", "rephrase-last-message"]);
+const USER_INVOKED = new Set(["work", "full-send", "how", "why", "retro", "setup", "rephrase-last-message"]);
 const MODEL_INVOKED_LIMIT = 300;
 const SIZE_LIMITS = { work: 6000, default: 8000 };
 const BANNED = [/—/, /celevu/i, /\bCV2-/, /customfield_/];

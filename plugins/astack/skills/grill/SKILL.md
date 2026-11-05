@@ -29,7 +29,7 @@ Word each question so "yes" accepts your recommendation. Each answer moves the f
 
 ## Facts and decisions
 
-Facts are your job. When a question needs a fact from the code, tools, or docs, send a `how explorer` subagent per `../../references/dispatch.md`. Only the questions downstream of that fact wait for it, so ask the rest of the frontier now.
+Facts are your job. Start subagents per `../../references/dispatch.md`. A fact from this repo's code or tools goes to a `how explorer`. A fact from outside the repo, such as a library's behavior or a vendor's limits, goes through `../research/SKILL.md`, which answers a single fact inline. Only the questions downstream of that fact wait for it, so ask the rest of the frontier now.
 
 Decisions belong to the user. Put each one to them and wait. Answering your own question ends the point of this skill.
 
