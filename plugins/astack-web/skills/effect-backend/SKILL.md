@@ -32,7 +32,7 @@ Authority, in order: the nearest `AGENTS.md` or `CLAUDE.md` and `docs/rules/`, A
 5. **Reliability.** Timeouts, retries with backoff, cancellation, idempotency, safe logging, and runtime limits.
 6. **Performance.** Unbounded loops, missing limits, repeated external I/O, needless serialization, cache invalidation, and memory or CPU cliffs. Name the path and the trigger behind each claim.
 7. **Data scope.** Say whether schema or migration work is absent, in scope, or needs approval.
-8. Flag auth, secrets, money, and untrusted-input risk for `/astack:interrogate` when astack is installed.
+8. Flag auth, secrets, money, and untrusted-input risk for astack's `interrogate` skill when astack is installed.
 
 Cite `file:line` with the caller or production impact. `blocker` means the intended case is wrong. `should` means a real bug callers will hit within the goal. Everything else is `nit`.
 

@@ -23,7 +23,7 @@ The grant stops at this PR and its proof. It does not cover the items under "Ask
 
 1. **Finish the change.** Read `../work/SKILL.md` and follow its frame, playbook, and proof steps, with the smallest change that works. Skip grilling, spec, and `wayfinder`: decide with sensible defaults and record each decision. On the default branch, create a branch first.
 2. **Prove it.** Get proof for every change, as in Proof below.
-3. **Get feedback.** Run `../review/SKILL.md`. Run `../interrogate/SKILL.md` for a change on the `interrogate` row in step 5 of `../work/SKILL.md`, and run each skill that `review` names under Routing. Then run `../council/SKILL.md`. Fix real findings within council's budget.
+3. **Get feedback.** Run `../review/SKILL.md`. Run `../interrogate/SKILL.md` for a change on the `interrogate` row in step 5 of `../work/SKILL.md`, and run each skill that `review` names under Routing. A change to a user-facing screen also runs `web-review` when astack-web is installed. Then run `../council/SKILL.md`. Fix real findings within council's budget.
 4. **File the PR.** Commit as in step 6 of `../work/SKILL.md`, then run `pr`. Add one line saying how you proved the change, plus the council table.
 5. **Babysit** with `babysit`. Fix real findings and CI failures, with proof for each fix before you push.
 6. **Merge** when the gate passes.

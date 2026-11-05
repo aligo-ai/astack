@@ -55,7 +55,7 @@ Do not rerank across reviewers to find one winner. Standards findings and goal f
 
 ### Follow-ups
 
-**Routing:** <what `risk` asked for: `interrogate`, `web-review`, or none>
+**Routing:** <what `risk` asked for: `interrogate`, `web-review`, `effect-backend`, or none>
 ```
 
 Fix nothing here. `work` and `full-send` own the fix rounds and act on Routing. A direct request stops at this report.

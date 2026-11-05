@@ -17,6 +17,7 @@ Recommend a deeper review only for material risk.
 | Untrusted input, public endpoints, logging of sensitive data | `interrogate` |
 | Exported APIs, types, payloads, versioning, or error shapes that break callers | `interrogate` |
 | UI flows, forms, responsive layout, keyboard use, accessibility, loading and error states | `web-review`, when astack-web is installed |
+| Effect services, layers, routes, handlers, or tagged errors | `effect-backend`, when astack-web is installed |
 | Schema, migration, or backfill | Stop and require explicit scope from the user |
 | A large or broad change across risky areas | `interrogate` |
 
@@ -41,7 +42,7 @@ Verify mitigations in code. Docs and stated intent are not evidence.
 ```markdown
 ## Risk
 
-**Route:** `interrogate` | `web-review` | none, each with its reason
+**Route:** `interrogate` | `web-review` | `effect-backend` | none, each with its reason
 
 ### Blockers
 - `file:line` Risk. Impact. Evidence. Confidence 75. Smallest fix.
