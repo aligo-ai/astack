@@ -106,9 +106,71 @@ $astack:setup
 
 `grill`과 `wayfinder` 세션을 가지면 스펙 파일이 생성되며, 위치는 `<project_root>/specs/changes/YYYY-MM-DD-<spec>.md` 파일입니다. 스펙 파일은 사용자의 결정사항 등을 작성하는 파일이며, 별도의 지시사항이나 작업할 태스크 등을 정의하지는 않습니다.
 
+예시:
+
+```
+/astack:work `http://localhost:3000/ko/page`의 레이아웃을 flex에서 grid로 변경하고, 윈도우 너비에 따라 반응해 column 수가 적절히 바뀌도록 만들어줘
+```
+
 ### `astack:full-send`
 
 `astack:full-send`는 `astack:work`와 같은 작업을 하지만 중간에 멈춰서 사용자에게 질문을 날리지 않고 pr을 머지할 때 까지 자동으로 작업을 하는 스킬입니다. 그래서 `astack:work`의 `grill`이나 `wayfinder` 작업을 수행하지 않습니다. 사용자에게 질문을 할 때도 작업이 중간에 중단되지 않도록 만들어졌습니다.
+
+예시:
+
+```
+/astack:full-send `./apps/frontend`에 있는 버튼 스타일을 최신 버전의 shadcn/ui에 맞춰서 변경해줘
+```
+
+### `astack:how`
+
+`astack:how`는 무엇이 어떻게 동작하는지를 설명을 할 때 사용하는 스킬입니다.
+
+예시:
+
+```
+/astack:how `./apps/backend`의 인증 권한 시스템이 어떻게 동작해?
+```
+
+### `astack:why`
+
+`asyack:why`는 무엇이 왜 그런 형태가 된 건지 이유를 설명하는 스킬입니다.
+
+예시:
+
+```
+/astack:why `./apps/backend`의 인증 권한 시스템은 왜 그렇게 구현된거야?
+```
+
+### `astack:retro`
+
+`astack:retro`는 현재 세션에서 AI가 했던 실수를 종합해 개선을 하는 self improvement 스킬입니다.
+
+예시:
+
+```
+/astack:retro
+```
+
+### `astack:rephrase-last-message`
+
+`astack:rephrase-last-message`는 AI가 이전에 했던 답변을 사용자가 이해하기 쉬운 언어로 다시 설명을 하도록 만들어주는 스킬입니다.
+
+예시:
+
+```
+/astack:rephrase-last-message 작업한 태스크 목록을 보기 쉽게 정렬해줘
+```
+
+### `astack:setup`
+
+`astack:setup`은 astack을 처음 설치했을 때 어떤 모델이 어떤 작업을 맡을 지 결정하는 모델 시트를 생성하기 위한 스킬입니다. `astack:setup`을 실행하면 어떤 effort 레벨에서 어떤 모델을 어떤 작업에 사용할 지 사용자에게 물어보고, 답변을 정리해 `~/.config/astack/models.claude.md` 혹은 `~/.config/astack/models.gpt.md`에 저장합니다.
+
+예시:
+
+```
+/astack:setup
+```
 
 ## 스킬 리스트
 
@@ -121,8 +183,8 @@ $astack:setup
 | `how`                   | 코드가 동작하는 방식과 코드를 둘 위치를 설명           |
 | `why`                   | 코드가 지금 형태가 된 이유를 변경 이력에서 찾아 설명   |
 | `retro`                 | 세션의 실수를 체크와 저장소 변경으로 전환              |
-| `setup`                 | 모델 시트, Codex 에이전트, 저장소 설정                 |
 | `rephrase-last-message` | 직전 답변을 전문 용어 없이, 빠진 맥락을 채워 다시 설명 |
+| `setup`                 | 모델 시트, Codex 에이전트, 저장소 설정                 |
 
 ### 에이전트가 스스로 실행하는 스킬
 
