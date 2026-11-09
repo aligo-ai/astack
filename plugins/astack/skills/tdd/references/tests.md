@@ -9,7 +9,7 @@ Judge each test against both.
 - **Break the behavior.** Make the code return a wrong value, skip an effect, or do it twice. If the test still passes, it proves nothing. The usual causes are an assertion looser than the contract, an expected value computed by the code under test, a restated constant that never runs the code reading it, and an assertion on data the test built itself.
 - **Change the internals.** Keep every observable result and restructure underneath. If the test fails, it is pinned to the implementation.
 
-Keep a test that catches the first and survives the second. Rewrite or delete the rest.
+Keep a test that catches the first and survives the second. Rewrite or delete the rest, and delete only as `../../../references/testing.md` defines a deletion.
 
 The contract decides, not the shape of the assertion. When "an empty cart never charges" is the promise, asserting that the payment client got no call is behavior, and it needs a paired case where the charge happens, to show the test can see a call. The payload a mocked external service receives is behavior, because that service observes it. A call to an internal helper is not. An exact error message pins wording nobody reads. The error type callers branch on is the contract.
 

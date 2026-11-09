@@ -37,7 +37,7 @@ Then check each against the categories in `references/lenses.md`: navigation, au
 1. **Architecture.** One owner per piece of state, one supported way per task. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways an agent would copy.
 2. **Types.** Make the bad state impossible to write.
 3. **Lint or CI check.** Its error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more. A repo with no guardrail at all is itself a finding. Read its existing check command first, because a check that exists but is unwired is the finding.
-4. **Test.** Fix or delete tests that pass when behavior breaks, or fail when only internals change.
+4. **Test.** Fix or delete tests that pass when behavior breaks, or fail when only internals change. Delete only as `../../references/testing.md` defines a deletion.
 5. **Docs or agent rules, last.** Only for judgment calls, because nothing fails when an agent skips them. `AGENTS.md` and `CLAUDE.md` stay small and hold pointers. Review rules belong in standards files, since reviewers have the least context pressure.
 
 For a pattern that belongs in a skill, propose an edit to the skill the session used, or a sharper description when it should have fired and did not. Add new skills rarely. Never edit a plugin's cached copy.

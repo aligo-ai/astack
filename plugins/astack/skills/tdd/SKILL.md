@@ -17,11 +17,13 @@ Before the first test, state the seams you will test, with one line on what each
 
 ## The loop
 
-1. **Red.** Write one failing test at a seam. Watch it fail for the right reason. A test that never failed proves nothing.
+1. **Red.** Write one failing test at a seam. Watch it fail for the right reason. A test that never failed proves nothing, so keep the command and the failing output as evidence.
 2. **Green.** Write only enough code to pass it. Add nothing for the next test.
 3. **Next slice.** One seam, one test, one minimal implementation per cycle. Let each cycle teach the next test.
 
 Refactoring sits outside this loop. Do it after the slices are green, as part of review.
+
+Never weaken an existing check to get green. Delete a test on your own only when its target code is deleted, and report it. When a test could not fail, stop and report it to the lead with the evidence. The lead decides. `../../references/testing.md` sets out the evidence format, the deletion rule, and when to add property, model-based, mutation, or simulation tests.
 
 ## Anti-patterns
 

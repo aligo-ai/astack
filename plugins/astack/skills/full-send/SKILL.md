@@ -27,7 +27,7 @@ The grant stops at this PR and its proof. It does not cover the items under "Ask
 4. **File the PR.** Commit as in step 6 of `../work/SKILL.md`, then run `pr`. Add one line saying how you proved the change, plus the council table.
 5. **Babysit** with `babysit`. Fix real findings and CI failures, with proof for each fix before you push.
 6. **Merge** when the gate passes.
-7. **Report** the PR link, the merge commit, your proof, the first review round's tally, and each decision you made for the user.
+7. **Report** the PR link, the merge commit, your proof with its oracle evidence, the first review round's tally, and each decision you made for the user.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are pending with no watcher running, the work stops, because nobody will prompt you. If you stop before the merge, call `unwatch_pull_request` first.
 
@@ -38,6 +38,7 @@ Proof is evidence you observed in this session. Use the most direct proof the ch
 - Reproduce the failure, apply the fix, and watch the same reproduction pass.
 - Run the checks CI runs.
 - Add one focused test that fails without the fix, when the behavior has none and the repo has a test setup.
+- Show each new test, property, and assertion failing before it passes. Put the command, the failure excerpt, and the failing state in the report, and give a reason for each deleted test, per `../../references/testing.md`.
 - For UI and runtime behavior, run the app and look. Use `preview_*` or `device_*` in T3, otherwise the repo's browser tooling. Green mocked tests do not prove the user's experience.
 
 If you cannot prove a change, you do not have full confidence, so ask.
