@@ -21,6 +21,8 @@ Authority, in order: the nearest `AGENTS.md` or `CLAUDE.md` and `docs/rules/`, A
 
 **Exposure.** Never expose secrets, personal data, raw provider failures, stack traces, or internal messages.
 
+**Tests and assertions.** Before you write assertions, bounds, or tests, read `references/testing.md`. It separates defects from typed errors and lists the v4 test APIs. When the change is a new or heavily changed component with a retry, a timeout, a queue, or more than one worker, also read `references/simulation.md`.
+
 **Schema changes.** Stop before schema, migration, or backfill work unless the user explicitly put it in scope.
 
 ## Reviewing
