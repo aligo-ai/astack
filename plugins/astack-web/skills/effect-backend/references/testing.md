@@ -2,7 +2,7 @@
 
 Checked on 2026-11-09 against `effect` 4.1.2 and `@effect/vitest` 4.1.2, which needs Vitest 5. The installed versions win over this page.
 
-Show each new test, property, and assertion failing before it passes. The failure must be an assertion failure, not an import error. Keep the command and the failing output.
+Show each new test and property failing before it passes. The failure must be an assertion failure, not an import error. Keep the command and the failing output. An assertion in code needs no evidence of its own.
 
 ## Invariants and expected failures
 

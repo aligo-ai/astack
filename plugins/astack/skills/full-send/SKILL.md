@@ -38,7 +38,7 @@ Proof is evidence you observed in this session. Use the most direct proof the ch
 - Reproduce the failure, apply the fix, and watch the same reproduction pass.
 - Run the checks CI runs.
 - Add one focused test that fails without the fix, when the behavior has none and the repo has a test setup.
-- Show each new test, property, and assertion failing before it passes. Put the command, the failure excerpt, and the failing state in the report, and give a reason for each deleted test, per `../../references/testing.md`.
+- Show each new test and property failing before it passes. Put the command, the failure excerpt, and the failing state in the report, and give a reason for each deleted test, per `../../references/testing.md`.
 - For UI and runtime behavior, run the app and look. Use `preview_*` or `device_*` in T3, otherwise the repo's browser tooling. Green mocked tests do not prove the user's experience.
 
 If you cannot prove a change, you do not have full confidence, so ask.

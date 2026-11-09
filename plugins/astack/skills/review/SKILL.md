@@ -31,7 +31,7 @@ For each finding, open the code at its location and follow the path it claims.
 - **Not real:** the claim misreads the code, or the case cannot be reached.
 - **Out of scope:** real, but it lives in code this change did not touch, or the goal does not need it. Keep it as a follow-up.
 
-Check severity too. `blocker` means the intended case is wrong, or an existing check was weakened when the goal does not change that behavior. `should` means a real bug callers will hit within the goal, or missing proof: a new test, property, or assertion with no oracle evidence in the proof, as `../../references/testing.md` defines it. Missing evidence needs no run, because the code is not shown wrong, and it is never a `blocker` by itself. Everything else is `nit`, whatever label it came with.
+Check severity too. `blocker` means the intended case is wrong, or an existing check was weakened when the goal does not change that behavior. `should` means a real bug callers will hit within the goal, or missing proof: a new test or property with no oracle evidence in the proof, as `../../references/testing.md` defines it. Missing evidence needs no run, because the code is not shown wrong, and it is never a `blocker` by itself. Everything else is `nit`, whatever label it came with.
 
 Findings about tests, proof, simplicity, and Routing are checked by reading the diff. So is a behavior finding that the code refutes, such as one a guard already handles. Any other finding that claims the product behaves wrongly needs a run. Read the reviewer's command before you run it, or write the smallest check that shows the wrong result.
 

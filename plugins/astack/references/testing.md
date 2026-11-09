@@ -4,13 +4,13 @@ Rules for any skill that writes or reviews tests. **Tests** in `dispatch.md` for
 
 ## Oracle evidence
 
-Keep a new test, property, or assertion only after you have seen it fail for the right reason. Record three things for each one:
+Keep a new test or property only after you have seen it fail for the right reason. Record three things for each one:
 
 - One command line that runs it.
 - An excerpt of the failing output. It must be an assertion failure: expected against received, or the crash of an assertion in code. An import, compile, or "not a function" error does not count.
 - The failing state: the code before the implementation existed, or a broken variant of the code it guards. Before the implementation, use a stub that compiles and returns a wrong value. A broken variant is a small, targeted edit to the behavior the test checks, such as a removed check or a reordered step. An edit that breaks everything, such as the whole function returning `undefined`, proves nothing. Add one line naming what you broke.
 
-For an assertion in code, the broken variant is an input or state that violates it, and the failing output is the crash.
+An assertion in code needs no evidence of its own. A test that drives an input or state violating it, and shows its crash, counts as its proof.
 
 Break the code in a scratch copy, or with an edit you revert by hand. Then confirm with `git diff` that only the intended changes remain. Never restore with a whole-tree checkout, stash, or reset.
 
@@ -44,7 +44,7 @@ A test that fails when only the internals change is pinned to the implementation
 Each tool has a trigger. When a trigger applies and you skip the tool, write one line in the report saying why. The reason must be checkable: the tool is absent from the repo and adding it is out of scope, or the changed lines hold no such logic (name the lines). "Too slow" and "unlikely" are not reasons.
 
 - **fast-check property.** Trigger: the spec states a law, such as a round-trip, idempotence, or conservation. Cite one ground for each property: a spec line, a type, an existing assertion, or how a caller uses the code. Do not write a property that is only probably true.
-- **`fc.commands` model-based test.** Trigger: a state machine, or a create, read, update, delete lifecycle.
+- **`fc.commands` model-based test.** Trigger: a state machine with three or more states, or with conditions on its transitions. Plain create, read, update, delete does not trigger it.
 - **StrykerJS.** Trigger: the change touches money, auth or permissions, or state transitions. Run it only when the repo already has `@stryker-mutator/core` and a config. Use the repo's runner or `npx --no-install`, and never add the dependency without asking. Do not run it where tests touch shared services, and name the service as the skip reason. Run only the changed lines: `npx --no-install stryker run --incremental --force --mutate "src/file.ts:10-20"`. Leave `thresholds.break` at its default. Put the command and Stryker's killed and survived summary line in the report. For each surviving mutant, add a test that kills it, or write `Equivalent mutant: <reason>` in the report. The reason names the observable that is identical on both paths. "Never hit in practice" and "unlikely" are rejected, because a reachable mutant is a missing test.
 - **Seeded simulation.** Trigger: a new or heavily changed component with a retry, a timeout, a queue, or more than one worker. Run the real service code against replaced I/O, with a seeded generator choosing the operations and failures, an invariant check after every step, and a step cap. Run it with no real credentials, so an I/O edge you did not replace fails instead of connecting. Show the invariant check fire once on one injected bug. Run each seed twice and diff the logs. On failure, print the seed and the commit. For Effect code, see astack-web's `effect-backend` skill when installed.
 
