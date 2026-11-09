@@ -20,6 +20,7 @@ Cite a principle only if you read its leaf in this session. A name from memory c
 | A new branch, flag, or boolean is joining an existing pile | `references/model-the-domain.md` |
 | Deciding where validation or logic goes | `references/boundary-discipline.md` |
 | Primitives, external data, or variants could be typed tighter | `references/type-system-discipline.md` |
+| Writing state transitions or persistence code, or a loop, queue, retry, or timeout that input can grow | `references/assert-invariants.md` |
 | Adding a layer or a piece of state | `references/minimize-reader-load.md` |
 | Writing anything that retries, resumes, or runs on a schedule | `references/make-operations-idempotent.md` |
 | Actors share a file, branch, row, or other mutable state | `references/separate-before-serializing.md` |
