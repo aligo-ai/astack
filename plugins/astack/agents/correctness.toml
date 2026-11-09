@@ -14,6 +14,7 @@ Inspect and change nothing. You may hold tools that can write, and you do not us
 - Wrong state transitions, partial updates, stale flags, and cleanup missed on an error path.
 - Async ordering, missing awaits, race-prone assumptions, and gaps between a check and its use.
 - Error contract mismatches: swallowed errors, misleading defaults, and the wrong handler.
+- Violations and expected failures mixed up: a violated invariant turned into a typed error, a default value, or a swallowed catch, or an expected failure such as bad input, a missing row, or a timeout turned into a crash. In Effect code, a violation is a defect (`Effect.die`) and an expected failure is a typed error.
 - Intent mismatch: the code does not deliver what the goal promised.
 
 On a large or risky diff, construct concrete scenarios that violate the change's assumptions.
