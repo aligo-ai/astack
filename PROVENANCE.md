@@ -51,6 +51,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `writing` | pstack `unslop`. tstack `leaving-pr-comments`. |
 | `korean-writing` | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어·목록·숫자 일관성, `grammar-checker`의 잦은 맞춤법 오류. |
 | `rephrase-last-message` | pstack `bro`(2026-11-04에 `ecec42a`에서 읽음). Matt `wait-what`의 맥락 보충, Simplified Technical English, 용어집 사용. |
+| `handoff` | Matt `handoff`(임시 디렉터리 저장, 산출물은 경로로만 참조, 추천 스킬, 민감 정보 가림, 인자는 다음 세션의 초점). Anthropic "Prompting best practices"의 새 컨텍스트 창 시작 지시(`git log`와 진행 파일 읽기, 기본 테스트 먼저 실행), 지시에 이유 붙이기, 과한 강조 줄이기, 맥락 없는 동료 테스트(2026-11-10에 읽음). OpenAI 최신 모델 가이드의 우선순위 명시, 명시적 요구와 해석 분리, 핵심 먼저 쓰기(2026-11-10에 읽음). |
 | `agents/` 리뷰어 4개, `researcher` | celevu 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
 | `web-ui` | celevu UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. |
 | `web-review` | celevu 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검. |

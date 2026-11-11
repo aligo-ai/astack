@@ -162,6 +162,16 @@ $astack:setup
 /astack:rephrase-last-message 작업한 태스크 목록을 보기 쉽게 정렬해줘
 ```
 
+### `astack:handoff`
+
+`astack:handoff`는 지금 세션의 작업을 새 세션이 이어받을 수 있도록 핸드오프 파일로 정리하는 스킬입니다. 컨텍스트를 비우기 전이나 작업을 다른 세션, 모델, 사람에게 넘길 때 사용합니다. 파일은 저장소가 아닌 임시 디렉터리(`$TMPDIR` 또는 `/tmp`)에 저장하고, 새 세션에 붙여 넣을 프롬프트를 함께 알려줍니다. 인자로 다음 세션에서 할 일을 적으면 그 일에 맞춰 내용을 추립니다.
+
+예시:
+
+```
+/astack:handoff 남은 리뷰 지적 사항 반영하고 PR 머지까지
+```
+
 ### `astack:setup`
 
 `astack:setup`은 astack을 처음 설치했을 때 어떤 모델이 어떤 작업을 맡을 지 결정하는 모델 시트를 생성하기 위한 스킬입니다. `astack:setup`을 실행하면 어떤 effort 레벨에서 어떤 모델을 어떤 작업에 사용할 지 사용자에게 물어보고, 답변을 정리해 `~/.config/astack/models.claude.md` 혹은 `~/.config/astack/models.gpt.md`에 저장합니다.
@@ -184,6 +194,7 @@ $astack:setup
 | `why`                   | 코드가 지금 형태가 된 이유를 변경 이력에서 찾아 설명   |
 | `retro`                 | 세션의 실수를 체크와 저장소 변경으로 전환              |
 | `rephrase-last-message` | 직전 답변을 전문 용어 없이, 빠진 맥락을 채워 다시 설명 |
+| `handoff`               | 새 세션이 이어받을 수 있게 지금 작업을 파일로 정리     |
 | `setup`                 | 모델 시트, Codex 에이전트, 저장소 설정                 |
 
 ### 에이전트가 스스로 실행하는 스킬
