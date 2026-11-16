@@ -30,7 +30,7 @@ Run `git status --short`, and leave unrelated changes out of the review. Find th
 
 ## 2. Start the round
 
-Edit no scoped files while any member still reviews this checkout. Do not wait idle: when a member's result arrives, check its findings against the code at once and decide what to fix while the others run, then make the edits once the last member returns. If the user marks a member non-blocking, do not wait for it. Treat its late result as feedback for the next round, and record no score for it. Members are read-only and start no subagents. Round 1 brief:
+Edit no scoped files while a blocking member still reviews this checkout. Do not wait idle: when a member's result arrives, check its findings against the code at once and decide what to fix while the others run, then make the edits once the last blocking member returns. If the user marks a member non-blocking, do not wait for it. Its review covers the pre-edit diff, so log its late result in the ledger under its ids, and record no score for it. Its open `blocker` or `should` still counts toward Stop. Members are read-only and start no subagents. Round 1 brief:
 
 ```text
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
@@ -63,12 +63,12 @@ Start one only if budget remains and a `blocker` or `should` is open, behavior c
 
 ## 5. Stop
 
-- **Agreed:** every member approves the current diff, no `blocker` or `should` is open, and you have no concern of your own.
+- **Agreed:** every blocking member approves the current diff, no `blocker` or `should` is open, and you have no concern of your own.
 - **Stuck:** an item stays disputed after two replies, or the budget ends. Show both sides in two or three lines each. The user decides, or under `full-send` the merge gate does.
 
 ## Report
 
-Rounds, members, what they changed, diff size before and after, fixed and declined findings with reasons, and whether anything was pushed. Write only the scores members gave, and `no score` for the rest.
+Rounds, members, what they changed, diff size before and after, fixed and declined findings with reasons, and whether anything was pushed. Write only the scores members gave, and `no score` for the rest, non-blocking members included. List late results that no round checked.
 
 If the work ends in a PR, edit the description rather than posting a comment, and put this before the footer line:
 
