@@ -50,7 +50,7 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 - **Formulaic structure.** Summary pivots, clefts, stock antitheses, and closing formulas.
 - **Punctuation.** A comma right after a connective ending, and an em dash standing in for a relation.
 
-Act on density. Most patterns are normal Korean once and a tell only when they repeat. Lexicon entries marked single use are the exception.
+Act on density. Most patterns are normal Korean once and a tell only when they repeat. Lexicon rows that say a single use counts are the exception.
 
 ## Do not overcorrect
 

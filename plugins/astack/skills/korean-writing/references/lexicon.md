@@ -4,7 +4,7 @@ Word-level tells that survive after `patterns.md` has fixed the sentences.
 
 ## How to use
 
-- Act when `Change when` matches and `Keep when` does not. Never replace in bulk; the same word is right elsewhere. `Only ...` entries are weaker: one plain use stays. Some entries are stricter in general prose and some only in reports and papers; follow each row's genre note.
+- Act when `Change when` matches and `Keep when` does not. Never replace in bulk; the same word is right elsewhere. `Only ...` entries are weaker: one plain use stays. A genre note such as `General prose: keep` or `Papers: keep` exempts that genre.
 - Fixes are in 한다체 and show direction, not a template. Convert them to the text's register, add no fact the source lacks, and leave quotes and code alone (`patterns.md`).
 - A rewrite must not add an entry word the source lacked. If the source already had one, replace it with a plain word, not another entry.
 
