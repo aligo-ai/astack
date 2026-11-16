@@ -30,7 +30,7 @@ Run `git status --short`, and leave unrelated changes out of the review. Find th
 
 ## 2. Start the round
 
-Edit no scoped files while a round runs, and wait for its results. Members are read-only and start no subagents. Round 1 brief:
+Edit no scoped files while any member still reviews this checkout. Do not wait idle: when a member's result arrives, check its findings against the code at once and decide what to fix while the others run, then make the edits once the last member returns. If the user marks a member non-blocking, do not wait for it. Treat its late result as feedback for the next round, and record no score for it. Members are read-only and start no subagents. Round 1 brief:
 
 ```text
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
