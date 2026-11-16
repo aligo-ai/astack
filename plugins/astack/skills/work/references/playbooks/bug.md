@@ -30,7 +30,7 @@ Done when removing any remaining element turns the loop green.
 
 ## 3. Hypothesise
 
-Write 3 to 5 ranked, falsifiable hypotheses: "if X is the cause, changing Y makes the bug disappear." Show them to the user and keep going.
+Write 3 to 5 ranked, falsifiable hypotheses: "if X is the cause, changing Y makes the bug disappear." For a regression, seed them from the history of the code the loop reaches: `git log -S`, the PRs behind recent changes, or `why`. Show them to the user and keep going.
 
 ## 4. Instrument
 
