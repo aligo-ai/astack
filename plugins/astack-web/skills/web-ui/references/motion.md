@@ -19,13 +19,13 @@ Answering "this shouldn't animate" with zero lines of code is a valid result.
 
 Take the first that fits:
 
-| Need                                                        | Tool                                  |
-| ----------------------------------------------------------- | ------------------------------------- |
-| Hover, press, color, a class or attribute toggle            | CSS transition                        |
-| Entry on mount, no JS state                                 | `@starting-style`                     |
-| Predetermined motion that plays while the page is busy      | CSS animation (off the main thread)   |
-| JS control without a library                                | WAAPI (`element.animate()`)           |
-| Springs, layout animations, exit animations, gesture values | The project's motion library (Motion) |
+| Need                                                        | Tool                                                        |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| Hover, press, color, a class or attribute toggle            | CSS transition                                              |
+| Entry on mount, no JS state                                 | `@starting-style`                                           |
+| Predetermined motion that plays while the page is busy      | CSS animation (`transform`/`opacity` run on the compositor) |
+| JS control without a library                                | WAAPI (`element.animate()`)                                 |
+| Springs, layout animations, exit animations, gesture values | The project's motion library (Motion)                       |
 
 If the task needs a component (toast, drawer, command menu, dropdown), use the project's primitive or an established library rather than hand-rolling one.
 
@@ -108,7 +108,7 @@ Toasts use `var(--ease-out)` and stay under 300ms, like other UI. Slower or boun
 - Popovers, menus, and tooltips scale from their trigger: the primitive's origin variable (`var(--transform-origin)` in Base UI, `var(--radix-popover-content-transform-origin)` in Radix). **Modals exempt**: keep centered origin, and fade the backdrop with them.
 - Exit along the path you entered. A toast that slides in from the bottom leaves through the bottom.
 - Tooltips: keep the primitive's delays (Radix `Tooltip.Provider` defaults to `delayDuration` 700ms and `skipDelayDuration` 300ms). If a tooltip opens within the skip window after another closes, show it instantly with no animation (`transition-duration: 0ms`).
-- Stagger group entrances 30–80ms apart, for groups seen occasionally. Cap the last item's delay at 300ms. Items past the cap enter with the last staggered item (at 50ms apart, items 7 and up enter with item 6). Stagger is decorative; never block interaction on it.
+- Stagger group entrances 30–80ms apart, for groups seen occasionally. Delays are non-uniform (vary them by importance, not `i * n`), and a container gets one entrance: stagger the children or animate the parent, never both. Cap the last item's delay at 300ms. Items past the cap enter with the last staggered item (at about 50ms apart, items 7 and up enter with item 6). Stagger is decorative; never block interaction on it. See `choreography.md`.
 
 ## Interruptibility
 
@@ -121,13 +121,13 @@ Toasts use `var(--ease-out)` and stay under 300ms, like other UI. Slower or boun
 
 The frame budget is 16.7ms at 60Hz and 8ms at 120Hz. Design against 8ms, and judge on a mid-range phone, not a fast laptop.
 
-| Tier           | Properties                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| Composite only | `transform`, `opacity`; in current Chrome/Firefox also `filter`, `clip-path`, `background-color` |
-| Paint          | `box-shadow`, `border-radius`, `color`                                                           |
-| Layout         | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width`                            |
+| Tier           | Properties                                                            |
+| -------------- | --------------------------------------------------------------------- |
+| Composite only | `transform`, `opacity`                                                |
+| Paint          | `box-shadow`, `border-radius`, `color`                                |
+| Layout         | `width`, `height`, `padding`, `margin`, `top`, `left`, `border-width` |
 
-Swap down a tier: size changes → `scale()`; position → `translate()`; `display`/`visibility` swaps → `opacity`; animated `box-shadow` → `filter: drop-shadow()`. Accordions are the tolerated layout exception: keep them short (~200ms) and animate to a measured height, not `auto`.
+Swap down a tier: size changes → `scale()`; position → `translate()`; `display`/`visibility` swaps → `opacity`, then `visibility: hidden` once it ends so it stops taking clicks; animated `box-shadow` → `filter: drop-shadow()` (Chrome composites `filter`; other engines may repaint, so measure). Accordions are the tolerated layout exception: keep them short (~200ms) and animate to a measured height, not `auto`.
 
 - `translate` percentages are relative to the element's own size, so prefer `translateY(100%)` over hardcoded px.
 - Never `transition: all`; list the exact properties.

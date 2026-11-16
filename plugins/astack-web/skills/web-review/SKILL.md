@@ -26,7 +26,7 @@ Trace the changed route or component from its entry point to the API boundary.
 - **Responsive behavior.** Layout and density at each breakpoint.
 - **Copy.** Clear and consistent, with buttons that name the outcome.
 - **Consistency.** Matches neighboring screens and existing components.
-- **Motion.** Measure each animation against `../web-ui/references/motion.md` and cite exact values. Prefer fixes in this order: delete, reduce, fix easing, fix origin, make interruptible, move to composite properties, then polish. Animation on a keyboard or 100+/day action, `scale(0)`, `ease-in` on UI, or a layout-property animation with an easy transform fix is a blocker.
+- **Motion.** Measure each animation against `../web-ui/references/motion.md` and cite exact values. Prefer fixes in this order: delete, reduce, fix easing, fix origin, make interruptible, move to composite properties, then polish. Animation on a keyboard or 100+/day action, `scale(0)`, `ease-in` on UI, or a layout-property animation with an easy transform fix is a blocker. A parent entrance plus staggered children, or a uniform `i * n` stagger, is a `should` (see `../web-ui/references/choreography.md`).
 
 ## 3. Browser check
 

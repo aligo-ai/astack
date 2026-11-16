@@ -13,6 +13,7 @@ This is general craft guidance. It sits below the nearest `AGENTS.md` or `CLAUDE
 |---|---|
 | Markup, forms, focus, images, i18n, or front-end performance | `references/interface-checklist.md` |
 | Animation, transitions, gestures, or removing motion | `references/motion.md` |
+| Several elements moving together: staggered lists, hero entrances, view swaps, or multi-step flows | `references/choreography.md` |
 | Layout, spacing, type, color, a new screen, or visual polish | `references/visual-design.md` |
 | Dialogs, menus, tabs, comboboxes, or custom controls | `references/component-patterns.md` |
 | Labels, errors, empty states, loading, or success feedback | `references/content-ux.md` |
