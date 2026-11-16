@@ -41,7 +41,7 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 
 ## Remove the tells
 
-`references/patterns.md` lists each pattern with its threshold, fix, and examples. Read it when you edit someone else's text or review a long draft. The patterns fall into these groups:
+`references/patterns.md` lists each pattern with its threshold, fix, and examples, and `references/lexicon.md` lists single words and phrases to judge in context. Read both when you edit someone else's text or review a long draft. The patterns fall into these groups:
 
 - **Translation-ese.** English prepositions, possession verbs, passives, and pronouns carried over word for word.
 - **Nominalized verbs.** A noun plus `진행하다`, `실시하다`, or `수행하다` where the plain verb works.
@@ -50,9 +50,7 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 - **Formulaic structure.** Summary pivots, clefts, stock antitheses, and closing formulas.
 - **Punctuation.** A comma right after a connective ending, and an em dash standing in for a relation.
 
-Act on density. Most patterns are normal Korean once and a tell only when they repeat.
-
-`references/lexicon.md` lists words and phrases that make a Korean reader stumble, such as `잠재력을 잠금 해제한다`, each with when to change it and when to keep it. Read it when you edit someone else's text or review a long draft. Treat each hit as a hint to judge in context.
+Act on density. Most patterns are normal Korean once and a tell only when they repeat. Lexicon entries marked single use are the exception.
 
 ## Do not overcorrect
 

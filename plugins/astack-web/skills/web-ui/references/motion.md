@@ -108,7 +108,7 @@ Toasts use `var(--ease-out)` and stay under 300ms, like other UI. Slower or boun
 - Popovers, menus, and tooltips scale from their trigger: the primitive's origin variable (`var(--transform-origin)` in Base UI, `var(--radix-popover-content-transform-origin)` in Radix). **Modals exempt**: keep centered origin, and fade the backdrop with them.
 - Exit along the path you entered. A toast that slides in from the bottom leaves through the bottom.
 - Tooltips: keep the primitive's delays (Radix `Tooltip.Provider` defaults to `delayDuration` 700ms and `skipDelayDuration` 300ms). If a tooltip opens within the skip window after another closes, show it instantly with no animation (`transition-duration: 0ms`).
-- Stagger group entrances 30–80ms apart, for groups seen occasionally. Delays are non-uniform (vary them by importance, not `i * n`), and a container gets one entrance: stagger the children or animate the parent, never both. Cap the last item's delay at 300ms. Items past the cap enter with the last staggered item (at about 50ms apart, items 7 and up enter with item 6). Stagger is decorative; never block interaction on it. See `choreography.md`.
+- Stagger group entrances 30–80ms apart, for groups seen occasionally. Cap the last item's delay at 300ms. Items past the cap enter with the last staggered item (at 50ms apart, items 7 and up enter with item 6). Stagger is decorative; never block interaction on it. One entrance per container, and non-uniform delays: see `choreography.md`.
 
 ## Interruptibility
 
