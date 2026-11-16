@@ -52,12 +52,14 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 
 Act on density. Most patterns are normal Korean once and a tell only when they repeat.
 
+`references/lexicon.md` lists words and phrases that make a Korean reader stumble, such as `잠재력을 잠금 해제한다`, each with when to change it and when to keep it. Read it when you edit someone else's text or review a long draft. Treat each hit as a hint to judge in context.
+
 ## Do not overcorrect
 
 - **Keep modality.** Do not turn `~해야 한다` into `~한다`, or `~일 수 있다` and `~로 보인다` into assertions. In incident notes, security advisories, estimates, and unverified claims, the hedge is the claim. A hedge that contains a negation flips meaning easily, so leave it alone if unsure.
 - **Keep the stance.** Say `확인하지 못했습니다` rather than hiding uncertainty in a passive. Keep a writer's own `제가 보기에` or spoken endings like `~거든요`.
 - **Drop nothing.** Rewrite a sentence that carries a claim. Delete only sentences that say nothing.
-- **Plant nothing.** No new metaphors, facts, `~해야 한다`, `~하는 이유다`, `결국`, or `A가 아니라 B` while fixing other tells.
+- **Plant nothing.** No new metaphors, facts, `~해야 한다`, `~하는 이유다`, `결국`, or `A가 아니라 B` while fixing other tells. Do not introduce a word from `references/lexicon.md` that the source lacked.
 - **Keep the key nouns.** Change particles and endings around the terms, not the terms. Call one thing by one name.
 - **Edit someone else's text lightly.** If you changed about half the words, you rewrote it. Check the meaning again, or ask before going further.
 
