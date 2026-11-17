@@ -90,4 +90,4 @@ Pause for force-pushes to shared branches, deploys, data deletion, and customer 
 
 ## Report
 
-Open with the goal. Then what changed, each child with its role and model, the proof, the first review round's tally when review ran, each decision you made for the user, and what stays open. Give the PR link when there is one.
+Write the final message as `references/report.md` says. Read it before you write.

@@ -27,7 +27,7 @@ The grant stops at this PR and its proof. It does not cover the items under "Ask
 4. **File the PR.** Commit as in step 6 of `../work/SKILL.md`, then run `pr`. Add one line saying how you proved the change, plus the council table.
 5. **Babysit** with `babysit`. Fix real findings and CI failures, with proof for each fix before you push.
 6. **Merge** when the gate passes.
-7. **Report** the PR link, the merge commit, your proof with its oracle evidence, the first review round's tally, and each decision you made for the user.
+7. **Report** as `../work/references/report.md` says. Add the PR link, the merge commit, and give the proof with its oracle evidence.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are pending with no watcher running, the work stops, because nobody will prompt you. If you stop before the merge, call `unwatch_pull_request` first.
 
