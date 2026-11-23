@@ -10,7 +10,7 @@ git 인증 정보에 접근을 하기 위해 [github cli](https://cli.github.com
 gh auth setup-git
 ```
 
-그 후 `Claude Code` 혹은 `Codex`용 플러그인을 설치합니다.
+그 후 `Claude Code`, `Codex`, `Antigravity` 중 사용하는 도구에 플러그인을 설치합니다.
 
 ### Claude Code
 
@@ -28,9 +28,19 @@ codex plugin add astack@astack
 codex plugin add astack-web@astack
 ```
 
+### Antigravity
+
+`agy`는 이 저장소의 마켓플레이스 파일을 읽지 못하므로, 저장소를 클론한 뒤 플러그인 폴더를 지정해 설치합니다. `agy`가 Claude Code 플러그인을 Antigravity 형식으로 변환해 설치합니다.
+
+```sh
+git clone https://github.com/aligo-ai/skills.git ~/.local/share/astack-src
+agy plugin install ~/.local/share/astack-src/plugins/astack
+agy plugin install ~/.local/share/astack-src/plugins/astack-web
+```
+
 ## 업데이트 방법
 
-마켓플레이스를 먼저 최신 상태로 갱신한 다음 플러그인을 업데이트합니다.
+Claude Code와 Codex는 마켓플레이스를 먼저 최신 상태로 갱신한 다음 플러그인을 업데이트합니다.
 
 ### Claude Code
 
@@ -52,11 +62,21 @@ codex plugin add astack-web@astack
 
 `codex plugin marketplace upgrade`는 마켓플레이스 사본만 갱신하므로, `codex plugin add`를 다시 실행해 갱신된 사본으로 플러그인을 재설치합니다.
 
+### Antigravity
+
+클론을 최신으로 받은 다음 다시 설치하면 기존 설치를 교체합니다.
+
+```sh
+git -C ~/.local/share/astack-src pull
+agy plugin install ~/.local/share/astack-src/plugins/astack
+agy plugin install ~/.local/share/astack-src/plugins/astack-web
+```
+
 ## 사용법
 
 ### 최초 세팅
 
-`astack`은 처음 사용을 할 때, 어떤 모델을 어떤 Effort 레벨에서 실행을 할 지 정해줘야합니다. `Claude Code` 혹은 `Codex`를 실행하고 다음 스킬을 실행시키면 작업별 모델을 설정할 수 있습니다.
+`astack`은 처음 사용을 할 때, 어떤 모델을 어떤 Effort 레벨에서 실행을 할 지 정해줘야합니다. `Claude Code`, `Codex`, `Antigravity` 중 하나를 실행하고 다음 스킬을 실행시키면 작업별 모델을 설정할 수 있습니다.
 
 - Claude Code
 
@@ -70,8 +90,16 @@ codex plugin add astack-web@astack
 $astack:setup
 ```
 
-`astack:setup`을 실행하고 나면 `~/.config/astack/models.claude.md`(Claude Code) 또는 `~/.config/astack/models.codex.md`에 작업별로 어떤 모델들을 사용할지 정의하는 문서가 생성됩니다.
+- Antigravity
+
+```
+/astack:setup
+```
+
+`astack:setup`을 실행하고 나면 `~/.config/astack/models.claude.md`(Claude Code), `~/.config/astack/models.codex.md`(Codex), `~/.config/astack/models.agy.md`(Antigravity) 중 하나에 작업별로 어떤 모델들을 사용할지 정의하는 문서가 생성됩니다.
 해당 문서에서 적절히 모델과 Effort 레벨을 설정을 해 최적의 설정을 맞춰나가면 됩니다.
+
+Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 중에서만 고를 수 있고 Effort 레벨은 따로 지정할 수 없습니다. 그래서 `models.agy.md`에는 역할마다 등급만 적습니다.
 
 ### 작업하기 `astack:work`
 
