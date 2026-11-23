@@ -11,9 +11,9 @@ Everything here is optional. With no sheet, roles run on the parent model. With 
 
 ## 1. Model sheet
 
-Write only the sheet for where you are running, per the table in `../../references/dispatch.md`: `models.t3.md`, `models.claude.md`, or `models.codex.md` in `${XDG_CONFIG_HOME:-~/.config}/astack/`. Leave the other sheets alone. The roles are in the same file.
+Write only the sheet for where you are running, per the table in `../../references/dispatch.md`: `models.t3.md`, `models.claude.md`, `models.codex.md`, or `models.agy.md` in `${XDG_CONFIG_HOME:-~/.config}/astack/`. Leave the other sheets alone. The roles are in the same file.
 
-1. **Detect.** Call `orchestrator_capabilities` once. In T3, its provider instances, their models, and their option IDs (such as `effort` or `reasoningEffort`) are the source of truth. Outside T3, the source is this harness's own model list, written in the entry form from the dispatch table: the aliases `opus`, `sonnet`, `haiku`, and `fable` with an `effort` option on Claude Code, model IDs with `reasoningEffort` on Codex. Every entry you write comes from this list. A sheet outside T3 holds one provider, so its list roles are single-provider. Say so in the confirm step.
+1. **Detect.** Call `orchestrator_capabilities` once. In T3, its provider instances, their models, and their option IDs (such as `effort` or `reasoningEffort`) are the source of truth. Outside T3, the source is this harness's own model list, written in the entry form from the dispatch table: the aliases `opus`, `sonnet`, `haiku`, and `fable` with an `effort` option on Claude Code, model IDs with `reasoningEffort` on Codex, and the `invoke_subagent` tiers `pro`, `flash`, and `flash_lite` on Antigravity. Every entry you write comes from this list. A sheet outside T3 holds one provider, so its list roles are single-provider. Say so in the confirm step.
 2. **Read** the existing sheet as the current choices. List any line whose role is no longer in the table, and drop it.
 3. **Budget.** Ask through the native question tool, naming the current budget from the sheet's `# budget:` line:
    - `unlimited - max reasoning`
@@ -21,13 +21,13 @@ Write only the sheet for where you are running, per the table in `../../referenc
    - `medium - high reasoning`
    - `small - medium reasoning`
 
-   The budget sets the reasoning option of every entry to `max`, `xhigh`, `high`, or `medium`, using the option ID that provider lists. If the provider lacks that value, use its highest value below it. `inherit-parent` and `auto` do not change.
+   The budget sets the reasoning option of every entry to `max`, `xhigh`, `high`, or `medium`, using the option ID that provider lists. If the provider lacks that value, use its highest value below it. When a provider lists one model ID per effort level instead of an option, such as `gemini-4-neon-high`, pick the ID for that level. `inherit-parent` and `auto` do not change. On Antigravity, skip this step and write no `# budget:` line, because its tiers take no reasoning option.
 4. **Propose.** Start from the current choices, else from three tiers:
    - **strongest** for `bug-fix`, `perf-issue`, and `hardest tasks`.
    - **panel**, two or more families, for the list roles.
    - **default** for the rest, with a cheaper model for `how explorer`, `why investigators`, and `retro tooling`. `researchers` stay on the default, because judging web sources needs it.
 
-   A model's family is the first segment of the last `/` part of its ID, such as `claude` or `gpt`. A Claude Code alias is `claude`. `external` comes from a family other than the one you usually run.
+   A model's family is the first segment of the last `/` part of its ID, such as `claude` or `gpt`. A Claude Code alias is `claude`, and an Antigravity tier is `gemini`. `external` comes from a family other than the one you usually run.
 5. **Confirm.** Show every role with its entry and ask whether to accept or change specific roles. Offer the detected targets plus `inherit-parent`. In a list role, one child runs per entry, so the list length sets the count.
 6. **Validate.** In T3, check each entry against the catalog: the instance can run a child task, it lists the model, and the option IDs and values exist.
 7. **Write** the whole file, so a rerun gives the same result. The example is a T3 sheet. Keep its lines and order, and write each entry in this harness's form from the dispatch table, such as `bug-fix: fable effort=high` on Claude Code:
@@ -66,7 +66,7 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/agents"
 cp <absolute path to this plugin>/agents/*.toml "${CODEX_HOME:-$HOME/.codex}/agents/"
 ```
 
-The plugin root is two directories above this skill. Compare before copying, and ask before overwriting a different file with the same name. Rerun this after updating the plugin. T3 and Claude Code need no copy.
+The plugin root is two directories above this skill. Compare before copying, and ask before overwriting a different file with the same name. Rerun this after updating the plugin. T3, Claude Code, and Antigravity need no copy.
 
 ## 3. Repo block
 

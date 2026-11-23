@@ -36,6 +36,7 @@ Each harness has its own sheet in `${XDG_CONFIG_HOME:-~/.config}/astack/`, becau
 | T3 (`orchestrator_capabilities` answers) | `models.t3.md` | `claudeAgent/claude-opus-5-5 effort=high` | Split it into `providerInstanceId`, `model`, and `options` |
 | Claude Code | `models.claude.md` | `opus effort=high` | `model` is the alias (`opus`, `sonnet`, `haiku`, `fable`), `effort` its option |
 | Codex | `models.codex.md` | `gpt-6.1-sol reasoningEffort=high` | The model ID, with its reasoning effort when the tool takes it |
+| Antigravity (`agy`, `invoke_subagent` answers) | `models.agy.md` | `pro` | `invoke_subagent` with `TypeName: self` and `Model` set to the entry: `pro`, `flash`, or `flash_lite`, and `inherit` for `inherit-parent` or `auto`. It takes no effort option |
 
 A sheet holds one `role: entry` line per role, and a list role separates entries with commas. Entries take the form in the table. `setup` writes the sheet. `inherit-parent` and `auto` mean the parent's model. With no sheet or no line, run on the parent's model. An entry this harness cannot run also runs on the parent's model, so a list role keeps its length. With no `external` line, use the first `council members` entry from another family.
 
@@ -65,12 +66,13 @@ When you read a child's diff, read every weakening hunk. Keep it only when the g
 | Claude Code | Subagent type `astack:<name>` |
 | Codex | Agent `<name>`, installed by `setup` into `~/.codex/agents/` |
 | T3 | `delegate_task` with a brief that opens "Read `<absolute path to ../agents/<name>.md>` in full and act as it says" |
+| Antigravity | `invoke_subagent` with `TypeName: self` and the same opening line. `agy plugin install` copies the agents but does not load them |
 
 If a named agent is not available, start a general subagent with the same opening line.
 
 ## Read-only fan-outs
 
-Claude Code's tool limits leave Bash open, and Codex and T3 rely on instructions alone, so check the result. Save `git status --porcelain` and `git stash list` before the fan-out and compare them after. If either changed, report it, restore nothing silently, and treat that child's findings as unverified.
+Claude Code's tool limits leave Bash open, and Codex, T3, and Antigravity rely on instructions alone, so check the result. Save `git status --porcelain` and `git stash list` before the fan-out and compare them after. If either changed, report it, restore nothing silently, and treat that child's findings as unverified.
 
 ## Results
 
