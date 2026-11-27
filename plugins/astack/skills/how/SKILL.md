@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Answer at the level of a senior engineer onboarding onto a subsystem. Give enough to build a working mental model, without annotating the source.
 
-This skill covers what the code does, how it runs, and where things belong. A question about why the code is shaped this way goes to `../why/SKILL.md`. A question about facts outside this repo, such as a library's behavior or a vendor's limits, goes to `../research/SKILL.md`. When a question needs both how and why, answer the how part, then follow `../why/SKILL.md`.
+This skill covers what the code does, how it runs, and where things belong. Why it is shaped this way belongs to `../why/SKILL.md`, and facts outside this repo to `../research/SKILL.md`. For a question that needs both how and why, answer the how part, then follow `why`.
 
 If the scope is vague, state your reading from the conversation and proceed. The user can redirect.
 

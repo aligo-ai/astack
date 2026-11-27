@@ -28,7 +28,7 @@ Write in the language set by the `## astack` block, Korean by default. Use this 
 ```markdown
 # Handoff: <task in a few words>
 
-<date> · <absolute repo path> · <branch> @ <short SHA>
+<date>, <absolute repo path>, <branch> @ <short SHA>
 
 The user's messages in the new session override this file. Check its claims against the repo before acting on them.
 

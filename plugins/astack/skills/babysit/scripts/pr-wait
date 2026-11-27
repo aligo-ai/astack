@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pr-wait: watch one GitHub pull request and print one line per real event.
 
-  pr-wait <pr> [--repo owner/name] [--until green|ready|any-change] [--interval 20]
+  pr-wait <pr> [--repo owner/name] [--until green|ready]
 
 <pr> is a PR number or PR URL. Without --repo, the repo comes from the URL or
 from the current checkout. Stdout carries only events, one line each, so a
@@ -9,11 +9,10 @@ monitor (Claude Code's Monitor tool) wakes the agent once per real event.
 Progress and errors that do not end the run go to stderr.
 
 --until
-  green       required checks passed on the current head (every CI check when
-              the base branch requires none)
-  ready      green, Greptile or Macroscope reviewed the current head, and no
-              review thread is unresolved (default)
-  any-change  stop after the first poll that prints an event
+  green  required checks passed on the current head (every CI check when the
+         base branch requires none) (default)
+  ready  green, Greptile or Macroscope reviewed the current head, and no
+         review thread is unresolved
 
 Exit codes
   0  the --until condition is met, or the PR merged
@@ -68,6 +67,7 @@ STATE_DIR = Path.home() / ".local" / "state" / "pr-wait"
 # instead of replaying hours of comments as new events.
 STALE_STATE_SECONDS = 6 * 3600
 MAX_FAILED_POLLS = 10
+POLL_SECONDS = 20
 TRANSIENT = re.compile(
     r"HTTP (5\d\d|429)|rate limit|timed? ?out|connection (reset|refused)|EOF|"
     r"temporar|could not resolve host|TLS handshake|Something went wrong",
@@ -246,8 +246,8 @@ def required_checks(repo: str, base: str) -> set[str]:
 
 
 class Watcher:
-    def __init__(self, repo: str, pr: int, until: str, interval: int) -> None:
-        self.repo, self.pr, self.until, self.interval = repo, pr, until, interval
+    def __init__(self, repo: str, pr: int, until: str) -> None:
+        self.repo, self.pr, self.until = repo, pr, until
         self.owner, self.name = repo.split("/")
         self.path = STATE_DIR / f"{repo.replace('/', '__')}__{pr}.json"
         state = self.load()
@@ -256,7 +256,6 @@ class Watcher:
         self.state: Json = state or {"reported": [], "summaries": {}, "base_oid": None, "merge_state": None}
         self.reported: set[str] = set(self.state["reported"])
         self.printed: set[str] = set()
-        self.events = 0
         self.required: set[str] | None = None
         self.prev_snapshot: list[tuple[str, str]] | None = None
         self.pr_files: dict[str, set[str]] = {}
@@ -286,7 +285,6 @@ class Watcher:
             return
         self.reported.add(key)
         if not self.baseline:
-            self.events += 1
             self.say(line)
 
     def finish(self, code: int, lines: Sequence[str] = ()) -> NoReturn:
@@ -360,7 +358,6 @@ class Watcher:
         comments = pr["comments"]["nodes"]
         reviews = pr["reviews"]["nodes"]
         threads = pr["reviewThreads"]["nodes"]
-        self.events = 0
 
         # Required checks. With no required checks configured, every CI check
         # gates except the review bots' own checks.
@@ -495,26 +492,23 @@ class Watcher:
 
         # Decide whether to stop. A green or ready line carries the same summary
         # as the checks line, so it marks that event as reported.
-        if self.until != "any-change":
-            if merge_state == "DIRTY":
-                self.finish(1, [dirty_line])
-            if fail_lines:
-                self.finish(1, fail_lines)
-            if green and self.until == "green":
-                self.reported.add(checks_key)
-                self.finish(0, [f"green on {short}: {summary}{self.behind(base, base_oid, head)}"])
-            # ready waits for Greptile or Macroscope, never for CodeRabbit.
-            if green and reviewed:
-                if unresolved:
-                    self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
-                if merge_state == "BEHIND":
-                    self.finish(1, [behind_line])
-                self.reported.add(checks_key)
-                self.finish(0, [f"ready on {short}: {summary}{self.behind(base, base_oid, head)}"])
+        if merge_state == "DIRTY":
+            self.finish(1, [dirty_line])
+        if fail_lines:
+            self.finish(1, fail_lines)
+        if green and self.until == "green":
+            self.reported.add(checks_key)
+            self.finish(0, [f"green on {short}: {summary}{self.behind(base, base_oid, head)}"])
+        # ready waits for Greptile or Macroscope, never for CodeRabbit.
+        if green and reviewed:
+            if unresolved:
+                self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
+            if merge_state == "BEHIND":
+                self.finish(1, [behind_line])
+            self.reported.add(checks_key)
+            self.finish(0, [f"ready on {short}: {summary}{self.behind(base, base_oid, head)}"])
         if all_done and (stable or self.baseline):
             self.emit(checks_key, f"checks finished on {short}: {summary}")
-        if self.until == "any-change" and self.events:
-            self.finish(0)
 
     def run(self) -> NoReturn:
         failures = 0
@@ -534,19 +528,18 @@ class Watcher:
                 if self.baseline:
                     log(f"baseline recorded for {self.repo}#{self.pr}; reporting only new events")
                 self.baseline = False
-            time.sleep(self.interval)
+            time.sleep(POLL_SECONDS)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pr-wait", description="Watch a GitHub PR and print one line per real event.")
     parser.add_argument("pr", nargs="?", help="PR number or URL")
     parser.add_argument("--repo", help="owner/name (default: from the URL or the current checkout)")
-    parser.add_argument("--until", choices=("green", "ready", "any-change"), default="ready")
-    parser.add_argument("--interval", type=int, default=20, help="seconds between polls (default 20, min 5)")
+    parser.add_argument("--until", choices=("green", "ready"), default="green")
     args = parser.parse_args()
     repo, pr = parse_target(args.pr, args.repo)
     _lock = lock(repo, pr)
-    Watcher(repo, pr, args.until, max(args.interval, 5)).run()
+    Watcher(repo, pr, args.until).run()
 
 
 if __name__ == "__main__":

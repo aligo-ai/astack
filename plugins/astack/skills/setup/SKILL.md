@@ -75,12 +75,11 @@ Read `AGENTS.md`, then `CLAUDE.md`, and detect the base branch, the verify comma
 ```markdown
 ## astack
 
-- Language: ko
 - Base branch: main
 - Verify: <commands that prove a change here>
 ```
 
-`Language` sets generated docs, specs, PR bodies, and PR comments. The default is Korean. Add a line only for a value that differs from what `work` would detect, and say so to the user. Write the block into the file the repo already uses, replacing any existing `## astack` block. Create nothing else, because `CONTEXT.md`, `docs/adr/`, and `docs/solutions/` appear when they first have content.
+Docs, specs, PR bodies, and PR comments are written in Korean by default. Add `- Language: en` (or another language) only when the repo wants a different one. Write the block into the file the repo already uses, replacing any existing `## astack` block. Create nothing else, because `CONTEXT.md`, `docs/adr/`, and `docs/solutions/` appear when they first have content.
 
 Leave the change uncommitted unless the user asked for a commit.
 

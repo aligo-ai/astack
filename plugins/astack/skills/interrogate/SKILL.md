@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate", "adversarial review", "blast radius", "what could this break", "thermos", "tear this apart", or for changes to auth, data, money, or concurrency.
+description: Adversaries try to break a change or design, and only findings proven by a run survive. Use for "interrogate", "adversarial review", "blast radius", "what could this break", "tear this apart", or for changes to auth, data, money, or concurrency.
 ---
 
 # Interrogate
@@ -31,7 +31,7 @@ Choose adversaries from the `interrogate reviewers` line per `../../references/d
 
 > Break this change. Prove each finding with a run against the real code: a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Also try to disprove the safety fact, and report what you ran. Leave out anything you did not run, including style, naming, structure, and risks that need a future change to matter. If a finding is the point of the change and its scope is well constrained, drop it unless the author is likely unaware of the impact. No findings is a valid result.
 
-With no worktree support, give each adversary a `/tmp/interrogate-<slug>/` copy.
+With no worktree support, give each adversary its own copy under `mktemp -d`.
 
 ## 4. Verify
 

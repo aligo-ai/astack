@@ -1,5 +1,5 @@
 interface:
   display_name: "Retro"
-  short_description: "Turn mistakes into checks and repo changes"
+  short_description: "Turn a session's mistakes and corrections into changes to the repo and the agent's environment, preferring checks over prose"
 policy:
   allow_implicit_invocation: false

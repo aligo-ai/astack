@@ -27,9 +27,8 @@ Run `python3 <absolute path to this skill>/scripts/pr-wait <pr> [--repo owner/na
 
 | `--until` | Meaning |
 |---|---|
-| `green` | Required checks only. Use it unless `ready` applies, and check unresolved threads yourself. |
+| `green` | Required checks only. The default. Use it unless `ready` applies, and check unresolved threads yourself. |
 | `ready` | Required checks green, Greptile or Macroscope reviewed the head, no unresolved threads. Use it when `gh api repos/<owner>/<repo>/commits/<sha>/check-runs --jq '.check_runs[].name'` lists either bot on this head or a recent merged PR's head. Without a bot it never exits 0. |
-| `any-change` | Exit on the first event |
 
 It prints one line per real event. Exit 0 means the condition is met or the PR merged. Exit 1 means it needs you: a required check failed, conflicts, unresolved threads, or a closed PR. Exit 2 means bad input, or another watcher holds this PR.
 

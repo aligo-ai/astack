@@ -1,5 +1,5 @@
 interface:
   display_name: "Rephrase Last Message"
-  short_description: "Say the last answer again in plain words, with the missing context"
+  short_description: "Restate your last message in plain words, with the context the user is missing"
 policy:
   allow_implicit_invocation: false

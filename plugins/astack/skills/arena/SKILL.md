@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact and read what it must integrate with. For code that touches an existing system, run `../how/SKILL.md` first.
 2. Write the rubric: 3 to 6 gradeable criteria for this task. You keep it for step 4, and candidates see only the task.
 3. Choose runners from the `arena runners` line per `../../references/dispatch.md`. Use at least two. Add runners when the arena covers several directions. Use one model several times when the work depends on generation more than judgment.
-4. Give each candidate its own output location: a worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`.
+4. Give each candidate its own output location: a worktree where possible, otherwise its own directory under `mktemp -d`.
 
 **Design mode.** For an interface, a module, or an architecture, the artifact is a sketch with types, signatures, and `not implemented` bodies. Candidates must be structurally distinct, so give each its own constraint:
 

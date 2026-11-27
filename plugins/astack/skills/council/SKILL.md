@@ -17,7 +17,7 @@ Dispatch per `../../references/dispatch.md`. With no `council members` line or o
 ## Budget
 
 - 3 rounds total. Round 1 is a full review. Later rounds check changed code and open findings only.
-- 5 rounds only for security, permissions, auth, data loss, or concurrency, while a `blocker` or `should` stays open with evidence, or when the user asks.
+- 5 rounds only for a risky change, as `../../references/testing.md` defines it, while a `blocker` or `should` stays open with evidence, or when the user asks.
 - Stop early if a round returns only nits. Declined nits, and fixes to comments, docs, or formatting alone, need no new round.
 
 The budget ending is not approval.
@@ -40,7 +40,9 @@ Read surrounding code. Find bugs, broken callers, and mismatch with intent.
 Skip style unless it hides a bug. Hold to the smallest change. Flag code, tests,
 or guards the intent does not need. Other paths, rare cases, small perf, and
 extra compatibility are nits.
-blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+blocker = intended case wrong, or an existing check weakened. should = real bug
+callers will hit within intent, or a new test with no evidence it can fail.
+nit = rest.
 Reply:
 VERDICT: APPROVE or CHANGES
 SCORE: <n>/10

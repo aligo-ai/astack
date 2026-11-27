@@ -1,5 +1,5 @@
 interface:
   display_name: "Handoff"
-  short_description: "Compact the session into a file a fresh agent can resume from"
+  short_description: "Compact the current session into a handoff file that a fresh agent can resume from"
 policy:
   allow_implicit_invocation: false

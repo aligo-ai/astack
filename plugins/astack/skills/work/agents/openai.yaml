@@ -1,5 +1,5 @@
 interface:
   display_name: "Work"
-  short_description: "Take a goal to a proven change and a ready PR"
+  short_description: "Take a goal to a proven change and a ready PR, with only as much process as the task needs"
 policy:
   allow_implicit_invocation: false

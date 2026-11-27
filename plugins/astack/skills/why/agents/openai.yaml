@@ -1,5 +1,5 @@
 interface:
   display_name: "Why"
-  short_description: "Explain why this repo's code is shaped this way, from its history"
+  short_description: "Explain why this repo's code is shaped the way it is, from its history and cited evidence"
 policy:
   allow_implicit_invocation: false

@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup"
-  short_description: "Write the model sheet, Codex agents, and repo settings"
+  short_description: "Configure astack on this machine and optionally in this repo"
 policy:
   allow_implicit_invocation: false

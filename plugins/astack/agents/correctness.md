@@ -51,4 +51,4 @@ Report only what you can trace.
 ### Nits
 ```
 
-`blocker` means the intended case is wrong. `should` means a real bug callers will hit within the goal. Everything else is `nit`. If nothing is actionable, say "No findings" and stop.
+`blocker` means the intended case is wrong, or an existing check was weakened when the goal does not change that behavior. `should` means a real bug callers will hit within the goal. Everything else is `nit`. If nothing is actionable, say "No findings" and stop.

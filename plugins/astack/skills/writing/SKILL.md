@@ -1,44 +1,44 @@
 ---
 name: writing
-description: Write prose people will read without AI tells, and post GitHub comments in the right format. Use before posting any comment or review reply, or when writing or editing docs, PR text, or skill text.
+description: Write English or Korean prose people will read without AI tells, and post GitHub comments in the right format. Use before posting any comment or review reply, when writing or editing docs, PR text, or skill text, or when asked to make Korean read naturally.
 ---
 
 # Writing
 
-Scan for the patterns below, then rewrite. Keep the meaning and the intended tone.
+Pick the mode for the language of the text, then scan for the patterns below and in the mode file, and rewrite. Keep the meaning and the intended tone.
+
+## Mode
+
+Read the one mode that fits and follow it with the rules below.
+
+| The text is in | Mode |
+|---|---|
+| Korean | `references/korean.md` |
+| English, or any other language | `references/english.md` |
+
+When one text mixes languages, each part follows its own mode. The mode does not choose the output language. The request or the `## astack` block does.
 
 ## Content
 
-- **Superficial -ing phrases.** "highlighting", "ensuring", "showcasing", "fostering". Delete them, or say what happens.
 - **Vague attributions.** "Experts believe", "Reports suggest". Name the source or delete.
 - **Generic conclusions.** "The future looks bright". State specific plans or facts.
 - **Feelings instead of mechanisms.** "the database stays close at hand" says nothing. "`.toSQL()` returns the exact string sent to the database" does. If a sentence could appear unchanged in another project's docs, cut it.
-
-## Language
-
-- **AI vocabulary.** Additionally, crucial, delve, enduring, enhance, garner, interplay, intricate, pivotal, showcase, tapestry, testament, underscore, vibrant. Use plain words.
-- **Fancy forms of "is".** "serves as", "stands as", "boasts". Say "is" or "has".
-- **"Not just X, but Y".** State the point.
 - **Forced groups of three.** Use the natural number.
 - **Synonym cycling.** Pick one word and repeat it.
-- **False ranges.** "from X to Y" with no real scale between them. List the items.
-- **Abstract metaphor nouns.** Substrate, wedge, vector, locus, nexus, primitive as a noun, harness as a metaphor, bedrock, modality, paradigm, north star, flywheel. Use the concrete word.
-- **Plain words.** "use" for utilize and leverage, "help" for facilitate, "many" for numerous, "if" for "in the event that", "to" for "in order to", "because" for "due to the fact that".
 - **Mannered prose.** Aphorisms, rhetorical fragments, and personified code. Say what you mean.
 
 ## Style
 
-- No em dashes. Use periods or commas.
+- No em dashes or en dashes. Use periods or commas.
+- No middle dot `·` as a separator. Use a comma, or in Korean a particle such as `와`.
 - Use colons before a list or example, not as mid-sentence connectors.
 - Bold sparingly. A bold label that restates its line is a tell. A bold lead-in ending in a period, followed by new detail, is fine.
-- Sentence case for headings. No decorative emoji. Straight quotes.
+- No decorative emoji. Straight quotes.
 - Active voice. Name the actor unless it is unknown or does not matter.
 - Cut adverbs, or find a stronger verb or the number.
 - One idea per sentence. Split anything the reader has to reread.
-- Write whole sentences. Do not drop articles or use arrows and symbols that make the reader decode.
+- Write whole sentences, even when a terse output style is on. Do not use arrows and symbols that make the reader decode.
 - Cut hedging and chatbot phrases: "I hope this helps", "Great question", "It is important to note".
-
-Korean text follows the same rules. Also read and follow `../korean-writing/SKILL.md`.
 
 ## GitHub comments
 

@@ -1,25 +1,25 @@
 #!/usr/bin/env node
-// Validates the marketplace. `--write-agents` regenerates agents/*.toml from agents/*.md.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+// Validates the marketplace. `--write` regenerates agents/*.toml from agents/*.md, and each
+// user-invoked skill's agents/openai.yaml from its SKILL.md frontmatter.
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), process.env.CHECK_ROOT ?? "..");
-const WRITE_AGENTS = process.argv.includes("--write-agents");
+const WRITE = process.argv.includes("--write");
 
 const ROSTER = {
   astack: [
     "work", "grill", "wayfinder", "prototype", "arena", "review", "interrogate", "council", "pr",
     "babysit", "full-send", "takeover", "how", "why", "research", "retro", "setup",
-    "rephrase-last-message", "handoff", "principles", "tdd", "domain-modeling", "writing", "korean-writing",
+    "rephrase-last-message", "handoff", "principles", "tdd", "domain-modeling", "writing",
   ],
   "astack-web": ["web-ui", "web-review", "effect-backend"],
 };
-// Entry points only the user starts. Every other skill can be started by the user or the model.
-const USER_INVOKED = new Set(["work", "full-send", "how", "why", "retro", "setup", "rephrase-last-message", "handoff"]);
 const MODEL_INVOKED_LIMIT = 300;
 const SIZE_LIMITS = { work: 6000, default: 8000 };
 const BANNED = [/—/, /celevu/i, /\bCV2-/, /customfield_/];
+const ROOT_DOCS = ["README.md", "PROVENANCE.md", "NOTICE.md"];
 
 const errors = [];
 const fail = (where, message) => errors.push(`${relative(ROOT, where) || "."}: ${message}`);
@@ -74,24 +74,30 @@ function checkSkill(plugin, skillDir) {
   if (meta.name !== name) fail(file, `name ${meta.name} != directory ${name}`);
   if (!meta.description) fail(file, "no description");
 
+  // Entry points set disable-model-invocation. Codex reads the same policy from agents/openai.yaml.
   const userInvoked = meta["disable-model-invocation"] === "true";
-  if (userInvoked !== USER_INVOKED.has(name)) {
-    fail(file, USER_INVOKED.has(name) ? "entry point needs disable-model-invocation: true" : "only entry points may set disable-model-invocation");
-  }
   if (!userInvoked && meta.description?.length > MODEL_INVOKED_LIMIT) {
     fail(file, `description is ${meta.description.length} chars, limit ${MODEL_INVOKED_LIMIT}`);
   }
+  const yaml = join(skillDir, "agents/openai.yaml");
   if (userInvoked) {
-    const yaml = join(skillDir, "agents/openai.yaml");
-    if (!existsSync(yaml) || !readFileSync(yaml, "utf8").includes("allow_implicit_invocation: false")) {
-      fail(skillDir, "user-invoked skill needs agents/openai.yaml with allow_implicit_invocation: false");
-    }
-  }
+    const expected = openaiYaml(name, meta.description ?? "");
+    if (WRITE) {
+      mkdirSync(dirname(yaml), { recursive: true });
+      writeFileSync(yaml, expected);
+    } else if (!existsSync(yaml) || readFileSync(yaml, "utf8") !== expected) fail(yaml, "out of date, run --write");
+  } else if (existsSync(yaml)) fail(yaml, "only skills with disable-model-invocation: true have an openai.yaml");
 
   const limit = SIZE_LIMITS[name] ?? SIZE_LIMITS.default;
   const size = statSync(file).size;
   if (size > limit) fail(file, `${size} bytes, limit ${limit}`);
 
+}
+
+function openaiYaml(name, description) {
+  const title = name.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+  const short = description.split(/\.(?:\s|$)/)[0];
+  return `interface:\n  display_name: ${JSON.stringify(title)}\n  short_description: ${JSON.stringify(short)}\npolicy:\n  allow_implicit_invocation: false\n`;
 }
 
 function checkReferences(file, skillDir) {
@@ -122,8 +128,8 @@ function checkAgents(dir) {
     if (!tools || /\b(Write|Edit)\b/.test(tools)) fail(join(agentsDir, `${name}.md`), "reviewer needs a tools line without Write or Edit");
     const expected = agentToml(markdown);
     const toml = join(agentsDir, `${name}.toml`);
-    if (WRITE_AGENTS) writeFileSync(toml, expected);
-    else if (!existsSync(toml) || readFileSync(toml, "utf8") !== expected) fail(toml, "out of date, run --write-agents");
+    if (WRITE) writeFileSync(toml, expected);
+    else if (!existsSync(toml) || readFileSync(toml, "utf8") !== expected) fail(toml, "out of date, run --write");
   }
 }
 
@@ -161,6 +167,11 @@ function checkRoles(dir) {
 }
 
 for (const plugin of checkManifests()) checkPlugin(plugin);
+for (const doc of ROOT_DOCS) {
+  const file = join(ROOT, doc);
+  const text = readFileSync(file, "utf8");
+  for (const pattern of BANNED) if (pattern.test(text)) fail(file, `banned text ${pattern}`);
+}
 
 if (errors.length) {
   console.error(errors.join("\n"));

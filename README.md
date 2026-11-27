@@ -210,6 +210,26 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 /astack:setup
 ```
 
+## 스킬 구조
+
+사용자가 호출하는 스킬에서 다른 스킬로 이어지는 흐름입니다. `full-send`는 `work`를 무인 모드로 실행하며, 이때 `council`, `babysit`, 머지까지 진행합니다.
+
+```mermaid
+graph TD
+  U((user)) --> work & fullsend[full-send] & how & why & retro & setup & handoff & rephrase[rephrase-last-message]
+  fullsend -->|unattended| work
+  work --> grill & wayfinder & prototype
+  wayfinder --> grill & prototype & research
+  grill --> research
+  work --> PB[playbooks] --> tdd & domain-modeling & principles & web-ui & effect-backend
+  work --> review --> AG[reviewer agents]
+  review -->|Routing| interrogate & web-review & effect-backend
+  work -->|unattended| council & babysit
+  work --> pr --> writing
+  arena --> how
+  why & research --> researcher[researcher agent]
+```
+
 ## 스킬 리스트
 
 ### 사용자가 호출하는 스킬
@@ -245,7 +265,6 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 | `research`        | 외부 사실을 웹에서 조사하고 출처와 날짜를 밝혀 보고  |
 | `principles`      | 엔지니어링 원칙 색인                                 |
 | `domain-modeling` | `CONTEXT.md`, ADR, `docs/solutions` 관리             |
-| `writing`         | AI 티 없는 글쓰기와 GitHub 댓글 형식                 |
-| `korean-writing`  | 번역투와 AI 티 없는 한국어 글쓰기                    |
+| `writing`         | AI 티 없는 영어, 한국어 글쓰기와 GitHub 댓글 형식    |
 
 아이디어 출처는 [PROVENANCE.md](PROVENANCE.md)에 있습니다.

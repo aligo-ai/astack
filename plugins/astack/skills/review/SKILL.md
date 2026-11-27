@@ -38,7 +38,7 @@ Findings about tests, proof, simplicity, and Routing are checked by reading the 
 **Run rules.** Run from a `git worktree add --detach` or a copy under `mktemp -d`, outside the checkout, with the scope's uncommitted changes copied in, and remove it afterward. Use fake data, and write `<REDACTED>` for any secret in what you report. Never run migrations, backfills, deploys, or anything that writes to a shared service. Report any change your runs left in the checkout.
 
 - The run shows the failure: keep the level.
-- The run used the reported trigger, with the same role, input, data, and environment, and shows no failure: not real. This never dismisses a finding about auth, data, money, concurrency, or nondeterministic behavior. Only code that refutes the path does.
+- The run used the reported trigger, with the same role, input, data, and environment, and shows no failure: not real. This never dismisses a finding about a risky change, as `../../references/testing.md` defines it, or about nondeterministic behavior. Only code that refutes the path does.
 - Otherwise: keep the level and mark it "not reproduced". It counts as real, and its fix names the proof gap.
 
 Do not rerank across reviewers to find one winner. Standards findings and goal findings fail independently, so a change can pass one and fail the other.

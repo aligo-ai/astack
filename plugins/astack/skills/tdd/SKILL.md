@@ -23,7 +23,7 @@ Before the first test, state the seams you will test, with one line on what each
 
 Refactoring sits outside this loop. Do it after the slices are green, as part of review.
 
-Never weaken an existing check to get green. Delete a test on your own only when its target code is deleted, and report it. When a test could not fail, stop and report it to the lead with the evidence. The lead decides. `../../references/testing.md` sets out the evidence format, the deletion rule, and when to add property, model-based, mutation, or simulation tests.
+Hold to **Tests** in `../../references/dispatch.md`, which forbids weakening an existing check. Delete a test on your own only when its target code is deleted, and report it. When a test could not fail, stop and report it to the lead with the evidence. The lead decides. `../../references/testing.md` sets out the evidence format, the deletion rule, and when to add property, model-based, mutation, or simulation tests.
 
 ## Anti-patterns
 

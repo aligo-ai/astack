@@ -1,5 +1,5 @@
 interface:
   display_name: "How"
-  short_description: "Explain how this repo's code works and where things belong"
+  short_description: "Explain how this repo's code works and where something belongs, from cited evidence"
 policy:
   allow_implicit_invocation: false

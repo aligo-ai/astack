@@ -70,7 +70,7 @@ Take the first row that fits. What the change touches picks the row, whatever th
 
 | Change | Review |
 |---|---|
-| Touches auth, data, money, or concurrency | Run `review`, then `interrogate`. |
+| Risky, as `../../references/testing.md` defines it | Run `review`, then `interrogate`. |
 | Trivial | Proof only. |
 | Anything else | Run `review`. |
 

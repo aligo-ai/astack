@@ -12,7 +12,7 @@ Read `../../references/epistemics.md`. It governs every claim here.
 
 ## Scope
 
-This skill covers facts outside this repo: a library or API and its versions, a technical topic, a market, or a body of literature. How this repo's code works belongs to `../how/SKILL.md`. Why it is shaped this way belongs to `../why/SKILL.md`. A question can need both. For "can we upgrade X", research the library here, and run `how` for our usage of it.
+This skill covers facts outside this repo: a library or API and its versions, a technical topic, a market, or a body of literature. This repo's code belongs to `../how/SKILL.md` and `../why/SKILL.md`, and a question can need both. For "can we upgrade X", research the library here, and run `how` for our usage of it.
 
 ## 1. Frame
 

@@ -8,7 +8,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | [backnotprop/pstack](https://github.com/backnotprop/pstack) ([cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)의 미러, 업스트림 0.15.42) (2026-11-16) | `74bcc61` |
 | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (2026-11-16) | `11e37a7` |
 | [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack) (2026-11-16) | `f344cb6` |
-| aligo-ai/celevu-monorepo의 `.agents/skills` (2026-11-16, `dev`) | `1e6b3da5` |
+| 사내 저장소의 `.agents/skills` (2026-11-16, `dev`) | `1e6b3da5` |
 | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) (2026-11-16) | `ce8683f` |
 | [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) (2026-11-16) | `4a35255` |
 | [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) (2026-11-16) | `9766d20` |
@@ -28,34 +28,34 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `grill` | Matt `grilling`을 거의 그대로. |
 | `pr` | tstack `file-pr`. Matt `pr`의 템플릿과 요약 뷰(Dex Horthy의 `show-me`를 출처로 밝힘). |
 | `references/dispatch.md` | t3-pstack의 위임 규칙. tstack의 도구 존재 기반 폴백. |
-| `references/specs.md` | celevu 워크플로를 파일 하나로 축소. |
+| `references/specs.md` | 사내 스펙 워크플로를 파일 하나로 축소. |
 | `wayfinder` | Matt `wayfinder`의 지도 작성. |
-| `prototype` | Matt `prototype`. celevu 프로토타입 스킬의 일회용 원칙. |
+| `prototype` | Matt `prototype`. 사내 프로토타입 스킬의 일회용 원칙. |
 | `arena` | pstack `arena`, `architect`의 모델별 경쟁과 교차 심사. |
-| `review` | Matt `code-review`의 표준 축과 목표 축 분리. celevu 리뷰 절차의 병렬 리뷰어. |
+| `review` | Matt `code-review`의 표준 축과 목표 축 분리. 사내 리뷰 절차의 병렬 리뷰어. |
 | `interrogate` | pstack `interrogate`. pstack의 blast radius, thermo 리뷰. |
 | `council` | t3-pstack의 council 예산과 원장. tstack `council`의 도착 순 처리(결과가 오는 대로 검증, 마지막 결과 뒤에 수정, non-blocking 멤버는 기다리지 않음). |
-| `babysit` | tstack `babysit-pr`. `scripts/pr-wait`는 원본을 그대로 복사. |
+| `babysit` | tstack `babysit-pr`. `scripts/pr-wait`는 원본을 복사한 뒤 기본 모드를 `green`으로 바꾸고 `any-change` 모드와 `--interval` 옵션을 뺌. |
 | `full-send` | tstack `full-send`. 다섯 항목 머지 게이트 포함. |
 | `takeover` | tstack `takeover`, `modernize`. |
 | `how` | pstack `how`. |
 | `why` | pstack `why`, `code-archaeology`, 인식론 규칙. pstack 0.15.42의 기록 우선 원칙(커밋과 PR 논의를 먼저 읽고, 기록이 빈약할 때만 다른 출처로 확장). |
 | `research` | Matt `research`의 1차 자료 원칙. Anthropic `deep-research` 스킬의 하위 주제 분할, 노트 형식, 호출 예산(2026-11-04에 읽음). |
 | `retro` | Matt `retro`. pstack `reflect`, `correct`. |
-| `setup` | t3-pstack `setup-pstack`. celevu 설정 관례. |
+| `setup` | t3-pstack `setup-pstack`. 사내 설정 관례. |
 | `principles` | pstack `principle-*` 스킬을 색인 하나와 잎 문서 19개로 통합. `assert-invariants`는 아래 별도 행. |
-| `principles` 잎 `assert-invariants` | TigerBeetle `TIGER_STYLE.md`의 assertion 규칙(양성·음성 공간 분리, 쌍 assertion, 쪼개기)과 상한 규칙. "함수당 assertion 2개" 같은 밀도 숫자는 가져오지 않음. |
+| `principles` 잎 `assert-invariants` | TigerBeetle `TIGER_STYLE.md`의 assertion 규칙(양성 공간과 음성 공간 분리, 쌍 assertion, 쪼개기)과 상한 규칙. "함수당 assertion 2개" 같은 밀도 숫자는 가져오지 않음. |
 | `tdd` | Matt `tdd`. pstack `principle-test-behavior-not-implementation`. |
 | `references/testing.md` | pstack `create-formal-verification-skill`의 "show each property failing on a broken variant"(오라클 증거)와 "findings stay findings"(약화 금지). Meta ACH(arXiv 2501.12862)의 "kills a mutant" 기준(Stryker 생존 변이 처리). fast-check 문서의 `{ seed, path }` 재현. Resonate의 같은 seed 두 번 실행해 로그 비교(시뮬레이션). |
-| `domain-modeling` | Matt `domain-modeling`. celevu solution-notes 규칙. |
+| `domain-modeling` | Matt `domain-modeling`. 사내 solution-notes 규칙. |
 | `writing` | pstack `unslop`. tstack `leaving-pr-comments`. |
-| `korean-writing` | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어·목록·숫자 일관성, `grammar-checker`의 잦은 맞춤법 오류. im-not-ai v2.4의 어휘 사전 111개 중 110개와 사용 규칙(문맥 판단, 일괄 치환 금지, 직접 인용 제외, 윤문이 사전 낱말을 새로 들이지 않기)(`references/lexicon.md`). |
+| `writing` 한국어 모드 | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어, 목록, 숫자의 일관성, `grammar-checker`의 잦은 맞춤법 오류. im-not-ai v2.4의 어휘 사전 111개 중 110개와 사용 규칙(문맥 판단, 일괄 치환 금지, 직접 인용 제외, 윤문이 사전 낱말을 새로 들이지 않기)(`references/korean-lexicon.md`). |
 | `rephrase-last-message` | pstack `bro`(2026-11-04에 `ecec42a`에서 읽음). Matt `wait-what`의 맥락 보충, Simplified Technical English, 용어집 사용. |
 | `handoff` | Matt `handoff`(임시 디렉터리 저장, 산출물은 경로로만 참조, 추천 스킬, 민감 정보 가림, 인자는 다음 세션의 초점). Anthropic "Prompting best practices"의 새 컨텍스트 창 시작 지시(`git log`와 진행 파일 읽기, 기본 테스트 먼저 실행), 지시에 이유 붙이기, 과한 강조 줄이기, 맥락 없는 동료 테스트(2026-11-10에 읽음). OpenAI 최신 모델 가이드의 우선순위 명시, 명시적 요구와 해석 분리, 핵심 먼저 쓰기(2026-11-10에 읽음). |
-| `agents/` 리뷰어 4개, `researcher` | celevu 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
-| `web-ui` | celevu UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. `choreograph`의 역할 배정, 쌍마다 함께·겹침·순서 판단, 컨테이너당 진입 하나, 불균일 stagger, 레시피(`references/choreography.md`). Emil #51의 사실 정정(composite 단계는 `transform`과 `opacity`뿐, CSS 애니메이션은 이 두 속성일 때만 compositor에서 실행, `drop-shadow`는 브라우저마다 측정). 300ms 상한의 모달·토스트 예외는 가져오지 않음. |
-| `web-review` | celevu 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검, `choreograph`의 부모 진입과 자식 stagger 중복 지적. |
-| `effect-backend` | celevu 백엔드 구현 체크리스트와 엔지니어링 리뷰. `references/testing.md`의 assertion 규칙은 TigerBeetle `TIGER_STYLE.md`, `references/simulation.md`의 같은 seed 두 번 실행 비교는 Resonate. |
+| `agents/` 리뷰어 4개, `researcher` | 사내 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
+| `web-ui` | 사내 UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. `choreograph`의 역할 배정, 쌍마다 함께, 겹침, 순서 판단, 컨테이너당 진입 하나, 불균일 stagger, 레시피(`references/choreography.md`). Emil #51의 사실 정정(composite 단계는 `transform`과 `opacity`뿐, CSS 애니메이션은 이 두 속성일 때만 compositor에서 실행, `drop-shadow`는 브라우저마다 측정). 300ms 상한의 모달과 토스트 예외는 가져오지 않음. |
+| `web-review` | 사내 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검, `choreograph`의 부모 진입과 자식 stagger 중복 지적. |
+| `effect-backend` | 사내 백엔드 구현 체크리스트와 엔지니어링 리뷰. `references/testing.md`의 assertion 규칙은 TigerBeetle `TIGER_STYLE.md`, `references/simulation.md`의 같은 seed 두 번 실행 비교는 Resonate. |
 | 마켓플레이스 구조 | t3-pstack. |
 
 서드파티 고지는 [NOTICE.md](NOTICE.md)에 있습니다.

@@ -52,5 +52,5 @@ Report only specific gaps.
 ### Nits
 ```
 
-`blocker` means the intended case is wrong or unproven. Missing oracle evidence for a test that exists is not that: alone, it is `should`. `should` means a real bug callers would hit could pass unseen, or the proof for a new test or a valid deletion is missing. Everything else is `nit`. Prefer one strong behavioral check over many shallow tests. If nothing is actionable, say "No findings" and stop.
+`blocker` means the intended case is wrong, or an existing check was weakened as above. Missing oracle evidence for a test that exists is not that: alone, it is `should`. `should` means a real bug callers would hit could pass unseen, or the proof for a new test or a valid deletion is missing. Everything else is `nit`. Prefer one strong behavioral check over many shallow tests. If nothing is actionable, say "No findings" and stop.
 '''

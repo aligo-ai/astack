@@ -1,15 +1,10 @@
----
-name: korean-writing
-description: Write Korean that a native reader understands on the first read, without translation-ese or AI tells. Use when writing Korean for a person, such as replies, docs, PR text, or comments, or when asked to make Korean text read naturally.
----
-
-# Korean writing
+# Korean mode
 
 The goal is that a Korean reader gets the meaning on the first read. AI Korean misses it in two ways. It compresses sentences until the relations between words disappear, which gets worse when the agent is told to be brief. It also copies English sentence shapes. Fix compression first, then the tells, and keep the meaning.
 
 Brevity means cutting content, not particles or endings. Complete Korean costs a few more tokens. Accept that, even when a terse output style is on.
 
-The rules in `../writing/SKILL.md` still apply. This file adds what is specific to Korean.
+The rules in `../SKILL.md` still apply. This file adds what is specific to Korean.
 
 ## Scope
 
@@ -17,7 +12,7 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 - Leave code, code comments, identifiers, commit messages, log strings, and quotations alone. They follow the repo's conventions.
 - Keep proper nouns, product and model names, and copied numbers, dates, and units exactly as they are.
 - Use the settled Korean word or transliteration for a technical term when one exists (토큰, 프롬프트, 배포). Otherwise keep the original (API, PR, LLM). Do not invent a translation the reader would have to decode.
-- This skill does not choose the output language, and it does not ask you to translate foreign text into Korean.
+- This mode does not ask you to translate foreign text into Korean.
 
 ## Write complete sentences
 
@@ -41,7 +36,7 @@ The rules in `../writing/SKILL.md` still apply. This file adds what is specific 
 
 ## Remove the tells
 
-`references/patterns.md` lists each pattern with its threshold, fix, and examples, and `references/lexicon.md` lists single words and phrases to judge in context. Read both when you edit someone else's text or review a long draft. The patterns fall into these groups:
+`references/korean-patterns.md` lists each pattern with its threshold, fix, and examples, and `references/korean-lexicon.md` lists single words and phrases to judge in context. Read both when you edit someone else's text or review a long draft. The patterns fall into these groups:
 
 - **Translation-ese.** English prepositions, possession verbs, passives, and pronouns carried over word for word.
 - **Nominalized verbs.** A noun plus `진행하다`, `실시하다`, or `수행하다` where the plain verb works.
@@ -57,7 +52,7 @@ Act on density. Most patterns are normal Korean once and a tell only when they r
 - **Keep modality.** Do not turn `~해야 한다` into `~한다`, or `~일 수 있다` and `~로 보인다` into assertions. In incident notes, security advisories, estimates, and unverified claims, the hedge is the claim. A hedge that contains a negation flips meaning easily, so leave it alone if unsure.
 - **Keep the stance.** Say `확인하지 못했습니다` rather than hiding uncertainty in a passive. Keep a writer's own `제가 보기에` or spoken endings like `~거든요`.
 - **Drop nothing.** Rewrite a sentence that carries a claim. Delete only sentences that say nothing.
-- **Plant nothing.** No new metaphors, facts, `~해야 한다`, `~하는 이유다`, `결국`, or `A가 아니라 B` while fixing other tells. Do not introduce a word from `references/lexicon.md` that the source lacked.
+- **Plant nothing.** No new metaphors, facts, `~해야 한다`, `~하는 이유다`, `결국`, or `A가 아니라 B` while fixing other tells. Do not introduce a word from `references/korean-lexicon.md` that the source lacked.
 - **Keep the key nouns.** Change particles and endings around the terms, not the terms. Call one thing by one name.
 - **Edit someone else's text lightly.** If you changed about half the words, you rewrote it. Check the meaning again, or ask before going further.
 

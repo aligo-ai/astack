@@ -115,7 +115,7 @@ Formal register, Sino-Korean vocabulary, numbered lists, 개조식 notes, carefu
 | Pattern | When | Fix |
 |---|---|---|
 | Em dash or en dash | Always | A colon, a connective ending, or a period, whichever restores the relation. In someone else's text, keep a dash that is part of their voice |
-| `·` joining three or more list items | Always | Commas: `쿠키, 세션, JWT`. `읽기·쓰기 권한` is fine |
+| `·` as a separator | Always | A comma or a particle: `쿠키, 세션, JWT`, `읽기와 쓰기 권한` |
 | Curly quotes, `~` used as decoration, `!!` | Always | Straight quotes, plain text, at most one `!` |
 | Decorative emoji | Always | Delete. Keep emoji the repo uses by convention, such as ✅ in checklists |
 | `제목: 부제` headings, repeated | Repeated | One short noun phrase. Real section titles keep their colons |

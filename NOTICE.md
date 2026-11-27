@@ -12,6 +12,6 @@ astack 일부는 아래 프로젝트의 글을 고쳐 썼습니다. 모두 MIT �
 - [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills), Copyright (c) 2026 Dale Seo
 - [emilkowalski/skills](https://github.com/emilkowalski/skills), Copyright (c) 2026 Emil Kowalski
 
-`plugins/astack/skills/babysit/scripts/pr-wait`는 tstack의 파일을 수정 없이 복사했습니다. MIT 전문은 같은 폴더의 `pr-wait.LICENSE`에 있습니다.
+`plugins/astack/skills/babysit/scripts/pr-wait`는 tstack의 파일을 복사해 고쳤습니다. 기본 모드를 `green`으로 바꾸고 `any-change` 모드와 `--interval` 옵션을 뺐습니다. MIT 전문은 같은 폴더의 `pr-wait.LICENSE`에 있습니다.
 
 [LICENSE](LICENSE)의 MIT 라이선스 본문이 각 프로젝트에 해당 저작권 문구와 함께 적용됩니다.

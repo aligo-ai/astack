@@ -29,7 +29,7 @@ Rephrase the last message you sent before this command. If the user names a part
 
 ## Language
 
-Reply in the language of the conversation and follow `../writing/SKILL.md`. For Korean, also read and follow `../korean-writing/SKILL.md`.
+Reply in the language of the conversation and follow `../writing/SKILL.md` in the mode for that language.
 
 ## Example
 
