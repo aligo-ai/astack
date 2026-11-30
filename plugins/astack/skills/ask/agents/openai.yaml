@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask"
+  short_description: "Suggest the astack skill or flow that fits the user's situation, from the conversation so far"
+policy:
+  allow_implicit_invocation: false

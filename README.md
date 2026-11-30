@@ -200,6 +200,16 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 /astack:handoff 남은 리뷰 지적 사항 반영하고 PR 머지까지
 ```
 
+### `astack:ask`
+
+`astack:ask`는 지금 대화의 맥락을 읽고 다음에 실행할 astack 스킬이나 흐름을 추천하는 스킬입니다. 추천만 하고 스킬을 직접 실행하지는 않습니다. 실행할 명령어를 목표까지 채워서 알려주고, 비슷한 스킬이 둘 있으면 어느 쪽이 맞는지 이유와 함께 말합니다. 긴 세션을 이어갈지, 비울지, `handoff`로 넘길지도 물어볼 수 있습니다.
+
+예시:
+
+```
+/astack:ask 이 기능을 바로 만들어도 될지, grill부터 해야 할지 모르겠어
+```
+
 ### `astack:setup`
 
 `astack:setup`은 astack을 처음 설치했을 때 어떤 모델이 어떤 작업을 맡을 지 결정하는 모델 시트를 생성하기 위한 스킬입니다. `astack:setup`을 실행하면 어떤 effort 레벨에서 어떤 모델을 어떤 작업에 사용할 지 사용자에게 물어보고, 답변을 정리해 `~/.config/astack/models.claude.md` 혹은 `~/.config/astack/models.gpt.md`에 저장합니다.
@@ -216,7 +226,7 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 
 ```mermaid
 graph TD
-  U((user)) --> work & fullsend[full-send] & how & why & retro & setup & handoff & rephrase[rephrase-last-message]
+  U((user)) --> work & fullsend[full-send] & how & why & retro & setup & handoff & ask & rephrase[rephrase-last-message]
   fullsend -->|unattended| work
   work --> grill & wayfinder & prototype
   wayfinder --> grill & prototype & research
@@ -243,6 +253,7 @@ graph TD
 | `retro`                 | 세션의 실수를 체크와 저장소 변경으로 전환              |
 | `rephrase-last-message` | 직전 답변을 전문 용어 없이, 빠진 맥락을 채워 다시 설명 |
 | `handoff`               | 새 세션이 이어받을 수 있게 지금 작업을 파일로 정리     |
+| `ask`                   | 대화 맥락에 맞는 다음 스킬이나 흐름을 추천             |
 | `setup`                 | 모델 시트, Codex 에이전트, 저장소 설정                 |
 
 ### 에이전트가 스스로 실행하는 스킬
