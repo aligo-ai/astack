@@ -224,6 +224,22 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 /astack:reframe 설정 페이지에서 어떤 필드는 바로 저장되고 어떤 필드는 제출해야 저장돼서 사람들이 수정한 내용을 잃어버려
 ```
 
+### `astack:visualize`
+
+`astack:visualize`는 구조, 흐름, 비교를 그림으로 보여 주는 스킬입니다. 결과물을 읽을 곳에 맞춰 형식을 고릅니다. PR 본문, 이슈, 저장소의 Markdown 문서에는 GitHub이 바로 그려 주는 Mermaid를 넣고, 대화에서 답할 때는 HTML 페이지 하나를 만들어 보여 줍니다. HTML 페이지는 T3 Code에서는 미리보기로, Artifact 도구가 있는 Claude Code에서는 비공개 Artifact 링크로 열리고, 그 밖의 환경에서는 브라우저로 열 파일 경로를 알려 줍니다. `astack-web`이 설치되어 있으면 페이지의 레이아웃, 타이포그래피, 색, 표는 `web-ui`의 기준을 따릅니다.
+
+단독으로 실행해도 되고, 다른 스킬 뒤에 붙여도 됩니다. 붙이면 앞의 스킬이 내용을 정하고 `visualize`는 보여 주는 방식만 바꿉니다. `how`, `arena`, `prototype`도 그림이 글보다 나을 때 이 스킬을 따릅니다.
+
+예시:
+
+```
+/astack:pr /astack:visualize
+```
+
+```
+/astack:how /astack:visualize `./apps/backend`의 인증 요청이 어떤 순서로 처리돼?
+```
+
 ### `astack:setup`
 
 `astack:setup`은 astack을 처음 설치했을 때 어떤 모델이 어떤 작업을 맡을 지 결정하는 모델 시트를 생성하기 위한 스킬입니다. `astack:setup`을 실행하면 어떤 effort 레벨에서 어떤 모델을 어떤 작업에 사용할 지 사용자에게 물어보고, 답변을 정리해 `~/.config/astack/models.claude.md` 혹은 `~/.config/astack/models.gpt.md`에 저장합니다.
@@ -251,6 +267,7 @@ graph TD
   work -->|unattended| council & babysit
   work --> pr --> writing
   arena --> how
+  how & arena & prototype --> visualize
   why & research --> researcher[researcher agent]
 ```
 
@@ -292,5 +309,6 @@ graph TD
 | `principles`      | 엔지니어링 원칙 색인                                 |
 | `domain-modeling` | `CONTEXT.md`, ADR, `docs/solutions` 관리             |
 | `writing`         | AI 티 없는 영어, 한국어 글쓰기와 GitHub 댓글 형식    |
+| `visualize`       | GitHub에는 Mermaid, 대화에는 HTML 페이지로 시각화    |
 
 아이디어 출처는 [PROVENANCE.md](PROVENANCE.md)에 있습니다.

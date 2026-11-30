@@ -12,7 +12,7 @@ const ROSTER = {
   astack: [
     "work", "grill", "wayfinder", "prototype", "arena", "review", "interrogate", "council", "pr",
     "babysit", "full-send", "takeover", "how", "why", "research", "retro", "setup",
-    "rephrase-last-message", "handoff", "ask", "reframe", "principles", "tdd", "domain-modeling", "writing",
+    "rephrase-last-message", "handoff", "ask", "reframe", "principles", "tdd", "domain-modeling", "writing", "visualize",
   ],
   "astack-web": ["web-ui", "web-review", "effect-backend"],
 };

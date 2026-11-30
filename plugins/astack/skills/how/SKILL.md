@@ -19,4 +19,4 @@ Start one read-only `how` child per `../../references/dispatch.md`, briefed from
 
 ## Present
 
-Present the child's output with light edits. Use `html_render` in T3 when a diagram or comparison reads better there.
+Present the child's output with light edits. When a diagram or comparison reads better than text, or the user asked for `visualize`, follow `../visualize/SKILL.md`.

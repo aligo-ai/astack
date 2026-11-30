@@ -69,6 +69,7 @@ Other skills pull these in. Recommend one directly only when its subject is the 
 - `principles`: a design call that is hard to make.
 - `domain-modeling`: fuzzy or conflicting terms, `CONTEXT.md`, ADRs, lessons worth keeping.
 - `writing`: docs, PR text, and GitHub comments, in English or Korean.
+- `visualize`: a Mermaid diagram for GitHub, or an HTML page for the conversation. The user can add it to another skill's request, as in `/astack:how /astack:visualize <question>`.
 - astack-web, when installed: `web-ui` builds screens, `web-review` reviews them, `effect-backend` covers Effect backend code.
 
 ## Phase boundaries

@@ -49,6 +49,6 @@ Prove the result like any other output. If you find a problem the arena missed, 
 
 ## Report
 
-The artifact, plus a note naming the base and why, the judge's verdict or why it was skipped, each graft and its source, what you rejected, any dropout, and the proof. Say "single-provider" if the panel was. When the candidates differ in ways a table shows, use `html_render` in T3.
+The artifact, plus a note naming the base and why, the judge's verdict or why it was skipped, each graft and its source, what you rejected, any dropout, and the proof. Say "single-provider" if the panel was. When the candidates differ in ways a table shows, follow `../visualize/SKILL.md`.
 
 Implementation stays with the caller. In design mode, the sketch is its contract, and a deviation is a signal to surface. When the same workaround keeps appearing, or types need escape hatches, throw the sketch out and run the arena again.

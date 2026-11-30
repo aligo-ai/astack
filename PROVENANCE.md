@@ -14,6 +14,8 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) (2026-11-30) | `c41a117` |
 | [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills) (2026-11-30) | `ae12ba2` |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) (2026-11-30) | `3fea8f7` |
+| [BuilderIO/skills](https://github.com/BuilderIO/skills) (2026-11-30) | `ae7706f` |
+| [humanlayer/skills](https://github.com/humanlayer/skills) (2026-11-30) | `4e39d8f` |
 | [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle)의 `docs/TIGER_STYLE.md` (2026-11-30, 파일 변경 없음) | `a2a3c7064` |
 
 | astack | 가져온 아이디어 |
@@ -54,6 +56,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `reframe` | pstack `reframe`(0.15.47). |
 | `handoff` | Matt `handoff`(임시 디렉터리 저장, 산출물은 경로로만 참조, 추천 스킬, 민감 정보 가림, 인자는 다음 세션의 초점). Anthropic "Prompting best practices"의 새 컨텍스트 창 시작 지시(`git log`와 진행 파일 읽기, 기본 테스트 먼저 실행), 지시에 이유 붙이기, 과한 강조 줄이기, 맥락 없는 동료 테스트(2026-11-10에 읽음). OpenAI 최신 모델 가이드의 우선순위 명시, 명시적 요구와 해석 분리, 핵심 먼저 쓰기(2026-11-10에 읽음). |
 | `ask` | Matt `ask-matt`(2026-11-30에 `255351f`에서 읽음)의 흐름 지도, 스킬 설명 전에 해당 SKILL.md 읽기, 사용자 호출 스킬이 스킬 목록에 없어도 설치된 것으로 보기, 단계 경계의 다섯 선택지와 순서. Emil `ask-emil`(2026-11-30에 `cdc447a`에서 읽음)의 스킬 하나만 추천하고 지도 전체를 나열하지 않기. |
+| `visualize` | BuilderIO `visual-plan`, `visual-recap`의 아이디어(변경을 줄 단위보다 높은 수준에서 파일 맵, 바뀐 흐름, 주석 단 핵심 hunk로 보여 주기). 호스팅 Plan 앱과 `@agent-native/core` 의존성은 가져오지 않음. humanlayer `visual-pr`의 바뀐 부분만 보여 주는 원칙. Claude Code Artifact 도구의 페이지 규칙(`:root` 색 토큰과 다크 모드 재정의, 휴대폰 너비에서 가로 스크롤 없음, 버전을 고정한 CDN). |
 | `agents/` 리뷰어 4개, `researcher` | 사내 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
 | `web-ui` | 사내 UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. `choreograph`의 역할 배정, 쌍마다 함께, 겹침, 순서 판단, 컨테이너당 진입 하나, 불균일 stagger, 레시피(`references/choreography.md`). Emil #51의 사실 정정(composite 단계는 `transform`과 `opacity`뿐, CSS 애니메이션은 이 두 속성일 때만 compositor에서 실행, `drop-shadow`는 브라우저마다 측정). 300ms 상한의 모달과 토스트 예외는 가져오지 않음. |
 | `web-review` | 사내 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검, `choreograph`의 부모 진입과 자식 stagger 중복 지적. |

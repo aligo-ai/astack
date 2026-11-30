@@ -23,7 +23,7 @@ Getting this wrong wastes the whole prototype. If the question is unclear and th
 5. **Show the state.** After every action or variant switch, render the full relevant state.
 6. **Improve in place** across rounds. Throw it away only when the question changes.
 
-Show the result the plainest way the harness allows. In T3, pass a single HTML file to `html_render`. Elsewhere, give the path or URL.
+Show a single HTML file the way `../visualize/SKILL.md` says under "Show it". For a route, give the URL.
 
 ## Finish
 
