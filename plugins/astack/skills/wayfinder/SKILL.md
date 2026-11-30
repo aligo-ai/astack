@@ -37,7 +37,7 @@ Refer to tickets by name. The **frontier** is every open ticket with no open blo
 
 - **grilling** (with the user). The default. Run `../grill/SKILL.md` and `domain-modeling`.
 - **prototype** (with the user). Use when "how should it look" or "how should it behave" is the question. Run `prototype` and record the verdict.
-- **research** (alone). Run `../research/SKILL.md` on the question, for docs, third-party APIs, or other repos. Keep it to the single-fact path or one researcher, unless the question names several entities. A question about this repo's own code goes to a `how explorer` per `../../references/dispatch.md` instead. The ticket's line under `## Decisions` links the report's path, or the cited source when the answer was a single fact, so the evidence survives.
+- **research** (alone). Run `../research/SKILL.md` on the question, for docs, third-party APIs, or other repos. Keep it to the single-fact path or one researcher, unless the question names several entities. A question about this repo's own code goes to a `how` child per `../../references/dispatch.md` instead. The ticket's line under `## Decisions` links the report's path, or the cited source when the answer was a single fact, so the evidence survives.
 - **task** (alone when you can, otherwise a checklist for the user). Work that must happen before a decision can be made: signing up for a service to judge its API, or provisioning access. It unblocks a decision and delivers nothing else. Record the facts later tickets need.
 
 The user answers grilling and prototype tickets themselves. A ticket that you answer for them has not been resolved.

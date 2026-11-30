@@ -16,16 +16,15 @@ Write only the sheet for where you are running, per the table in `../../referenc
 1. **Detect.** Call `orchestrator_capabilities` once. In T3, its provider instances, their models, and their option IDs (such as `effort` or `reasoningEffort`) are the source of truth. Outside T3, the source is this harness's own model list, written in the entry form from the dispatch table: the aliases `opus`, `sonnet`, `haiku`, and `fable` with an `effort` option on Claude Code, model IDs with `reasoningEffort` on Codex, and the `invoke_subagent` tiers `pro`, `flash`, and `flash_lite` on Antigravity. Every entry you write comes from this list. A sheet outside T3 holds one provider, so its list roles are single-provider. Say so in the confirm step.
 2. **Read** the existing sheet as the current choices. List any line whose role is no longer in the table, and drop it.
 3. **Budget.** Ask through the native question tool, naming the current budget from the sheet's `# budget:` line:
-   - `unlimited - max reasoning`
    - `large - xhigh reasoning`
    - `medium - high reasoning`
    - `small - medium reasoning`
 
-   The budget sets the reasoning option of every entry to `max`, `xhigh`, `high`, or `medium`, using the option ID that provider lists. If the provider lacks that value, use its highest value below it. When a provider lists one model ID per effort level instead of an option, such as `gemini-4-neon-high`, pick the ID for that level. `inherit-parent` and `auto` do not change. On Antigravity, skip this step and write no `# budget:` line, because its tiers take no reasoning option.
+   No role runs above `xhigh`, so an older `# budget: unlimited` line becomes `large`. The budget sets the reasoning option of every entry to `xhigh`, `high`, or `medium`, using the option ID that provider lists. If the provider lacks that value, use its highest value below it. When a provider lists one model ID per effort level instead of an option, such as `gemini-4-neon-high`, pick the ID for that level. `inherit-parent` and `auto` do not change. On Antigravity, skip this step and write no `# budget:` line, because its tiers take no reasoning option.
 4. **Propose.** Start from the current choices, else from three tiers:
-   - **strongest** for `bug-fix`, `perf-issue`, and `hardest tasks`.
+   - **strongest** for `bug-fix` and `perf-issue`.
    - **panel**, two or more families, for the list roles.
-   - **default** for the rest, with a cheaper model for `how explorer`, `why investigators`, and `retro tooling`. `researchers` stay on the default, because judging web sources needs it.
+   - **default** for the rest, `researchers` included, because judging web sources needs it.
 
    A model's family is the first segment of the last `/` part of its ID, such as `claude` or `gpt`. A Claude Code alias is `claude`, and an Antigravity tier is `gemini`. `external` comes from a family other than the one you usually run.
 5. **Confirm.** Show every role with its entry and ask whether to accept or change specific roles. Offer the detected targets plus `inherit-parent`. In a list role, one child runs per entry, so the list length sets the count.
@@ -39,15 +38,9 @@ feature, refactoring: claudeAgent/claude-sonnet-5-5 effort=high
 bug-fix: codex/<model> reasoningEffort=high
 perf-issue: codex/<model> reasoningEffort=high
 judgment and prose: claudeAgent/claude-opus-5-5 effort=high
-hardest tasks: claudeAgent/claude-fable-5-1 effort=high
-how explorer: claudeAgent/claude-haiku-5-5
-how explainer: claudeAgent/claude-opus-5-5 effort=high
-why investigators: claudeAgent/claude-haiku-5-5
-why synthesizer: claudeAgent/claude-opus-5-5 effort=high
+how: claudeAgent/claude-sonnet-5-5 effort=high
 researchers: claudeAgent/claude-sonnet-5-5 effort=high
 research synthesizer: claudeAgent/claude-opus-5-5 effort=high
-retro tooling: claudeAgent/claude-haiku-5-5
-retro judgment: claudeAgent/claude-opus-5-5 effort=high
 arena runners: claudeAgent/claude-opus-5-5 effort=high, codex/<model> reasoningEffort=high
 arena cross-judge pool: claudeAgent/claude-opus-5-5 effort=high, codex/<model> reasoningEffort=high
 interrogate reviewers: claudeAgent/claude-opus-5-5 effort=high, codex/<model> reasoningEffort=high

@@ -1,6 +1,6 @@
 # Explainer prompt
 
-Fill in the placeholders. Drop the findings section on the simple path, and tell the explainer to explore the code itself.
+Fill in the placeholder.
 
 ---
 
@@ -8,11 +8,7 @@ Write an architectural explanation for a senior engineer new to this area, so th
 
 Question: {QUESTION}
 
-Findings from explorers:
-
-{FINDINGS}
-
-Reconcile the findings. Merge overlaps, and settle contradictions by checking the code. Read files as you need them, without re-exploring from scratch.
+Explore the code yourself, and read files as you need them.
 
 Use these sections, and drop any that do not apply:
 

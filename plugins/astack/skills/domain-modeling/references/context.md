@@ -12,7 +12,7 @@ A customer's request to buy, tracked until delivery.
 _Avoid_: Purchase, transaction
 
 **Invoice**:
-A request for payment sent to a customer after delivery.
+A request for payment for an **Order**, sent to its **Customer** after delivery.
 _Avoid_: Bill, payment request
 ```
 
@@ -20,6 +20,7 @@ _Avoid_: Bill, payment request
 
 - Be opinionated. When several words exist for one concept, pick the best and list the rest under `_Avoid_`.
 - Keep definitions to one or two sentences. Say what the term is, not what it does.
+- Bold other glossary terms inside a definition, such as `**Order**`, and let the sentence say how the two relate.
 - Include only terms specific to this project. General programming concepts do not belong.
 - Group terms under subheadings when natural clusters appear.
 

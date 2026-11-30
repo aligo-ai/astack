@@ -28,7 +28,7 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `항해하다, 탐색하다` | Uncertainty, change, or a regulatory environment is the object | A real voyage. Search or exploration algorithms | Replace: `기업은 불확실한 상황에 대처한다` |
 | `떠받치다(추상)` | Only when the object is an argument, claim, or trust and it repeats, or in a paper | `경제, 수출, 내수를 떠받치다` in news. Buildings and structures | Rebuild the dependence at the same strength: `논증 전체가 이 가정을 전제로 한다`. Do not turn it into a conditional |
 | `맞물리다` | Only when it repeats, or when mere coincidence is called `맞물리다`. One use in a human source stays | Gears. Two events that really affect each other | Spell out the relation: `관측이 쌓이고 이론이 다듬어지면서 새로운 이해가 생겼다` |
-| `짚다` | Only in papers, or three or more times in one text. General prose: keep | One `짚고 넘어가다`. Using a cane or taking a pulse | Replace with the real act: `이 글에서 말하고 싶은 것은 팀워크다` |
+| `짚다` | It announces a topic or a step: `짚고 간다`, `짚어 보자`, `짚고 넘어가자`, `짚고 싶은 것`. A single use counts | Taking a pulse. Leaning a hand, cane, or knee on something. `헛짚다` | Replace with the real act (살펴보다, 따져 보다, 말하다, 정리하다): `이 글에서 말하고 싶은 것은 팀워크다` |
 | `굴러가다` | Only in reports and papers, when an organization, system, or market `굴러가다`. General prose: keep | A ball or wheel rolling | Replace: `당시 야구는 지금처럼 데이터에 따라 운영되지 않았다` |
 | `~에 기대다` | Only in papers, or when `~에 기대어` appears twice or more. General prose: keep | Leaning on a wall or shoulder | Replace: `이 판단은 직관에 의존한 것이다` |
 | `들여다보다` | Only in reports and papers, when it means investigating or analyzing, twice or more. General prose: keep | Looking through a window, hole, or microscope | Replace with the real act: `오늘은 이 곡을 같이 살펴보려고 한다` |
@@ -53,7 +53,9 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `천장(상한)` | It means an upper limit: `성능, 성장, 역량의 천장` | Building ceilings. 유리천장. Price ceilings in markets | Replace: `모델이 낼 수 있는 최고 성능이 높아졌다` |
 | `풍경(~의 풍경)` | Reports and papers: `N의 풍경` or `디지털 풍경` meaning situation or environment. General prose: keep | Real landscapes. `달라진 ○○ 풍경` in feature stories and essays | Replace or cut: `AI 시대의 일터는 달라졌다` |
 | `물음` | Chosen over 질문: `물음을 남긴다, 던진다`, more so with an inanimate subject | Philosophy and humanities essays. `물음표`. General prose: keep | Replace: `이 사건은 우리에게 무거운 질문을 던진다` |
-| `층위` | Reports and general prose: `여러 층위` or `층위가 다르다` with no real distinction named | Papers: keep. Analysis levels that are actually listed | Restore the noun and name the levels: `문제는 개인, 조직, 제도에서 동시에 일어난다`. None: `여러 곳에서` |
+| `층위` | `여러 층위`, `다층적`, or `층위가 다르다` with no real distinction named, papers included | Levels that are defined and listed, then analyzed one by one | Restore the noun and name the levels: `문제는 개인, 조직, 제도에서 동시에 일어난다`. None: `여러 곳에서` |
+| `기둥(세 기둥, 핵심 기둥)` | The parts of a policy, strategy, or text are called `N개의 기둥`, `핵심 기둥`, or `~의 기둥으로`. A single use counts | A real pillar. A person as `집안의 기둥` or `팀의 기둥` | Name what it is made of: `세 가지 과제`, `핵심 과제` |
+| `버팀목, 디딤돌` | Twice or more in one text, stacked as `버팀목이자 디딤돌`, or mixed with another structural image. In papers, one use counts | One news idiom such as `서민 경제의 버팀목` | Turn it into a verb for what supports or leads what: `경기를 받쳐 온` |
 | `온도` | Only in reports and papers, when `N의 온도` means tone or attitude | Actual temperature. `온도 차` for a gap in positions (news idiom). Essays | Restore the noun. Say what changed: `보고서의 표현이 조심스러워졌다` |
 | `자리(추상적 장소)` | Only when `~하는 자리다` or `그 자리에서 갈린다` appears twice or more, or counts steps or order | Events, seats, posts, jobs. `그 자리에서` (on the spot). `설 자리를 잃다` | Restore the noun: stage, part, or role: `이 단계에서는 사람이 판단한다` |
 | `틈(A와 B 사이의 틈)` | Only when `A와 B 사이의 틈` or `틈을 메우다` appears twice or more | Real gaps in walls and doors. `빈틈`, `틈새시장`, `틈을 타다` | Say difference, with the number if there is one: `기대와 현실의 차이를 제도로 줄인다` |
@@ -145,4 +147,4 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 
 ## Sources
 
-Condensed from the epoko77-ai/im-not-ai lexicon (`skills/humanize-korean/references/lexicon.json`, v2.4.0 to v2.4.4).
+Condensed from the epoko77-ai/im-not-ai lexicon (`skills/humanize-korean/references/lexicon.json`, v2.4.0 to v2.4.8).

@@ -78,7 +78,7 @@ Formal register, Sino-Korean vocabulary, numbered lists, 개조식 notes, carefu
 | Clefts: `중요한 것은 ~이다`, `핵심은 ~라는 점이다`, `문제는 ~데 있다` | Repeated | `방향이 중요하다`. A concrete `원인은 X입니다` is fine |
 | `~인 것이다`, `~한 것이다` | Repeated | Plain ending. Humans use it twice as often as AI, so act only when it closes paragraph after paragraph |
 | `X는 ~라는 점에 있다`, `주목할 점은`, `~다는 뜻이다` | Repeated | `X는 ~다` |
-| Antithesis: `A가 아니라 B`, `A인가, B인가` | Repeated | Two or more in a chain: keep the best one, and make the rest asymmetric. `중요한 것은 속도가 아니라 방향이며, 양이 아니라 질이다` → `속도보다 방향이 중요하다. 양은 그다음 문제다`. A factual correction (`버그가 아니라 의도된 동작입니다`) is fine |
+| Antithesis: `A가 아니라 B`, `A인가, B인가` | Repeated | Two or more in a chain: keep the best one, and make the rest asymmetric. `중요한 것은 속도가 아니라 방향이며, 양이 아니라 질이다` → `속도보다 방향이 중요하다. 양은 그다음 문제다`. When you split the chain, keep one marker that carried the contrast or cause, such as `그런데` or `그래서`. A factual correction (`버그가 아니라 의도된 동작입니다`) is fine |
 | `단순한 X를 넘어 Y`, `X에서 Y로` | Repeated | `X만이 아니라 Y다`, or state Y |
 | Inverted endings: `~하는 이유다`, `~로 이어진다`, `~에 직결된다`, `결국` as a logic marker | Repeated | Forward order: `그래서 ~다`. Keep `결국` for a narrative outcome |
 | Closing formulas: `~할 때입니다`, `지금이야말로`, a vague upbeat last line | Repeated | End on the last real point |

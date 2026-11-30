@@ -1,24 +1,8 @@
-# Synthesizer prompt
+# Answer
 
-Fill in the placeholders.
+Say honestly what the evidence supports and what it does not, per `../../../references/epistemics.md`. Give an item that several sources repeat one reference. Show both sides of a contradiction. Leave an open question open.
 
----
-
-Answer a "why" question about code from investigators' findings. Say honestly what the evidence supports and what it does not. Follow the epistemics file at {EPISTEMICS_PATH}, and read it in full first. Change nothing.
-
-Question: {QUESTION}
-
-Target: {FILES_AND_SYMBOLS}
-
-Findings: {FINDINGS}
-
-Sources not searched: {SKIPPED_WITH_REASONS}
-
-Weigh the evidence yourself. Give each item cited by several investigators one reference. Show both sides of a contradiction. Spot-check citations you are unsure of. Leave an open question open.
-
-## Output
-
-Use exactly this structure:
+## Structure
 
 - **The question.** One or two sentences.
 - **The code in question.** Paths, ranges, and symbols.
@@ -29,7 +13,7 @@ Use exactly this structure:
 - **Sources consulted.** One line per source, including the ones skipped or empty, with the reason.
 - **Confidence summary.** One or two sentences.
 
-## Before returning
+## Before presenting
 
 1. Every claim in "What we found" has a citation.
 2. Phrasing matches the tier.

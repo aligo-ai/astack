@@ -20,7 +20,7 @@ Name the astack skill, or the short sequence of skills, that fits where the user
 
 The map below orients you. It is not the authority. Before you say what a skill does, or that a step can be skipped, read that skill's SKILL.md at `../<name>/SKILL.md`. For astack-web skills, read the copy your skill list points to.
 
-Skills with `disable-model-invocation: true` (`work`, `full-send`, `how`, `why`, `retro`, `handoff`, `rephrase-last-message`, `setup`, and this one) do not appear in your skill list. They are installed. Never tell the user an astack skill is missing because your list lacks it.
+Skills with `disable-model-invocation: true` (`work`, `full-send`, `how`, `why`, `retro`, `reframe`, `handoff`, `rephrase-last-message`, `setup`, and this one) do not appear in your skill list. They are installed. Never tell the user an astack skill is missing because your list lacks it.
 
 ## The map
 
@@ -32,6 +32,7 @@ Skills with `disable-model-invocation: true` (`work`, `full-send`, `how`, `why`,
 
 ### Before the work is clear
 
+- **The user cannot name what they are building, or lacks the field's words for it**: `reframe`. It teaches the expert terms and rewrites the description, then hands off to `grill` or `work`.
 - **Two readings, a one-way door, or no observable "done"**: `grill`. It interviews the user to shared understanding and writes the spec.
 - **Several independent decisions that will not fit one session**: `wayfinder`. It charts decision tickets in a spec and resolves them one at a time. A well-scoped feature goes to `work` instead.
 - **A question that running code would settle**, such as whether a state model holds or what a screen should look like: `prototype`.

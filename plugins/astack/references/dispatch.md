@@ -12,15 +12,9 @@ Skills name roles, never models. List roles take several entries, one child per 
 | `bug-fix` | `work` bug children, `parallel` units that fix a bug | `implementation` |
 | `perf-issue` | `work` perf children | `implementation` |
 | `judgment and prose` | Design, prose, and `review`'s reviewers | `design` or `review` |
-| `hardest tasks` | A child on the hardest call in a run, such as a premise two fixes failed on | `design` or `implementation` |
-| `how explorer` | `how` angles, and code lookups for `grill` and `wayfinder` | `research` |
-| `how explainer` | `how` explainer | `research` |
-| `why investigators` | `why` investigators | `research` |
-| `why synthesizer` | `why` synthesizer | `research` |
+| `how` | The `how` child, and code lookups for `grill` and `wayfinder` | `research` |
 | `researchers` | `research` subtopics, and `why` public-web lookups | `research` |
 | `research synthesizer` | `research` report | `research` |
-| `retro tooling` | `retro` tooling lens | `research` |
-| `retro judgment` | `retro` judgment and divergent lenses | `research` |
 | `arena runners` (list) | `arena` candidates | `implementation` |
 | `arena cross-judge pool` (list) | `arena` judge, one entry chosen | `review` |
 | `interrogate reviewers` (list) | `interrogate` adversaries | `review` |
@@ -49,7 +43,16 @@ T3 tools can load late, and on Claude Code they sit behind ToolSearch. Try `orch
 
 ## Brief
 
-A child knows only its brief. Give it the goal, the scope, a checkable success criterion, and absolute paths. Start each one with a fresh context. Tell a read-only child to inspect and change nothing. A child never watches a PR, and it starts no subagents unless its brief says to. A child that writes code also gets the rule in **Tests**.
+A child knows only its brief. Give it the goal, the scope, a checkable success criterion, and absolute paths. Start each one with a fresh context. Tell a read-only child to inspect and change nothing. A child never watches a PR. When its work waits on one, it reports the wait to its parent. It starts no subagents unless its brief says to.
+
+These rules hold for every child, even where its brief does not repeat them:
+
+- Never show a person a question. Make any choice you can undo, then report what you chose and why.
+- The bar in the brief is the whole bar. Add no check, gate, sign-off, or review round above it.
+- Stop early only for a check you would have to weaken (see **Tests**), a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
+- Open every PR ready for review, never as a draft.
+
+A child that writes code also gets the rule in **Tests**.
 
 ## Tests
 

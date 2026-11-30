@@ -66,6 +66,8 @@ STATE_DIR = Path.home() / ".local" / "state" / "pr-wait"
 # A state file older than this describes an old session. Start a fresh baseline
 # instead of replaying hours of comments as new events.
 STALE_STATE_SECONDS = 6 * 3600
+# Terminal escapes and control characters in logins, paths, and comment text.
+CONTROL = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|[\x00-\x1f\x7f-\x9f]")
 MAX_FAILED_POLLS = 10
 POLL_SECONDS = 20
 TRANSIENT = re.compile(
@@ -275,6 +277,7 @@ class Watcher:
         tmp.replace(self.path)
 
     def say(self, line: str) -> None:
+        line = CONTROL.sub("", line)
         if line not in self.printed:
             self.printed.add(line)
             print(f"#{self.pr} {line}", flush=True)

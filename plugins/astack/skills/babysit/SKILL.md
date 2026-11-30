@@ -13,9 +13,9 @@ Use one watcher per PR, and never write your own polling loop. Every watcher on 
 
 ### T3: `watch_pull_request`
 
-Try it once. Handle the existing checks and comments first, then call `watch_pull_request` and end your turn. T3 wakes you when a check fails, required checks pass, someone comments or reviews, or the branch conflicts.
+Try it once. Call `watch_pull_request` first, then read the PR's checks, comments, and mergeable state, handle what is there, and end your turn. Read after registering, because the watch may not wake for a state the PR already has. T3 wakes you when a check fails, required checks pass, someone comments or reviews, or the branch conflicts.
 
-- Only the thread that owns the PR watches it. A delegated child never does.
+- Only the thread that owns the PR watches it. A delegated child neither watches nor loops. It reports the wait to the agent that started it.
 - A wake is news, so check the gate yourself.
 - It reports conflicts only, so check for BEHIND yourself before you call the PR ready.
 - Call `unwatch_pull_request` before you stop for any reason short of a merge or close. A watched thread stays out of the user's inbox.
