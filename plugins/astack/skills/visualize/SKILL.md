@@ -47,7 +47,7 @@ For a diff, show three things at a higher altitude than line review: the touched
 
 - Write one file with CSS and JS inline and no build step. Draw diagrams as inline SVG, or load Mermaid from a pinned URL such as `https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs`. Load nothing else.
 - Lead with the question as the title and the answer in one sentence, then the views. Cite code as `path:line` text.
-- Define colors as tokens on `:root`, redefine them under `@media (prefers-color-scheme: dark)`, and give `body` an explicit background.
+- Define colors as tokens on `:root`, redefine them under `@media (prefers-color-scheme: dark)` for dark mode.
 - The page reads at phone width with no horizontal page scroll. Wide tables and diagrams scroll inside their own box.
 - Write the text in the language the `## astack` block sets, Korean by default.
 - Save the file outside the repo, in the scratchpad or `$TMPDIR`, named after its subject, unless the user asks to keep it.
