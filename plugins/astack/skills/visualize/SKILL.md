@@ -35,6 +35,10 @@ Give each point one view, and a page two or three views at most. Keep only the n
 
 For a diff, show three things at a higher altitude than line review: the touched files grouped by responsibility, the flow the change altered, and the few hunks that matter, each with a note on why.
 
+## Words
+
+Every word on the visual follows `../writing/SKILL.md` in the mode for its language: the title, the answer sentence, node and edge labels, table cells, notes, and button text. Before you show it, reread the text against `writing` and rewrite what it flags.
+
 ## Mermaid
 
 - Use `flowchart LR` for pipelines and `flowchart TD` for hierarchies.

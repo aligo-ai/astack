@@ -226,7 +226,7 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 
 ### `astack:visualize`
 
-`astack:visualize`는 구조, 흐름, 비교를 그림으로 보여 주는 스킬입니다. 결과물을 읽을 곳에 맞춰 형식을 고릅니다. PR 본문, 이슈, 저장소의 Markdown 문서에는 GitHub이 바로 그려 주는 Mermaid를 넣고, 대화에서 답할 때는 HTML 페이지 하나를 만들어 보여 줍니다. HTML 페이지는 T3 Code에서는 미리보기로, Artifact 도구가 있는 Claude Code에서는 비공개 Artifact 링크로 열리고, 그 밖의 환경에서는 브라우저로 열 파일 경로를 알려 줍니다. `astack-web`이 설치되어 있으면 페이지의 레이아웃, 타이포그래피, 색, 표는 `web-ui`의 기준을 따릅니다.
+`astack:visualize`는 구조, 흐름, 비교를 그림으로 보여 주는 스킬입니다. 결과물을 읽을 곳에 맞춰 형식을 고릅니다. PR 본문, 이슈, 저장소의 Markdown 문서에는 GitHub이 바로 그려 주는 Mermaid를 넣고, 대화에서 답할 때는 HTML 페이지 하나를 만들어 보여 줍니다. HTML 페이지는 T3 Code에서는 미리보기로, Artifact 도구가 있는 Claude Code에서는 비공개 Artifact 링크로 열리고, 그 밖의 환경에서는 브라우저로 열 파일 경로를 알려 줍니다. `astack-web`이 설치되어 있으면 페이지의 레이아웃, 타이포그래피, 색, 표는 `web-ui`의 기준을 따릅니다. 제목, 라벨, 표, 설명 같은 그림 속 글은 `writing` 기준에 맞춰 다듬습니다.
 
 단독으로 실행해도 되고, 다른 스킬 뒤에 붙여도 됩니다. 붙이면 앞의 스킬이 내용을 정하고 `visualize`는 보여 주는 방식만 바꿉니다. `how`, `arena`, `prototype`도 그림이 글보다 나을 때 이 스킬을 따릅니다.
 
@@ -268,6 +268,7 @@ graph TD
   work --> pr --> writing
   arena --> how
   how & arena & prototype --> visualize
+  visualize --> writing
   why & research --> researcher[researcher agent]
 ```
 
