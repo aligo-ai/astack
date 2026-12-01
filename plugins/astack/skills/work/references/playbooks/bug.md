@@ -38,7 +38,7 @@ Tie each probe to one prediction, and change one variable at a time. Prefer a de
 
 ## 5. Fix at the root
 
-Fix the first place the system went wrong. A guard is a fix only when the state it handles is legitimate. After two failed fixes that share a premise, write the premise down and test it directly.
+Fix the first place the system went wrong. If the fix crosses a function boundary, sketch its shape first, per `../shape.md`. A guard is a fix only when the state it handles is legitimate. After two failed fixes that share a premise, write the premise down and test it directly.
 
 Write the regression test first when a correct seam exists, meaning one that reproduces the real call pattern. If none exists, report that as a finding.
 

@@ -12,8 +12,9 @@ Tie every fix to a measurement. Measure before you read code for a cause.
    5. Do it when nobody is looking.
    6. Do it concurrently.
    7. Do it cheaper.
-4. Change one thing, then measure against the baseline the same way.
-5. Check that the gain matters end to end, as a share of what the user waits for.
+4. Plan the fix from the trace. If it crosses a function boundary, sketch its shape first, per `../shape.md`.
+5. Change one thing, then measure against the baseline the same way.
+6. Check that the gain matters end to end, as a share of what the user waits for.
 
 A result with no named limiter is inconclusive.
 

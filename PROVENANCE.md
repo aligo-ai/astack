@@ -22,7 +22,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 |---|---|
 | `work` | pstack `poteto-mode`의 라우팅, 첫 메시지 재진술, 플레이북. tstack `full-send`의 증명 규칙. |
 | `work` 플레이북 `bug` | Matt `diagnosing-bugs`의 피드백 루프, 최소화, 태그 로그. pstack `bug-fix`(회귀 가설을 이력에서 시작). |
-| `work` 플레이북 `feature` | pstack `feature`의 데이터 형태 우선. Matt `to-tickets`의 수직 슬라이스. |
+| `work` 플레이북 `feature` | pstack `feature`를 그대로: `architect`(`references/shape.md`), throughput checkpoint, 형태가 여러 개면 `arena`로 위임. |
 | `work` 플레이북 `refactor` | pstack `refactoring`. |
 | `work` 플레이북 `investigate` | pstack `investigation`. Matt `research`의 1차 자료 원칙. |
 | `work` 플레이북 `perf` | pstack `perf-issue`, `benchmark-checklist`. |
@@ -33,7 +33,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `references/specs.md` | 사내 스펙 워크플로를 파일 하나로 축소. |
 | `wayfinder` | Matt `wayfinder`의 지도 작성. |
 | `prototype` | Matt `prototype`. 사내 프로토타입 스킬의 일회용 원칙. |
-| `arena` | pstack `arena`, `architect`의 모델별 경쟁과 교차 심사. |
+| `arena` | pstack `arena`, `architect`의 모델별 경쟁과 교차 심사. Matt `design-an-interface`의 design mode(후보별 제약, 깊이 우선 선택). |
 | `review` | Matt `code-review`의 표준 축과 목표 축 분리. 사내 리뷰 절차의 병렬 리뷰어. |
 | `interrogate` | pstack `interrogate`. pstack의 blast radius, thermo 리뷰. |
 | `council` | t3-pstack의 council 예산과 원장. tstack `council`의 도착 순 처리(결과가 오는 대로 검증, 마지막 결과 뒤에 수정, non-blocking 멤버는 기다리지 않음). |

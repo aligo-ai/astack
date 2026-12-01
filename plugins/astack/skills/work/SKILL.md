@@ -48,6 +48,8 @@ Read the one playbook that fits and follow it.
 | Measured slowness | `references/playbooks/perf.md` |
 | Many independent units, or a set of related tickets | `references/playbooks/parallel.md` |
 
+Code that crosses a function boundary gets its shape first, per `references/shape.md`.
+
 Apply `principles` wherever a decision is hard to call, and cite only principles whose leaf you read this session. Logic-heavy code and bug fixes go through `tdd`. New domain terms and hard-to-reverse decisions go through `domain-modeling`. When astack-web is installed, user-facing screens go through `web-ui` and Effect backend code goes through `effect-backend`.
 
 **Delegate.** Start a fresh child per `../../references/dispatch.md` for each slice, bug, or measurement, on the playbook's role: `feature, refactoring`, `bug-fix`, or `perf-issue`. The brief names the playbook's absolute path, the sibling skills it must follow (such as `tdd`), the goal, the scope, and the done check. Run one child at a time unless the playbook is `parallel`. Read each child's diff before the next one starts. Do an edit yourself only when it is smaller than its brief, such as a one-line fix, and say so in the report.
