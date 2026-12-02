@@ -32,6 +32,8 @@ Group findings into mistake classes. A class counts once it has happened twice, 
 
 Then check each against the categories in `references/lenses.md`: navigation, automated checks, coding standards, instruction files, tool economy, no-ops, and information access.
 
+Write each rule at the narrowest class that would have prevented the mistake on a different component, and name the value or token. Then read the rule alone. If an agent could still produce the wrong version, add the value, token, or exception.
+
 ## 4. Choose the highest level that works
 
 1. **Architecture.** One owner per piece of state, one supported way per task. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways an agent would copy.
@@ -49,13 +51,15 @@ Show candidates in order of severity, in this table, then wait:
 | Class | Evidence | Level | Why not higher | Change |
 |---|---|---|---|---|
 
+A taste rule records only the user's taste. Never add one because it is good practice. Confirm an inferred reason before you write it, because the next agent extends a wrong reason to cases it does not fit.
+
 Skill and instruction changes affect every future agent, so the user approves each row. Apply the approved ones, one commit per class when committing was asked for. Prove each new check fails on a real past mistake, with the same command locally and in CI.
 
 Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
 
 ## 6. Keep the rule table
 
-Keep a table in the agent instruction file that pairs each rule with what enforces it. When the user corrects you later, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that is a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake cannot happen.
+Keep a table in the agent instruction file that pairs each rule with what enforces it. When the user corrects you later, fix the mistake and add the rule. If the rule was already there, it failed. Rewrite it stricter or move it up the ladder in step 4 in the same change, rather than adding a duplicate. If the correction contradicts an existing rule, show both and let the user pick. Drop a rule once its mistake cannot happen.
 
 ## Report
 

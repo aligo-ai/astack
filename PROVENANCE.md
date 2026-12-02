@@ -20,7 +20,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 
 | astack | 가져온 아이디어 |
 |---|---|
-| `work` | pstack `poteto-mode`의 라우팅, 첫 메시지 재진술, 플레이북. tstack `full-send`의 증명 규칙. |
+| `work` | pstack `poteto-mode`의 라우팅, 첫 메시지 재진술, 플레이북. tstack `full-send`의 증명 규칙. aiforui.dev "Build something new" 워크플로(2026-11-29 갱신)의 교정 저장 단계를 보고 끝의 `retro` 제안 한 줄로. |
 | `work` 플레이북 `bug` | Matt `diagnosing-bugs`의 피드백 루프, 최소화, 태그 로그. pstack `bug-fix`(회귀 가설을 이력에서 시작). |
 | `work` 플레이북 `feature` | pstack `feature`를 그대로: `architect`(`references/shape.md`), throughput checkpoint, 형태가 여러 개면 `arena`로 위임. |
 | `work` 플레이북 `refactor` | pstack `refactoring`. |
@@ -43,7 +43,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `how` | pstack `how`. t3-pstack 2.8.1의 단일 자식(탐색과 설명을 한 번에). |
 | `why` | pstack `why`, `code-archaeology`, 인식론 규칙. pstack 0.15.42의 기록 우선 원칙(커밋과 PR 논의를 먼저 읽고, 기록이 빈약할 때만 다른 출처로 확장). pstack 0.15.49 `why`의 팬아웃 제거(조사자와 합성자 없이 직접 기록을 읽음). |
 | `research` | Matt `research`의 1차 자료 원칙. Anthropic `deep-research` 스킬의 하위 주제 분할, 노트 형식, 호출 예산(2026-11-04에 읽음). |
-| `retro` | Matt `retro`. pstack `reflect`, `correct`. pstack 0.15.49 `reflect`의 단일 패스. |
+| `retro` | Matt `retro`. pstack `reflect`, `correct`. pstack 0.15.49 `reflect`의 단일 패스. Emil `learn-taste`(2026-12-02에 `cdc447a`에서 읽음)의 교정 신호(직접 고친 파일, 반복된 넛지, 되돌리기, 확인된 선택), 말하지 않은 이유는 inferred로 표시, 다른 컴포넌트에도 통하는 가장 좁은 규칙, 실패한 규칙은 더 엄격하게 고치기. 스킬과 `DESIGN.md`는 가져오지 않음. |
 | `setup` | t3-pstack `setup-pstack`. pstack 0.15.43의 xhigh 상한(`unlimited` 예산 제거). 사내 설정 관례. |
 | `principles` | pstack `principle-*` 스킬을 색인 하나와 잎 문서 19개로 통합. `assert-invariants`는 아래 별도 행. |
 | `principles` 잎 `assert-invariants` | TigerBeetle `TIGER_STYLE.md`의 assertion 규칙(양성 공간과 음성 공간 분리, 쌍 assertion, 쪼개기)과 상한 규칙. "함수당 assertion 2개" 같은 밀도 숫자는 가져오지 않음. |
@@ -58,8 +58,8 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `ask` | Matt `ask-matt`(2026-11-30에 `255351f`에서 읽음)의 흐름 지도, 스킬 설명 전에 해당 SKILL.md 읽기, 사용자 호출 스킬이 스킬 목록에 없어도 설치된 것으로 보기, 단계 경계의 다섯 선택지와 순서. Emil `ask-emil`(2026-11-30에 `cdc447a`에서 읽음)의 스킬 하나만 추천하고 지도 전체를 나열하지 않기. |
 | `visualize` | BuilderIO `visual-plan`, `visual-recap`의 아이디어(변경을 줄 단위보다 높은 수준에서 파일 맵, 바뀐 흐름, 주석 단 핵심 hunk로 보여 주기). 호스팅 Plan 앱과 `@agent-native/core` 의존성은 가져오지 않음. humanlayer `visual-pr`의 바뀐 부분만 보여 주는 원칙. Claude Code Artifact 도구의 페이지 규칙(`:root` 색 토큰과 다크 모드 재정의, 휴대폰 너비에서 가로 스크롤 없음, 버전을 고정한 CDN). |
 | `agents/` 리뷰어 4개, `researcher` | 사내 리뷰 에이전트 구조. pstack `deslop`, `comment-sicko`. Martin Fowler의 코드 스멜 목록. `researcher`는 `research`와 같은 출처. |
-| `web-ui` | 사내 UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. `choreograph`의 역할 배정, 쌍마다 함께, 겹침, 순서 판단, 컨테이너당 진입 하나, 불균일 stagger, 레시피(`references/choreography.md`). Emil #51의 사실 정정(composite 단계는 `transform`과 `opacity`뿐, CSS 애니메이션은 이 두 속성일 때만 compositor에서 실행, `drop-shadow`는 브라우저마다 측정). 300ms 상한의 모달과 토스트 예외는 가져오지 않음. |
-| `web-review` | 사내 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검, `choreograph`의 부모 진입과 자식 stagger 중복 지적. |
+| `web-ui` | 사내 UI/UX 가이드라인. Refactoring UI, Web Interface Guidelines. Emil `emil-design-eng`, `animate`, `animation-performance`, `remove-animations`의 모션 원칙(도구 선택 순서, 속성 비용 단계, Motion 14.2 하드웨어 가속, 제거 시 위험 요소). `mobile-native`의 모바일 웹 수정. `break-ui`의 최악 데이터 카탈로그와 실패 신호(`references/worst-case-data.md`). `apple-design`의 스프링 기본값, 반투명 레이어, 크기별 자간. `pick-ui-library`의 Base UI 전환. `choreograph`의 역할 배정, 쌍마다 함께, 겹침, 순서 판단, 컨테이너당 진입 하나, 불균일 stagger, 레시피(`references/choreography.md`). Emil #51의 사실 정정(composite 단계는 `transform`과 `opacity`뿐, CSS 애니메이션은 이 두 속성일 때만 compositor에서 실행, `drop-shadow`는 브라우저마다 측정). Emil `remove-animations`(2026-12-02에 `cdc447a`에서 읽음)의 남긴 것과 그 이유 보고, 고아가 된 `@keyframes`와 import 정리. 300ms 상한의 모달과 토스트 예외는 가져오지 않음. |
+| `web-review` | 사내 프런트엔드 엔지니어링 리뷰와 UX 리뷰. Emil `review-animations`의 수정 우선순위, `break-ui`의 최악 데이터 점검, `choreograph`의 부모 진입과 자식 stagger 중복 지적. Emil `find-animation-opportunities`(2026-12-02에 `cdc447a`에서 읽음)의 순간 이동 콘텐츠 찾기를 `nit` 등급으로. |
 | `effect-backend` | 사내 백엔드 구현 체크리스트와 엔지니어링 리뷰. `references/testing.md`의 assertion 규칙은 TigerBeetle `TIGER_STYLE.md`, `references/simulation.md`의 같은 seed 두 번 실행 비교는 Resonate. |
 | 마켓플레이스 구조 | t3-pstack. |
 

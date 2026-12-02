@@ -178,6 +178,8 @@ Reduced motion means fewer and gentler animations, not zero. Reduced motion and 
 
 When a surface feels slow or over-animated, put each animation through the frequency table and purpose test above. Reduce means a smaller version of the same motion (slide → opacity 150ms; hover scale → color ≤150ms; stagger capped at 30ms or dropped). Before deleting, also delete what depends on it: hidden start states (`opacity: 0` initial, fill-mode `forwards`), `transitionend`/`onExitComplete` waits and duration-sized timeouts, focus moved in animation callbacks, and tests that wait on animation classes. A removed `layout` animation can expose a layout jump; keep it and report the jump.
 
+Report each animation you kept with its location and the purpose that saved it, so the user can check the verdict. List separately the ones you kept that are badly built, such as an `ease-in` entrance, for a fix pass. After the removals, delete what they orphaned: unreferenced `@keyframes` and animation utilities, and motion-library imports in files that no longer animate. If nothing imports the motion library anymore, propose removing the dependency.
+
 ## Debugging
 
 Slow animations 2–5× or step frame-by-frame in the DevTools Animations panel to check crossfades, transform-origin, and property sync. Confirm jank with a Performance recording, not by feel; CPU throttling doesn't model a weak GPU. Test gestures and touch on real devices, and say which findings need one. Review with fresh eyes the next day.

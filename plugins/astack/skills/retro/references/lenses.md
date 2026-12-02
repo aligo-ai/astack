@@ -14,11 +14,15 @@ Route findings to skills and tools the session used, or to a skill that should h
 - **Evidence.** The moment in the transcript, as a short quote.
 - **Routing.** The repo file, skill section, or check that should change.
 
+Give the user's reason in their words. Mark a reason the user did not give as inferred.
+
 Skip typos, retries, and anything that will not hold after paths and versions change. Number the findings.
 
 ## Judgment
 
 Name the durable principle behind a specific incident. Scan for mistakes and corrections, user preferences, codebase knowledge, decisions and their reasons, friction in skills or delegation, and repeated manual steps.
+
+Count these as corrections, not only an explicit "no": an edit the user made to a file the agent wrote, a repeated nudge (record where the user landed, not the steps), a revert or a rejected variant, and a non-obvious choice the user confirmed.
 
 ## Tooling
 
