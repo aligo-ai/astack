@@ -15,7 +15,7 @@ A sibling skill named here lives at `../<name>/SKILL.md`. Read it and follow it.
 
 ## 1. Frame
 
-- Read the input. Fetch an issue ref with `gh` or the Atlassian MCP. Read a spec as your brief.
+- Read the input. Fetch an issue ref with `gh` or the Atlassian MCP; if it links to its originating spec, read that spec too and pass its test seams and done criteria to children (skip other links). Read a spec as your brief.
 - Read the `## astack` block in `AGENTS.md` or `CLAUDE.md` if there is one. Its settings win over the defaults here.
 - Read `CONTEXT.md`, each `docs/contexts/*/CONTEXT.md` whose `governs` globs match the area, and the ADRs, rules, and solutions for that area, where they exist.
 - State the goal, the problem it solves, and the smallest change you expect to meet it. Keep going without waiting for a reply.

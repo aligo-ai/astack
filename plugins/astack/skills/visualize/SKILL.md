@@ -31,7 +31,7 @@ GitHub renders Mermaid, so the reader sees the diagram without opening anything.
 | Where code lives, or what a change touched | File tree with a one-line note per entry |
 | Options against several attributes | Table |
 
-Give each point one view, and a page two or three views at most. Keep only the nodes the reader needs, and label each edge with what moves along it.
+Give each point one view, and a page two or three views at most. Keep only the nodes the reader needs, and label each edge with what moves along it. When a diagram sits beside a prototype or code view of the same flow, reuse the same IDs and labels across surfaces and update them together.
 
 For a diff, show three things at a higher altitude than line review: the touched files grouped by responsibility, the flow the change altered, and the few hunks that matter, each with a note on why.
 

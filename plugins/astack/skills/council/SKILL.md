@@ -53,7 +53,7 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 Check each finding and its severity yourself.
 
-- **Agree:** make the smallest fix. Prefer deleting or narrowing over a new lock, cache, helper, or option. Add one focused test that fails without the fix, if the intent needs it.
+- **Agree:** make the smallest fix. Prefer deleting or narrowing over a new lock, cache, helper, or option. Prove each fix and decide whether to keep a permanent test per `../../references/testing.md`; decline bare "add a test" nits that do not clear that bar.
 - **Disagree:** say why, with `file:line`, a test, or output.
 - **Out of scope, or a nit:** decline in one line and list it as a follow-up.
 

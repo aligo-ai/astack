@@ -38,7 +38,7 @@ A sheet holds one `role: entry` line per role, and a list role separates entries
 
 T3 tools can load late, and on Claude Code they sit behind ToolSearch. Try `orchestrator_capabilities` once before you call T3 absent.
 
-- **T3.** Call `delegate_task` with `mode: "async"`, the T3 `role` from the table, a `target` split from the sheet entry into `providerInstanceId`, `model`, and `options`, and a stable `clientRequestId`. A child that writes gets `isolation: "worktree"`, which starts from the parent commit, so copy in any uncommitted changes it needs. Its completion wakes this thread, so end your turn instead of polling. Stop a child with `task_cancel`. A new review round is a new `delegate_task`, never a message to an old child.
+- **T3.** Call `delegate_task` with `mode: "async"`, the T3 `role` from the table, a `target` split from the sheet entry into `providerInstanceId`, `model`, and `options`, and a stable `clientRequestId`. A child that writes gets `isolation: "worktree"`, which starts from the parent commit, so copy in any uncommitted changes it needs. Its completion wakes this thread, so end your turn instead of polling. Before ending a turn, start a `delegate_task` for every unblocked unit already within your scope, or state what wakes this thread next (`watch_pull_request`, a schedule, or the user). Leaving an unblocked unit with nothing running is a stop, so report it as a stop instead of a finished round. Stop a child with `task_cancel`. A new review round is a new `delegate_task`, never a message to an old child.
 - **Elsewhere.** Use the harness's own subagent tool.
 
 ## Brief

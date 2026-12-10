@@ -10,7 +10,7 @@ Use a new throwaway route only when no host page exists. Follow the project's ro
 
 ## Steps
 
-1. **State the question and the count** in one line at the top of the file. Default to 3 variants, and use at most 5. More than that stops being radically different.
+1. **State the question and the count** in one line at the top of the file, or as a short visible intro on the page or switcher bar so reviewers see what they are comparing. Default to 3 variants, and use at most 5. More than that stops being radically different.
 2. **Draft each variant** against the page's purpose, its real data, and the project's component library, as `VariantA`, `VariantB`, `VariantC`. Variants disagree on structure: layout, information hierarchy, and primary affordance. If two come out alike, redo one and rule out the shape they share. Share small parts, never the layout.
 3. **Switch on the param.**
 

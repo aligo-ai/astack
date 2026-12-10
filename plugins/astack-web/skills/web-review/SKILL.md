@@ -37,6 +37,11 @@ User-facing screen changes need a real look. Run the app, walk the changed flow,
 
 For lists, cards, rows, and forms that render user data, also run the worst-case pass in `../web-ui/references/worst-case-data.md`: swap in the worst-case fixture at the data boundary, then capture it at the real container width, 320px, and 200% zoom. Touch, gesture, safe-area, and keyboard behavior don't reproduce in emulation; mark them unverified unless checked on a device.
 
+Apply these checks only to flows the diff changed, and when you fix a defect, compare before and after with the same input:
+
+- **Mid-flight interruption.** For changed transitions or overlays, send the reverse input (close, toggle, Escape) around 30% and 70% through the motion. Check whether intermediate frames jump and whether the final state and focus land cleanly.
+- **Layout shift under slow load.** For changed loading, image, or async data UI, disable cache and throttle the network at mobile and desktop widths. Record what moves on first load and right after a click.
+
 ## 4. Visual critique
 
 Read the screenshots against the polish pass in `../web-ui/references/visual-design.md`. Squint-test the hierarchy, and check spacing rhythm, alignment, state coverage, and drift from neighboring screens. A flow that works with visible drift is a finding. Do not invent defects, since a clean first pass is a valid result.

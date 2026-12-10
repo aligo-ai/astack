@@ -29,7 +29,7 @@ Word each question so "yes" accepts your recommendation. Each answer moves the f
 
 ## Facts and decisions
 
-Facts are your job. Start subagents per `../../references/dispatch.md`. A fact from this repo's code or tools goes to a `how` child. A fact from outside the repo, such as a library's behavior or a vendor's limits, goes through `../research/SKILL.md`, which answers a single fact inline. Only the questions downstream of that fact wait for it, so ask the rest of the frontier now.
+Facts are your job. Start subagents per `../../references/dispatch.md`. A fact from this repo's code or tools goes to a `how` child. A fact from outside the repo, such as a library's behavior or a vendor's limits, goes through `../research/SKILL.md`, which answers a single fact inline. Wait for facts that could change a round's questions before asking, so the user gets one settled frontier per round.
 
 Decisions belong to the user. Put each one to them and wait. Answering your own question ends the point of this skill.
 
@@ -39,7 +39,7 @@ Use the terms in `CONTEXT.md` when it exists, and call out any conflict between 
 
 ## Finish
 
-The session is over when the frontier is empty and the user confirms the summary. Then take the row for whoever sent you here.
+The session is over when the frontier is empty, every fact needed to settle the spec is looked up, nothing is left silently assumed, and the user confirms the summary. If a required fact lookup is blocked, name the decision it leaves open. Then take the row for whoever sent you here.
 
 | Sent by | Do this |
 |---|---|

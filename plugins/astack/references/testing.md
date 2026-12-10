@@ -20,6 +20,12 @@ Break the code in a scratch copy, or with an edit you revert by hand. Then confi
 
 Put this in the Proof part of the final report of `work` and `full-send`. Review raises missing evidence as a `should`. The code is not shown wrong, only unproven, so the finding needs no run.
 
+## Ephemeral proof vs permanent tests
+
+Proof of a fix does not automatically earn a permanent CI test. A throwaway reproduction or temporary test that fails before the fix and passes after is valid proof. Record the reproduction command and its before and after output in the PR body or report, then remove the throwaway script before committing unless it clears the repo's testing bar. When the repo states no bar, keep a permanent test only when it guards a realistic user-facing regression that types, lint, and existing checks miss.
+
+This separation applies only to new reproductions created for the change. Do not use it to drop existing tests (see **Deleting tests**) or skip oracle evidence on tests you keep.
+
 ## Replay info
 
 When a randomized test fails, record what reruns the same case, and the commit:

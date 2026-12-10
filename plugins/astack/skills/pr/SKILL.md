@@ -51,7 +51,7 @@ Lead with the problem. An inventory of changes belongs to the diff.
 > Good: My "new worktree" default was ignored when starting threads on existing worktrees. Now your preferences always apply.
 
 - **Summary.** Pick one view from `references/summary-views.md`. Drop the section when the opening already makes the point.
-- **Evidence.** Show what you observed. Screenshots win for visual changes, execution output for everything else. Name any gap.
+- **Evidence.** Show what you observed: reproduction command and before and after output, or screenshots for visual changes. Ephemeral reproductions count as proof per `../../references/testing.md`; when no permanent test cleared the repo's bar, write `Tests kept: none` and keep the proof. Name any gap.
 - **Merge Danger.** A two-way door rolls back cheaply. Destructive or hard-to-reverse changes are one-way doors.
 - **Footer.** Use the model name the harness reports, and add models of subagents that wrote code. If it is unknown, name only the harness.
 

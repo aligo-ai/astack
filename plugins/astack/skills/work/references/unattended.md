@@ -5,10 +5,10 @@
 ## Changes to the steps
 
 - **Step 2.** Skip `grill` and `wayfinder`. Decide with sensible defaults and record each decision for the report.
-- **Step 4.** Also run the checks CI runs. For a bug, watch the same reproduction fail, then pass after the fix. If you cannot prove a change, ask, as in Asking.
+- **Step 4.** Also run the checks CI runs. For a bug, watch the same reproduction fail, then pass after the fix; keep a new permanent test only if it clears the bar in `../../../references/testing.md`. If you cannot prove a change, ask, as in Asking.
 - **Step 5.** After the row's review, run `../../council/SKILL.md` unless the change is trivial. Fix real findings within council's budget instead of step 5's round cap. When Routing says stop for user scope, ask, as in Asking.
-- **Step 6.** In the PR body, add one line saying how you proved the change, plus the council table. Do not stop at the ready PR: run `babysit`, fixing real findings and CI failures with proof for each fix before you push, then merge when the gate below passes.
-- **Report.** Add the PR link and the merge commit, and give the proof with its oracle evidence.
+- **Step 6.** In the PR body, include the reproduction command and before and after proof (`Tests kept: none` is fine when no permanent test cleared the bar), plus the council table. Do not stop at the ready PR: run `babysit`, fixing real findings and CI failures with proof for each fix before you push, then merge when the gate below passes.
+- **Report.** Add the PR link and the merge commit, and give the proof (reproduction command and before and after results, plus oracle evidence for any permanent test kept).
 
 Stay active until the merge. If you end your turn while checks or bots are pending with no watcher running, the work stops, because nobody will prompt you. If you stop before the merge, call `unwatch_pull_request` first.
 
