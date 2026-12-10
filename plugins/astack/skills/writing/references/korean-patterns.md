@@ -95,7 +95,8 @@ Formal register, Sino-Korean vocabulary, numbered lists, 개조식 notes, carefu
 | Comma right after `-고`, `-며`, `-지만`, `-면서`, `-아서`, `-어서` | Always | Remove it. If the subject changes or the clause runs about 60 characters without a pause, split into two sentences: `AI는 빠르게 발전하지만, 기업의 대응은 더디다` → `AI는 빠르게 발전한다. 기업의 대응은 더디다`. Do not mass-delete commas in another person's text |
 | Comma joining two full sentences before `따라서`, `하지만` | Always | Use a period |
 | Colon after a Korean lead-in: `다음과 같습니다:` | Always | End with a period. `다음과 같습니다.` before a list or code block is fine. Keep `원인: ...` labels in lists |
-| `또한`, `따라서`, `즉`, `나아가`, `게다가` opening sentences | Repeated | At three or more in a paragraph, remove about half and move the relation into an ending |
+| `또한`, `따라서`, `나아가`, `게다가` opening sentences | Repeated | At three or more in a paragraph, remove about half and move the relation into an ending. Do not cut restatement `즉` to hit the quota |
+| `즉` | See fix | Keep `즉` when it restates the previous clause, regardless of count (at three or more in a paragraph, review each one). When it links cause to result, use `그래서`; otherwise drop it or join the sentences |
 | `이는`, `이 점에서` opening sentences | Repeated | At three or more in a paragraph, fold into the previous sentence |
 | Every sentence the same length | Repeated | Mix short sentences with one longer joined sentence. Add no content |
 | Same final ending four sentences in a row | Repeated | Vary the endings within the same register |
@@ -133,7 +134,7 @@ Formal register, Sino-Korean vocabulary, numbered lists, 개조식 notes, carefu
 
 - **Terms.** One Korean term per concept: `사용자` or `유저`, `설정` or `세팅`, `데이터베이스` or `DB`. Write compound loanwords closed (`웹사이트`).
 - **Lists.** One marker per level: `1.` for steps, `-` for unordered items. Every item ends the same way, all full sentences or all noun phrases.
-- **Headings.** Noun phrases, not sentences: `설치 방법`, not `설치 방법을 설명합니다`.
+- **Headings.** Noun phrases, not declarative sentences: `설치 방법`, not `설치 방법을 설명합니다`. When shortening a claim-bearing heading in someone else's draft, move the claim to the first sentence below so nothing is dropped. Question headings in FAQs are fine.
 - **Numbers.** Arabic digits for counts, measures, and amounts, with the counter attached: `3개`, `5명`, `50%`. Korean numerals for rough counts: `한두 번`, `두세 개`. Use one style per text.
 - **Quotes.** Backticks for code, commands, and identifiers. `"..."` for quoted speech and terms, `'...'` only nested.
 - **First person.** Pick `저희` or `우리` for a given reader and keep it. In docs, name the user or developer instead.

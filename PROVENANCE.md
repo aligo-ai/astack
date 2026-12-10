@@ -10,7 +10,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack) (2026-11-30, 2.8.1) | `9a9b664` |
 | 사내 저장소의 `.agents/skills` (2026-11-16, `dev`) | `1e6b3da5` |
 | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) (2026-11-30) | `ce8683f` |
-| [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) (2026-11-30, v2.4.8) | `e9793d7` |
+| [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) (2026-12-10, v2.5.4) | `06e8c3d` |
 | [NomaDamas/k-skill](https://github.com/NomaDamas/k-skill) (2026-11-30) | `c41a117` |
 | [DaleSeo/korean-skills](https://github.com/DaleSeo/korean-skills) (2026-11-30) | `ae12ba2` |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) (2026-11-30) | `3fea8f7` |
@@ -51,7 +51,7 @@ astack은 하나의 문체로 새로 쓴 스킬 모음입니다. 아래 자료�
 | `references/testing.md` | pstack `create-formal-verification-skill`의 "show each property failing on a broken variant"(오라클 증거)와 "findings stay findings"(약화 금지). Meta ACH(arXiv 2501.12862)의 "kills a mutant" 기준(Stryker 생존 변이 처리). fast-check 문서의 `{ seed, path }` 재현. Resonate의 같은 seed 두 번 실행해 로그 비교(시뮬레이션). |
 | `domain-modeling` | Matt `domain-modeling`(정의 안의 다른 용어 굵게 쓰기 포함). 사내 solution-notes 규칙. |
 | `writing` | pstack `unslop`. tstack `leaving-pr-comments`. |
-| `writing` 한국어 모드 | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어, 목록, 숫자의 일관성, `grammar-checker`의 잦은 맞춤법 오류. im-not-ai v2.4.8 C-8의 대구 해체 때 대조나 인과 표지 하나 남기기. im-not-ai v2.4.8의 어휘 사전 115개 중 112개와 사용 규칙(문맥 판단, 일괄 치환 금지, 직접 인용 제외, 윤문이 사전 낱말을 새로 들이지 않기)(`references/korean-lexicon.md`). |
+| `writing` 한국어 모드 | fluent-korean의 문장 완결 규칙과 예시. im-not-ai의 A~J 분류, 심각도, 과교정 방지 규칙(서법 보존, 밀도 기준 판정). k-skill `korean-humanizer`의 압축 분류표와 자가 점검. im-not-ai 재작성 플레이북의 역주입 금지와 비대칭 해소. DaleSeo `humanizer`의 쉼표 신호(KatFishNet), `style-guide`의 용어, 목록, 숫자의 일관성, `grammar-checker`의 잦은 맞춤법 오류. im-not-ai v2.4.8 C-8의 대구 해체 때 대조나 인과 표지 하나 남기기. im-not-ai v2.5.4의 H-4 재진술 `즉` 보존과 인과 `그래서` 전환, D-14(X-04) 근거 없는 평가문 원문 유지, C-13 단언형 헤딩 축약 시 주장 이동. im-not-ai v2.5.4 어휘 사전(1.5) 197개 중 126개(기존 L-53, L-78, X-04 정정과 기술 문서 직역 및 웹 어휘 14개 추가)와 사용 규칙(문맥 판단, 일괄 치환 금지, 직접 인용 제외, 윤문이 사전 낱말을 새로 들이지 않기)(`references/korean-lexicon.md`). |
 | `rephrase-last-message` | pstack `bro`(2026-11-04에 `ecec42a`에서 읽음). Matt `wait-what`의 맥락 보충, Simplified Technical English, 용어집 사용. |
 | `reframe` | pstack `reframe`(0.15.47). |
 | `handoff` | Matt `handoff`(임시 디렉터리 저장, 산출물은 경로로만 참조, 추천 스킬, 민감 정보 가림, 인자는 다음 세션의 초점). Anthropic "Prompting best practices"의 새 컨텍스트 창 시작 지시(`git log`와 진행 파일 읽기, 기본 테스트 먼저 실행), 지시에 이유 붙이기, 과한 강조 줄이기, 맥락 없는 동료 테스트(2026-11-10에 읽음). OpenAI 최신 모델 가이드의 우선순위 명시, 명시적 요구와 해석 분리, 핵심 먼저 쓰기(2026-11-10에 읽음). |

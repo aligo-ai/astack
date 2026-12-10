@@ -32,7 +32,7 @@ The rules in `../SKILL.md` still apply. This file adds what is specific to Korea
    - ✗ 코드로 박는 자리, 요청을 받습니다
    - ✓ 코드에 명시하는 작업, 요청을 확인했습니다
 6. **Hold one register.** Write new text in 합니다체 unless the repo sets another or the user explicitly asks. Do not mirror the user's tone, slang, or 반말. When editing someone else's text, keep its register and genre.
-7. **Keep relations when you cut connectives.** When you remove a sentence-initial `따라서` or `즉`, move the relation into an ending such as `~므로` or `~기 때문에`. Do not just delete it.
+7. **Keep relations when you cut connectives.** When you remove a sentence-initial causal connective such as `따라서`, move the relation into an ending such as `~므로` or `~기 때문에`. Do not just delete it. Keep `즉` when it restates the previous clause.
 
 ## Remove the tells
 

@@ -34,6 +34,7 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `들여다보다` | Only in reports and papers, when it means investigating or analyzing, twice or more. General prose: keep | Looking through a window, hole, or microscope | Replace with the real act: `오늘은 이 곡을 같이 살펴보려고 한다` |
 | `받치다` | Only in reports and papers, when it pairs with an abstract object (growth, logic, trust) twice or more. General prose: keep | Holding up an umbrella or tray. `뒷받침하다` is not an entry | Rebuild as cause and effect: `내수가 탄탄해서 성장이 이어지고 있다` |
 | `어우러지다` | Only when `A와 B가 어우러진` repeats as an intro blurb, or in a paper | Describing food, scenery, or a performance. One use in general prose | Say what is actually together: `한옥과 현대 건물이 한 골목에 함께 있다` |
+| `~로 읽힌다, 읽히다` | It means "is seen as" or "is interpreted as" | Literally reading text, cards, or sensors. One interpretive use in criticism | Replace with `~로 보인다` or `~로 받아들인다`: `시장은 이번 금리 동결을 긍정적인 신호로 받아들인다` |
 
 ## Nouns used as images
 
@@ -45,7 +46,7 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `겹` | An abstract thing (problem, meaning, role, distrust) is counted in 겹 or `한 겹 더` | Layers of clothing, paper, walls. `겹치다`, `겹겹이`. A literary image carried through | Restore the noun from the neighboring sentences, or give only the count. If the verb is a metaphor too, rebuild: `세 가지가 한꺼번에 온다` |
 | `결(결을 더하다, N의 결)` | `결을 더하다, 살리다` or `N의 결` where you cannot say what it refers to | Wood grain, hair. One `결이 다르다`. Essays, criticism. The idioms `결이 다르다, 같다, 맞다, 비슷하다` stay | Rebuild or cut. Say what changed: `이 사례 덕분에 무엇이 문제인지 분명해진다`. With no basis, cut the phrase |
 | `모서리` | It means a weak part of a system, discussion, or technique, or an exception | Real corners of furniture, paper, screens. `엣지 케이스` in technical text | Restore the noun: `이 제도의 미흡한 조항을 고친다`. No referent: `미흡한 부분` |
-| `렌즈` | It means a point of view: `~라는 렌즈로 보면`, `렌즈를 통해`, `렌즈를 제공하다`. A single use counts | Camera, glasses, optics. A fixed name of a project or theory | Replace: `불평등의 관점에서 보면 이 정책은 다르게 읽힌다`. If only a frame phrase, cut it |
+| `렌즈` | It means a point of view: `~라는 렌즈로 보면`, `렌즈를 통해`, `렌즈를 제공하다`. A single use counts | Camera, glasses, optics. A fixed name of a project or theory | Replace: `불평등의 관점에서 보면 이 정책이 다르게 보인다`. If only a frame phrase, cut it |
 | `공간(여지, 분야)` | `해석의 공간` or `~할 공간을 남기다` meaning room to maneuver, or `X 공간에서` meaning an industry | Physical space. `정책 공간` in economics. `공론의 공간` | Replace: `이 조항은 해석의 여지를 남겨 둔다`, `X 분야에서` |
 | `태피스트리` | Any use | A real tapestry in craft or art history | Rebuild: `서울에는 전통과 현대가 뒤섞여 있다` |
 | `닻` | It means a standard: `논의의 닻`, `닻이 된다` | A ship's anchor. `닻을 올리다` as a launch headline | Replace: `이 원칙이 논의의 기준이 된다` |
@@ -55,6 +56,8 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `물음` | Chosen over 질문: `물음을 남긴다, 던진다`, more so with an inanimate subject | Philosophy and humanities essays. `물음표`. General prose: keep | Replace: `이 사건은 우리에게 무거운 질문을 던진다` |
 | `층위` | `여러 층위`, `다층적`, or `층위가 다르다` with no real distinction named, papers included | Levels that are defined and listed, then analyzed one by one | Restore the noun and name the levels: `문제는 개인, 조직, 제도에서 동시에 일어난다`. None: `여러 곳에서` |
 | `기둥(세 기둥, 핵심 기둥)` | The parts of a policy, strategy, or text are called `N개의 기둥`, `핵심 기둥`, or `~의 기둥으로`. A single use counts | A real pillar. A person as `집안의 기둥` or `팀의 기둥` | Name what it is made of: `세 가지 과제`, `핵심 과제` |
+| `바퀴` | Not a literal wheel: `두 바퀴`, `성장의 바퀴`, `바퀴를 굴리다`. A single use counts | Real wheels on a vehicle or machine. Fixed idioms like `쳇바퀴`, `역사의 수레바퀴` | State how the parts work together plainly: `혁신은 기술과 제도가 함께 갖춰질 때 일어난다`. Do not swap it for `두 축`, `기둥`, `떠받치다`, `맞물리다`, or `엔진` |
+| `경로(생각의 경로)` | It stands for a reasoning or decision process | Literal paths: file paths, network routes, traffic, delivery, infection | Use `과정` or the verb: `이 질문에 답하려면 먼저 어떻게 판단했는지 따라가 봐야 한다` |
 | `버팀목, 디딤돌` | Twice or more in one text, stacked as `버팀목이자 디딤돌`, or mixed with another structural image. In papers, one use counts | One news idiom such as `서민 경제의 버팀목` | Turn it into a verb for what supports or leads what: `경기를 받쳐 온` |
 | `온도` | Only in reports and papers, when `N의 온도` means tone or attitude | Actual temperature. `온도 차` for a gap in positions (news idiom). Essays | Restore the noun. Say what changed: `보고서의 표현이 조심스러워졌다` |
 | `자리(추상적 장소)` | Only when `~하는 자리다` or `그 자리에서 갈린다` appears twice or more, or counts steps or order | Events, seats, posts, jobs. `그 자리에서` (on the spot). `설 자리를 잃다` | Restore the noun: stage, part, or role: `이 단계에서는 사람이 판단한다` |
@@ -118,14 +121,15 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `풍성한 분석 결과` | 풍성한 modifies analysis, results, discussion, insight, or data | Harvest, food, hair, or an event of real abundance | Replace or cut. Say what grew: `추가 설문으로 분석할 자료가 늘었다` |
 | `밀도 높은 연결` | `밀도 높은` or `밀도 있는` modifies connection, conversation, relationship, or time | Population or organizational density. `밀도 높은 문장` in literary criticism | Say how often or how deep: `정기 모임으로 주민들이 자주 만나 가까워진다` |
 | `단단한 해답` | 단단한 modifies answer, ground, logic, or understanding | Physical hardness. `단단한 각오, 체력` | Replace: `이 안내문은 어떤 서류를 내야 하는지 분명히 알려 준다` |
-| `서늘하다, 묵직하다(평가 술어)` | 서늘하다, 묵직하다, or 섬뜩하다 is the predicate of an abstract subject: a diagnosis, warning, figure, or analysis | Real weather or touch. Description in fiction and essays | Say why it feels so: `1부의 진단은 정확해서 읽기 불편하다`. If the source gives no ground, cut the evaluation |
+| `서늘하다, 묵직하다(평가 술어)` | 서늘하다, 묵직하다, or 섬뜩하다 is the predicate of an abstract subject: a diagnosis, warning, figure, or analysis | Real weather or touch. Description in fiction and essays | Explain why using a ground already in the source. If the source gives no ground, keep the original sentence (do not cut the evaluation or swap in an idiom) |
 | `매끄럽게, 매끄러운` | It describes an abstract process: integration, connection, transition, collaboration | Surface or skin texture. `글이 매끄럽다` as a judgment of writing | Replace or cut: `새 기능은 기존 시스템에 문제없이 연동된다` |
+| `선명하게, 선명한` | It means a difference or point is clear | Visual clarity: color, resolution, or marks | Replace with `분명하게` or `확실히 드러난다`: `이 자료는 두 정책의 차이를 분명하게 보여 준다` |
 | `실행 가능한 통찰` | Only when what can be done never follows, or it appears twice or more | The next sentence lists concrete actions | Rebuild: `이 보고서에는 소상공인이 바로 쓸 수 있는 방법이 있다` |
 | `사려 깊은 고려` | Only when `사려 깊은` modifies consideration, approach, or design and repeats | Describing a person's character (`사려 깊은 사람`) | Say what to examine: `제도를 개편할 때 취약계층이 받을 영향을 따져 본다` |
 | `심오한 영향` | Only when `심오한` modifies influence, change, or result, twice or more | `심오한 철학, 사상, 뜻` | Replace: `이 기술은 노동시장에 큰 영향을 미친다` |
 | `천천히, 가만히(성찰 부사)` | Only in reports and editorials, when it sits on a sentence of obligation, or twice or more. General prose: keep | Real speed or movement. Essays, memoirs | Cut: `우리는 이 변화를 따져 본다` |
-| `궁극적으로` | Only as pure emphasis, or twice or more. One use that marks the final upshot of the sentences before it stays | Papers. Philosophy and logic on ultimate cause or purpose | Cut. If the upshot needs a marker, use a connective ending such as `~므로`. |
-| `흥미롭게도, 중요하게도` | Only twice or more, or when it is `중요하게도` | `놀랍게도, 안타깝게도`. Spoken-style text | Cut the evaluation and keep the fact: `결과는 정반대였다` |
+| `궁극적으로` | Only as pure emphasis, or twice or more. One use that marks the final upshot of the sentences before it stays | Papers. Philosophy and logic on ultimate cause or purpose | Cut pure emphasis (`이 문제는 신뢰의 문제다`). If a result marker is needed, keep one `궁극적으로` or move it into a connective ending such as `~므로`; do not swap it for `결국` |
+| `흥미롭게도, 중요하게도` | Only twice or more, or when it is `중요하게도` | `안타깝게도`, or `놀랍게도` when the result genuinely reverses expectations with evidence. Spoken-style text | Cut the evaluation and keep the fact: `결과는 정반대였다` |
 | `문두 「동시에」` | Only when sentences open with `동시에` twice or more | Real simultaneity (`두 사건이 동시에 일어났다`). `동시에` mid-sentence | Join to the previous sentence with a connective ending: `효율은 높아졌지만 위험도 커졌다` |
 | `또렷하게` | Only in reports and papers, when `또렷하게 보여 준다` repeats. General prose: keep | Sight, sound, or memory that really is vivid | Replace: `이 사건은 제도의 한계를 분명하게 보여 준다` |
 | `두루` | Only in papers, or when `두루 ~하다` repeats. General prose: keep | `두루두루`, 두루마리, 두루미 | Name the range: `위원회는 비용과 일정을 모두 검토해 후보지를 정했다` |
@@ -139,12 +143,27 @@ Word-level tells that survive after `korean-patterns.md` has fixed the sentences
 | `~을 가르는 것은` | `X를 가르는 것은 Y다`, or `여기서 갈린다`, sets up the point | News facts: `승부를 갈랐다`, `희비가 갈렸다`. `헷갈리다`, `엇갈리다` | Make the difference the subject: `두 회사의 차이는 기술보다 속도에서 난다` |
 | `~하는 세계에서` | It opens a hypothetical or condition | 전 세계, 제3세계. A world inside a work of fiction | Use a conditional clause: `누구나 글을 생성할 수 있게 되면 검증이 귀해진다` |
 | `(사례가) 중요성을 강조한다` | Only when a case or result is the subject and it repeats, or it closes a paragraph as a summary | A person or institution as subject in reported speech (`장관은 ~을 강조했다`) | Rebuild: `이 사례를 보면 사전 검증이 왜 필요한지 알 수 있다`. If it repeats the previous sentence, cut |
-| `이는 ~을 의미한다` | Only when it restates the previous sentence, twice or more | Papers. Definitions of terms (`X는 Y를 의미한다`) | Attach to the previous sentence: `규제는 이제 필수라는 뜻이다`. If it repeats, cut |
+| `이는 ~을 의미한다` | Only when it restates the previous sentence, twice or more | Papers. Definitions of terms (`X는 Y를 의미한다`) | Fold the point into the previous sentence or state it directly (`규제를 더는 피할 수 없다`); do not rewrite into `~다는 뜻이다`. If it repeats, cut |
 | `~로 기능한다, 작동한다` | Only in reports and general prose, when it appears twice or more or `~이다` would do | Papers. Real operation of a machine, software, or organ | Use the copula: `이 제도는 사실상 진입 장벽이다` |
 | `깊이 파고들다, 탐구하다` | Only in an opening announcement, or twice or more | A research aim in a paper. An investigative report intro | Cut the announcement and start the content: `이 글에서는 그 원인을 따져 본다` |
 | `걸려 있는 것은` | Only when `걸려 있는 것은 X다` closes the text or repeats | Something really hanging. `미래가 걸려 있다` as a predicate | Rebuild: `이 일로 신뢰를 잃을 수 있다` |
 | `대목` | Only in papers, or when `흥미로운, 중요한 대목은 ~다` repeats. General prose: keep | Pointing at a real part of a text or speech. `명절 대목` | Cut the frame and keep the fact: `기록이 서로 다르다` |
 
+## Technical English calques
+
+| Headword | Change when | Keep when | Fix |
+|---|---|---|---|
+| `다음 걸음` | Calque of "next step" meaning the next stage or action | Literal footsteps | Name the next action directly: `이어서 공식 문서를 읽어 보면 된다` |
+| `범위를 잠그다` | Calque of "lock in" for scope, schedule, or a decision | Literally locking a file, account, or screen | Use `확정하다` or `정하다`: `이번 주에 범위를 확정한다` |
+| `(문제, 버그를) 닫다` | Calque of "close" meaning a bug or vulnerability was fixed | Closing an issue or ticket in an issue tracker | Use `고쳤다` or `막았다`: `이번 패치로 남아 있던 취약점 세 개를 고쳤다` |
+| `(속도가) 따라오다` | Calque of "X follows" meaning a result arrives automatically | Lagging behind (`속도가 따라오지 못한다`) | State the result directly: `구조를 바꾸면 속도도 빨라진다` |
+| `보내 놓고 잊는` | Calque of "fire-and-forget" | Literally sending an item and forgetting about it | Say what is not waited on: `저장 완료를 기다리지 않게 바꿨더니` |
+| `(티어가) 산 것` | Calque of "what X bought us" meaning what was gained | Buying something with money | Use `얻은 것` or `이점`: `비싼 티어로 얻은 것은 재시도 횟수만이 아니었다` |
+| `넘어진 것` | Calque of "where we stumbled" for blockers or failures | A person or object physically falling | Use `막힌 점` or `실패한 부분`: `현장에서 막힌 점과 평가까지 정리했다` |
+| `찾아졌는지` | Calque of passive "were found" where active fits | Settled passive usage (`답이 쉽게 찾아지지 않는다`) | Use active voice: `몇 건을 찾았는지만 로그에 적는다` |
+| `지금 참인 (문서)` | Calque of "true now" meaning up to date or accurate | Truth values of logical propositions | Use `맞다` or `정확하다`: `현재 상태를 정확히 적은 문서를 한 곳에 둔다` |
+| `오늘(= 현재로서는)` | Calque of "today" meaning "currently" or "as of now" | An actual calendar date (`오늘 배포했다`, meeting notes, logs) | Use `지금` or `현재`, or name the milestone: `지금 동작은 바뀌지 않는다` |
+
 ## Sources
 
-Condensed from the epoko77-ai/im-not-ai lexicon (`skills/humanize-korean/references/lexicon.json`, v2.4.0 to v2.4.8).
+Condensed from the epoko77-ai/im-not-ai lexicon (`skills/humanize-korean/references/lexicon.json`, v2.4.0 to v2.5.4).
