@@ -15,7 +15,7 @@ gh auth setup-git
 ### Claude Code
 
 ```sh
-claude plugin marketplace add aligo-ai/skills
+claude plugin marketplace add aligo-ai/astack
 claude plugin install astack@astack
 claude plugin install astack-web@astack
 ```
@@ -23,7 +23,7 @@ claude plugin install astack-web@astack
 ### Codex
 
 ```sh
-codex plugin marketplace add aligo-ai/skills
+codex plugin marketplace add aligo-ai/astack
 codex plugin add astack@astack
 codex plugin add astack-web@astack
 ```
@@ -33,7 +33,7 @@ codex plugin add astack-web@astack
 `agy`는 이 저장소의 마켓플레이스 파일을 읽지 못하므로, 저장소를 클론한 뒤 플러그인 폴더를 지정해 설치합니다. `agy`가 Claude Code 플러그인을 Antigravity 형식으로 변환해 설치합니다.
 
 ```sh
-git clone https://github.com/aligo-ai/skills.git ~/.local/share/astack-src
+git clone https://github.com/aligo-ai/astack.git ~/.local/share/astack-src
 agy plugin install ~/.local/share/astack-src/plugins/astack
 agy plugin install ~/.local/share/astack-src/plugins/astack-web
 ```
