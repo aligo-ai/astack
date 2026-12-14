@@ -236,7 +236,11 @@ Antigravity의 서브에이전트는 Gemini 등급 `pro`, `flash`, `flash_lite` 
 
 ### `astack:visualize`
 
-`astack:visualize`는 구조, 흐름, 비교를 그림으로 보여 주는 스킬입니다. 결과물을 읽을 곳에 맞춰 형식을 고릅니다. PR 본문, 이슈, 저장소의 Markdown 문서에는 GitHub이 바로 그려 주는 Mermaid를 넣고, 대화에서 답할 때는 HTML 페이지 하나를 만들어 보여 줍니다. HTML 페이지는 T3 Code에서는 미리보기로, Artifact 도구가 있는 Claude Code에서는 비공개 Artifact 링크로 열리고, 그 밖의 환경에서는 브라우저로 열 파일 경로를 알려 줍니다. `astack-web`이 설치되어 있으면 페이지의 레이아웃, 타이포그래피, 색, 표는 `web-ui`의 기준을 따릅니다. 제목, 라벨, 표, 설명 같은 그림 속 글은 `writing` 기준에 맞춰 다듬습니다.
+`astack:visualize`는 구조, 흐름, 비교를 그림으로 보여 주는 스킬입니다. 결과물을 읽을 곳에 맞춰 형식을 고릅니다. PR 본문과 이슈, GitHub 댓글, 저장소의 Markdown 문서에는 Mermaid 다이어그램이나 표를 넣습니다. 대화에서는 HTML 페이지 하나로 보여 줍니다.
+
+다이어그램 제작에는 `cathrynlavery/diagram-design` 스킬 전체([가이드](plugins/astack/skills/visualize/references/diagram-design.md), 시맨틱 패턴 10종, 시각 유형 54종 문서, 스타일 가이드와 프리셋, HTML 템플릿 6종과 예제 246종, 검증·추출·내보내기 스크립트 12종)를 내장해 사용합니다. `.drawio`, Mermaid, `.excalidraw`, PlantUML 파일을 다시 그리거나 PNG, SVG, PDF로 내보내는 작업도 지원합니다. 다이어그램을 만든 뒤에는 `self_check.py`와 `verify_geometry.py`로 접근성, 연결선 규칙, 요소 겹침을 검증합니다.
+
+HTML 페이지는 T3 Code에서는 미리보기로, Artifact 도구가 있는 Claude Code에서는 비공개 Artifact 링크로 열리고, 그 밖의 환경에서는 브라우저로 열 파일 경로를 알려 줍니다. `astack-web`이 설치되어 있으면 HTML 다이어그램에는 `diagram-design`의 디자인 시스템을 우선 적용하고 표 등 나머지 화면은 `web-ui`의 기준을 따릅니다. 제목, 라벨, 표, 설명 같은 그림 속 글은 `writing` 기준에 맞춰 다듬습니다.
 
 단독으로 실행해도 되고, 다른 스킬 뒤에 붙여도 됩니다. 붙이면 앞의 스킬이 내용을 정하고 `visualize`는 보여 주는 방식만 바꿉니다. `how`, `prototype`도 그림이 글보다 나을 때 이 스킬을 따릅니다.
 

@@ -18,7 +18,9 @@ const ROSTER = {
 };
 const MODEL_INVOKED_LIMIT = 300;
 const SIZE_LIMITS = { work: 6000, default: 8000 };
-const BANNED = [/—/, /celevu/i, /\bCV2-/, /customfield_/];
+const LEAK_BANNED = [/celevu/i, /\bCV2-/, /customfield_/];
+const STYLE_BANNED = [/—/];
+const VENDORED = /^plugins\/astack\/skills\/visualize\/(?:assets|references|scripts)\/|^plugins\/astack\/skills\/visualize\/(?:LICENSE\.diagram-design|THIRD_PARTY_LICENSES\.diagram-design\.md)$/;
 const ROOT_DOCS = ["README.md", "PROVENANCE.md", "NOTICE.md"];
 
 const errors = [];
@@ -102,9 +104,9 @@ function openaiYaml(name, description) {
 
 function checkReferences(file, skillDir) {
   const text = readFileSync(file, "utf8");
-  for (const [, ref] of text.matchAll(/(?<![\w/.])((?:\.\.\/|references\/)[^\s`)"']*\.md)/g)) {
+  for (const [, ref] of text.matchAll(/(?<![\w/.])((?:\.\.\/|references\/)[^\s`)"']*\.md|assets\/[a-zA-Z0-9_/-]+\.html\b)/g)) {
     if (ref.includes("<")) continue;
-    const base = ref.startsWith("references/") && skillDir ? skillDir : dirname(file);
+    const base = skillDir && !ref.startsWith("../") ? skillDir : dirname(file);
     if (!existsSync(resolve(base, ref))) fail(file, `broken reference ${ref}`);
   }
 }
@@ -145,7 +147,9 @@ function checkPlugin({ name, dir }) {
 
   for (const file of walk(dir)) {
     const text = readFileSync(file, "utf8");
-    for (const pattern of BANNED) if (pattern.test(text)) fail(file, `banned text ${pattern}`);
+    const rel = relative(ROOT, file);
+    const patterns = VENDORED.test(rel) ? LEAK_BANNED : [...STYLE_BANNED, ...LEAK_BANNED];
+    for (const pattern of patterns) if (pattern.test(text)) fail(file, `banned text ${pattern}`);
     if (file.endsWith(".md")) {
       checkReferences(file, skillDirs.find((skillDir) => file.startsWith(`${skillDir}/`)));
     }
@@ -170,7 +174,7 @@ for (const plugin of checkManifests()) checkPlugin(plugin);
 for (const doc of ROOT_DOCS) {
   const file = join(ROOT, doc);
   const text = readFileSync(file, "utf8");
-  for (const pattern of BANNED) if (pattern.test(text)) fail(file, `banned text ${pattern}`);
+  for (const pattern of [...STYLE_BANNED, ...LEAK_BANNED]) if (pattern.test(text)) fail(file, `banned text ${pattern}`);
 }
 
 if (errors.length) {
