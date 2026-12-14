@@ -102,7 +102,7 @@ function openaiYaml(name, description) {
 
 function checkReferences(file, skillDir) {
   const text = readFileSync(file, "utf8");
-  for (const [, ref] of text.matchAll(/(?<![\w/.])((?:\.\.\/|references\/)[^\s`)"']*\.md|assets\/diagram\.html\b)/g)) {
+  for (const [, ref] of text.matchAll(/(?<![\w/.])((?:\.\.\/|references\/)[^\s`)"']*\.md|assets\/[a-zA-Z0-9_/-]+\.html\b)/g)) {
     if (ref.includes("<")) continue;
     const base = skillDir && !ref.startsWith("../") ? skillDir : dirname(file);
     if (!existsSync(resolve(base, ref))) fail(file, `broken reference ${ref}`);
