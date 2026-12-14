@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>주문은 언제 발송되나요?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -65,6 +66,12 @@
       margin-bottom: 0.5rem;
     }
 
+    .eyebrow:lang(ko) {
+      font: 500 12px var(--font-sans);
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
     h1 {
       font-family: var(--font-serif);
       font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
@@ -78,8 +85,7 @@
     .answer { line-height: 1.5; margin-bottom: 1.5rem; word-break: keep-all; }
     .diagram-container:focus-visible { outline: 2px solid var(--color-link); }
     .tag { font: 500 7px var(--font-mono); letter-spacing: 0.08em; }
-    .code { font: 400 9px var(--font-mono);
-    }
+    .code { font: 400 9px var(--font-mono); }
 
     svg { width: 100%; min-width: 800px; display: block; }
     /* Paper has no scrollbar, so the local scroller would clip instead of
@@ -94,7 +100,7 @@
 </head>
 <body>
   <main class="frame">
-    <p class="eyebrow">Order lifecycle</p>
+    <p class="eyebrow">주문 처리 과정</p>
     <h1>주문은 언제 발송되나요?</h1>
     <p class="answer">결제가 끝나고 택배사가 상품을 인수하면 주문 상태가 발송 완료로 바뀝니다.</p>
     <div class="diagram-container" role="region" tabindex="0" aria-label="주문 상태 변화">

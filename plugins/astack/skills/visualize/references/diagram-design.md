@@ -20,9 +20,11 @@ If GitHub Mermaid cannot express the layout clearly, use a simpler Mermaid view 
 
 ## Adapt the HTML template
 
-Copy `assets/diagram.html` to the output file. Replace the order example, including the page title, answer, accessible names and IDs. Give each SVG its own marker IDs. Keep both token sets, the plain paper background and the offline font stacks. Use muted arrows by default, accent for the decisive handoff and link for external calls. Match each arrowhead to its stroke.
+Replace the order example, including the page title, answer, accessible names and IDs. Give each SVG its own marker IDs. Keep both token sets, the plain paper background and the fallback font stacks. Use muted arrows by default, accent for the decisive handoff and link for external calls. Match each arrowhead to its stroke.
 
-Keep 8px of horizontal padding around node labels. Use 12px semibold sans for names and 9px mono for technical identifiers. Set Korean edge labels and eyebrows in 12px medium sans without tracking or case changes. Leave 6 to 10px between each paper mask and its line. Keep parallel routes 12px apart and round turns with an 8px radius. Match the SVG minimum width to its viewBox width so only the diagram scrolls on a phone.
+Use `paper-2` for containers, `rule` and `rule-solid` for borders, `accent-tint` for highlights and `ink-strong` for dark text on light fills.
+
+Keep 8px of horizontal padding around node labels. Use 12px semibold sans for names and 9px mono for technical identifiers. Set Korean edge labels and eyebrows in 12px medium sans without tracking or case changes. Set `lang="en"` on an English eyebrow in a Korean page to retain the uppercase mono style. Leave 6 to 10px between each paper mask and its line. Keep parallel routes 12px apart and round turns with an 8px radius. Match the SVG minimum width to its viewBox width so only the diagram scrolls on a phone.
 
 ## Lay out inline SVG
 

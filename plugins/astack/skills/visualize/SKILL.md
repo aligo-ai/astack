@@ -44,8 +44,8 @@ Every word on the visual follows `../writing/SKILL.md` in the mode for its langu
 
 ## HTML page
 
-- Write one file with CSS and JS inline and no build step. Load no external assets.
-- For an HTML diagram, copy `assets/diagram.html` and adapt its inline SVG and text to the subject. This template takes precedence over Mermaid and `web-ui` for HTML diagrams. Keep GitHub diagrams in Mermaid.
+- Write one file with CSS and JS inline and no build step. The only external resources allowed are the diagram template's Google Fonts stylesheet and the fonts it loads. Keep the link by default. Remove it for explicit offline or system-font requests.
+- For an HTML diagram, copy `assets/diagram.html` and adapt its inline SVG and text to the subject. The template takes precedence over `web-ui` for the frame, title, answer and SVG.
 - Lead with the question as the title and the answer in one sentence, then the views. Cite code as `path:line` text.
 - Define colors as tokens on `:root`, redefine them under `@media (prefers-color-scheme: dark)` for dark mode.
 - The page reads at phone width with no horizontal page scroll. Wide tables and diagrams scroll inside their own box.
@@ -54,7 +54,7 @@ Every word on the visual follows `../writing/SKILL.md` in the mode for its langu
 
 ### Look
 
-These rules apply to everything outside the diagram, including pages without diagrams.
+Apply these rules to supplementary views and pages without diagrams.
 
 When astack-web is installed, read `web-ui` from the copy your skill list points to, and apply its visual design reference to layout, type, and color, its data UI reference to tables and KPIs, and its interface checklist to contrast, focus, and semantics. Skip its motion and choreography references, because a page that explains needs no animation.
 
