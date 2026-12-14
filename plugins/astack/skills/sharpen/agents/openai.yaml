@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Make the user's prompt deeper, not bigger, and hand back the rewrite without doing the task"
+policy:
+  allow_implicit_invocation: false
