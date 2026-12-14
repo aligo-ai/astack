@@ -16,4 +16,4 @@ If the description could name more than one problem, first list the two or three
 3. Name what the user did not mention but should care about.
 4. Rewrite the description with the new words.
 
-Open every link and confirm it uses the term that way. Cut any citation you cannot confirm, and add no padding. Reply in the conversation's language and follow `../writing/SKILL.md`. When the user wants to build it, hand the rewrite to `../grill/SKILL.md` or `../work/SKILL.md`.
+Open every link and confirm it uses the term that way. Cut any citation you cannot confirm, and add no padding. Reply in the conversation's language and follow `../writing/SKILL.md`. When the user wants to build it, hand the rewrite to `../grill/SKILL.md` or `../work/SKILL.md`. To deepen the rewrite first, the user can run `../sharpen/SKILL.md` on it.
