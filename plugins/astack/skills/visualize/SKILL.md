@@ -44,7 +44,8 @@ Every word on the visual follows `../writing/SKILL.md` in the mode for its langu
 
 ## HTML page
 
-- Write one file with CSS and JS inline and no build step. Draw diagrams as inline SVG, or load Mermaid from a pinned URL such as `https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs`. Load nothing else.
+- Write one file with CSS and JS inline and no build step. Load no external assets.
+- For an HTML diagram, copy `assets/diagram.html` and adapt its inline SVG and text to the subject. This template takes precedence over Mermaid and `web-ui` for HTML diagrams. Keep GitHub diagrams in Mermaid.
 - Lead with the question as the title and the answer in one sentence, then the views. Cite code as `path:line` text.
 - Define colors as tokens on `:root`, redefine them under `@media (prefers-color-scheme: dark)` for dark mode.
 - The page reads at phone width with no horizontal page scroll. Wide tables and diagrams scroll inside their own box.
@@ -53,9 +54,11 @@ Every word on the visual follows `../writing/SKILL.md` in the mode for its langu
 
 ### Look
 
-When astack-web is installed, read `web-ui` from the copy your skill list points to, and apply its visual design reference to layout, type, and color, its data UI reference to tables and KPIs, and its interface checklist to contrast, focus, and semantics. Skip its motion and choreography references, because a page that explains needs no animation. This file decides the format and `web-ui` decides the look.
+These rules apply to everything outside the diagram, including pages without diagrams.
 
-Without astack-web: a system font stack, 16px body text at line height 1.5, prose no wider than 70ch, one accent color, and WCAG AA contrast in both themes.
+When astack-web is installed, read `web-ui` from the copy your skill list points to, and apply its visual design reference to layout, type, and color, its data UI reference to tables and KPIs, and its interface checklist to contrast, focus, and semantics. Skip its motion and choreography references, because a page that explains needs no animation.
+
+Without astack-web, use a system font stack, 16px body text at line height 1.5, prose no wider than 70ch, one accent color, and WCAG AA contrast in both themes.
 
 ### Show it
 

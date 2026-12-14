@@ -18,13 +18,19 @@ Write the claim in one sentence. Name the subject and what the reader must trace
 
 If GitHub Mermaid cannot express the layout clearly, use a simpler Mermaid view or a table. Leave GitHub styling to the renderer.
 
+## Adapt the HTML template
+
+Copy `assets/diagram.html` to the output file. Replace the order example, including the page title, answer, accessible names and IDs. Give each SVG its own marker IDs. Keep both token sets, the plain paper background and the offline font stacks. Use muted arrows by default, accent for the decisive handoff and link for external calls. Match each arrowhead to its stroke.
+
+Keep 8px of horizontal padding around node labels. Use 12px semibold sans for names and 9px mono for technical identifiers. Set Korean edge labels and eyebrows in 12px medium sans without tracking or case changes. Leave 6 to 10px between each paper mask and its line. Keep parallel routes 12px apart and round turns with an 8px radius. Match the SVG minimum width to its viewBox width so only the diagram scrolls on a phone.
+
 ## Lay out inline SVG
 
 1. Measure labels in the display font. Size each box to its longest line plus padding on both sides. Wrap at phrase boundaries with separate `tspan` lines and grow the box to fit. Align peers on a 4px grid. Reserve space between rows for edge labels.
-2. Draw connectors behind nodes. Start and end at the shape boundary. For a horizontal edge from a box at `(x, y)` of size `w × h`, leave its right side at `(x + w, y + h/2)`. Align the marker's `refX` with its tip. Route retries around the outside. Give parallel edges separate tracks.
+2. Draw connectors behind nodes. Start and end at the shape boundary. For a horizontal edge from a box at `(x, y)` of size `w × h`, leave its right side at `(x + w, y + h/2)`. Keep the template’s 8 by 6 markers at `refX="7"` so the node mask covers the tip by one stroke width. Route retries around the outside. Give parallel edges separate tracks.
 3. Put each edge label beside a straight segment, clear of bends and arrowheads. Use verbs for actions and nouns for states. Keep identifiers exact. Move long explanations into the caption.
 4. Set the `viewBox` from the outer bounds of shapes, text, strokes and markers plus a margin. Keep a readable minimum width inside the page's scroll container.
-5. Use the page accent for the path that proves the claim. Pair it with a heavier stroke or explicit label so the meaning survives without color. Give the SVG `role="img"` and reference a unique `title` and `desc` by ID with `aria-labelledby` and `aria-describedby`. Describe the outcome and any decisive branch in prose.
+5. Use the page accent for the path that proves the claim. Pair it with a heavier stroke or explicit label so the meaning survives without color. Give the SVG `role="img"` and reference a unique `title` and `desc` in that order in `aria-labelledby`. Describe the outcome and any decisive branch in prose.
 
 ## Check and repair
 

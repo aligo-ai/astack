@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주문은 언제 발송되나요?</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink: #2d3142;
+      --color-ink-strong: #111111;
+      --color-muted: #4f5d75;
+      --color-soft: #5a6580;
+      --color-rule: rgba(45,49,66,0.12);
+      --color-rule-solid: #bfc0c0;
+      --color-accent: #bf4520;
+      --color-accent-tint: rgba(191,69,32,0.08);
+      --color-link: #2e5aa8;
+      --font-sans:     'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-paper: #2d3142;
+        --color-paper-2: #393e53;
+        --color-ink: #f5f5f5;
+        --color-ink-strong: #111111;
+        --color-muted: #bfc0c0;
+        --color-soft: #949eb2;
+        --color-rule: rgba(245,245,245,0.12);
+        --color-rule-solid: rgba(191,192,192,0.25);
+        --color-accent: #f08a59;
+        --color-accent-tint: rgba(240,138,89,0.10);
+        --color-link: #739fdf;
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem clamp(1rem, 4vw, 2rem);
+    }
+
+    .frame { max-width: 800px; min-width: 0; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .answer { line-height: 1.5; margin-bottom: 1.5rem; word-break: keep-all; }
+    .diagram-container:focus-visible { outline: 2px solid var(--color-link); }
+    .tag { font: 500 7px var(--font-mono); letter-spacing: 0.08em; }
+    .code { font: 400 9px var(--font-mono);
+    }
+
+    svg { width: 100%; min-width: 800px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Order lifecycle</p>
+    <h1>주문은 언제 발송되나요?</h1>
+    <p class="answer">결제가 끝나고 택배사가 상품을 인수하면 주문 상태가 발송 완료로 바뀝니다.</p>
+    <div class="diagram-container" role="region" tabindex="0" aria-label="주문 상태 변화">
+      <svg viewBox="0 0 800 152" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-labelledby="order-title order-desc">
+        <title id="order-title">주문 접수부터 발송 완료까지</title>
+        <desc id="order-desc">결제가 끝나면 상품을 준비합니다. 택배사가 상품을 인수하면 발송이 완료됩니다.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--color-muted)"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--color-accent)"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="var(--color-link)"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="var(--color-paper)"/>
+        <line x1="184" y1="76" x2="320" y2="76" stroke="var(--color-muted)" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="480" y1="76" x2="616" y2="76" stroke="var(--color-accent)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+        <g text-anchor="middle" font-size="12" font-weight="500" fill="var(--color-soft)">
+          <rect x="212" y="52" width="80" height="16" rx="2" fill="var(--color-paper)"/>
+          <text x="252" y="64">결제 완료</text>
+          <rect x="500" y="52" width="96" height="16" rx="2" fill="var(--color-paper)"/>
+          <text x="548" y="64">택배사 인수</text>
+        </g>
+        <g transform="translate(24 36)" text-anchor="middle">
+          <rect width="160" height="80" rx="6" fill="var(--color-paper)"/>
+          <rect width="160" height="80" rx="6" fill="var(--color-paper)" stroke="var(--color-muted)" stroke-width="1"/>
+          <rect x="8" y="6" width="36" height="12" rx="2" fill="none" stroke="var(--color-muted)" stroke-opacity="0.4" stroke-width="0.8"/>
+          <text class="tag" x="26" y="15" fill="var(--color-ink)">STATE</text>
+          <text x="80" y="42" fill="var(--color-ink)" font-size="12" font-weight="600">주문 접수</text>
+          <text class="code" x="80" y="58" fill="var(--color-muted)">RECEIVED</text>
+        </g>
+        <g transform="translate(320 36)" text-anchor="middle">
+          <rect width="160" height="80" rx="6" fill="var(--color-paper)"/>
+          <rect width="160" height="80" rx="6" fill="var(--color-paper)" stroke="var(--color-muted)" stroke-width="1"/>
+          <rect x="8" y="6" width="36" height="12" rx="2" fill="none" stroke="var(--color-muted)" stroke-opacity="0.4" stroke-width="0.8"/>
+          <text class="tag" x="26" y="15" fill="var(--color-ink)">STATE</text>
+          <text x="80" y="42" fill="var(--color-ink)" font-size="12" font-weight="600">상품 준비 중</text>
+          <text class="code" x="80" y="58" fill="var(--color-muted)">PREPARING</text>
+        </g>
+        <g transform="translate(616 36)" text-anchor="middle">
+          <rect width="160" height="80" rx="6" fill="var(--color-paper)"/>
+          <rect width="160" height="80" rx="6" fill="var(--color-accent-tint)" stroke="var(--color-accent)" stroke-width="1"/>
+          <rect x="8" y="6" width="36" height="12" rx="2" fill="none" stroke="var(--color-accent)" stroke-opacity="0.4" stroke-width="0.8"/>
+          <text class="tag" x="26" y="15" fill="var(--color-ink)">STATE</text>
+          <text x="80" y="42" fill="var(--color-ink)" font-size="12" font-weight="600">발송 완료</text>
+          <text class="code" x="80" y="58" fill="var(--color-muted)">SHIPPED</text>
+        </g>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
