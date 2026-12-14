@@ -22,14 +22,9 @@ GitHub renders Mermaid, so the reader sees the diagram without opening anything.
 
 ## View follows the point
 
-| The point is about | View |
-|---|---|
-| Calls between parts, in order | Sequence diagram |
-| Control flow or a pipeline | Flowchart |
-| States and transitions | State diagram |
-| Data shapes and their relations | ER or class diagram |
-| Where code lives, or what a change touched | File tree with a one-line note per entry |
-| Options against several attributes | Table |
+Use a file tree with a one-line note per entry for where code lives or what changed. Use a table to compare options across attributes.
+
+For diagrams, read `references/diagram-design.md` before choosing a type. Follow its layout and checks within the format above. Mermaid controls its own geometry. Apply the SVG rules only to inline SVG.
 
 Give each point one view, and a page two or three views at most. Keep only the nodes the reader needs, and label each edge with what moves along it. When a diagram sits beside a prototype or code view of the same flow, reuse the same IDs and labels across surfaces and update them together.
 
